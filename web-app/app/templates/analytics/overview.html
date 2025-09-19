@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - AI Banking Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #f3f4f6;
+            --bg-secondary: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+        [data-theme="dark"] {
+            --bg-primary: #1f2937;
+            --bg-secondary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --border-color: #4b5563;
+            --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+        }
+        body { background-color: var(--bg-primary); color: var(--text-primary); }
+        .bg-white { background-color: var(--bg-secondary) !important; }
+        .shadow-md { box-shadow: var(--card-shadow) !important; }
+        .theme-toggle { border: 1px solid var(--border-color); }
+        .metric-card { display: grid; grid-template-columns: auto 1fr; gap: 12px; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold">📊 Advanced Analytics</h1>
+                    <span class="ml-3 px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">BETA</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="toggleTheme()" class="theme-toggle px-3 py-1 rounded-md text-sm flex items-center gap-1">
+                        <span class="material-icons text-base" id="theme-icon">light_mode</span>
+                        <span id="theme-text">Dark</span>
+                    </button>
+                    <a href="/dashboard" class="text-sm text-blue-600 hover:text-blue-800">← Dashboard</a>
+                    <a href="/logout" class="text-sm text-red-600 hover:text-red-800">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- KPIs -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-5 rounded-lg shadow-md metric-card">
+                <span class="material-icons text-blue-600">savings</span>
+                <div>
+                    <div class="text-sm text-gray-500">Savings Rate</div>
+                    <div class="text-2xl font-semibold">{{ analytics.savings_rate }}%</div>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-lg shadow-md metric-card">
+                <span class="material-icons text-green-600">account_balance_wallet</span>
+                <div>
+                    <div class="text-sm text-gray-500">Spending (This Month)</div>
+                    <div class="text-2xl font-semibold">${{ "%.2f"|format(analytics.total_spending_this_month) }}</div>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-lg shadow-md metric-card">
+                <span class="material-icons text-purple-600">score</span>
+                <div>
+                    <div class="text-sm text-gray-500">Financial Score</div>
+                    <div class="text-2xl font-semibold">{{ analytics.financial_score }}</div>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-lg shadow-md metric-card">
+                <span class="material-icons text-orange-600">schedule</span>
+                <div>
+                    <div class="text-sm text-gray-500">Last Updated</div>
+                    <div class="text-2xl font-semibold">{{ last_updated }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row 1: Trends + Categories -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-md lg:col-span-2">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold flex items-center"><span class="material-icons mr-2 text-blue-600">timeline</span>Spending Trends (12 mo)</h2>
+                </div>
+                <canvas id="trendChart" height="90"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold flex items-center"><span class="material-icons mr-2 text-purple-600">pie_chart</span>Category Breakdown</h2>
+                </div>
+                <canvas id="categoryChart" height="90"></canvas>
+            </div>
+        </div>
+
+        <!-- Charts Row 2: Budget vs Actual + Goals -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-md lg:col-span-2">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold flex items-center"><span class="material-icons mr-2 text-green-600">bar_chart</span>Budget vs. Actual</h2>
+                </div>
+                <canvas id="budgetChart" height="90"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold flex items-center"><span class="material-icons mr-2 text-yellow-600">flag</span>Financial Goals</h2>
+                </div>
+                <div class="space-y-4">
+                    {% for goal in analytics.financial_goals %}
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium">{{ goal.name }}</span>
+                            <span>${{ goal.current }} / ${{ goal.target }} ({{ "%.0f"|format(goal.progress) }}%)</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="h-2 rounded-full" style="width: {{ goal.progress }}%; background: linear-gradient(90deg, #22c55e, #16a34a);"></div>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1">Target: {{ goal.deadline }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Month-over-Month Comparison -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-lg font-semibold flex items-center">
+                    <span class="material-icons mr-2 text-indigo-600">compare_arrows</span>
+                    Month-over-Month Comparison
+                </h2>
+                <div class="text-sm text-gray-500">vs. Previous Month</div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Spending Comparison -->
+                <div class="text-center p-4 border rounded-lg">
+                    <div class="text-lg font-semibold mb-2">Spending</div>
+                    <div class="flex items-center justify-center mb-2">
+                        {% set trend = analytics.month_over_month.spending_trend %}
+                        {% if trend == 'up' %}
+                            <span class="material-icons text-red-500 mr-1">trending_up</span>
+                            <span class="text-red-500 font-semibold">+{{ analytics.month_over_month.spending_change }}%</span>
+                        {% elif trend == 'down' %}
+                            <span class="material-icons text-green-500 mr-1">trending_down</span>
+                            <span class="text-green-500 font-semibold">{{ analytics.month_over_month.spending_change }}%</span>
+                        {% else %}
+                            <span class="material-icons text-gray-500 mr-1">trending_flat</span>
+                            <span class="text-gray-500 font-semibold">{{ analytics.month_over_month.spending_change }}%</span>
+                        {% endif %}
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        {% if trend == 'up' %}Higher spending this month{% elif trend == 'down' %}Lower spending this month{% else %}Stable spending{% endif %}
+                    </div>
+                </div>
+                
+                <!-- Income Comparison -->
+                <div class="text-center p-4 border rounded-lg">
+                    <div class="text-lg font-semibold mb-2">Income</div>
+                    <div class="flex items-center justify-center mb-2">
+                        {% set trend = analytics.month_over_month.income_trend %}
+                        {% if trend == 'up' %}
+                            <span class="material-icons text-green-500 mr-1">trending_up</span>
+                            <span class="text-green-500 font-semibold">+{{ analytics.month_over_month.income_change }}%</span>
+                        {% elif trend == 'down' %}
+                            <span class="material-icons text-red-500 mr-1">trending_down</span>
+                            <span class="text-red-500 font-semibold">{{ analytics.month_over_month.income_change }}%</span>
+                        {% else %}
+                            <span class="material-icons text-gray-500 mr-1">trending_flat</span>
+                            <span class="text-gray-500 font-semibold">{{ analytics.month_over_month.income_change }}%</span>
+                        {% endif %}
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        {% if trend == 'up' %}Higher income this month{% elif trend == 'down' %}Lower income this month{% else %}Stable income{% endif %}
+                    </div>
+                </div>
+                
+                <!-- Savings Comparison -->
+                <div class="text-center p-4 border rounded-lg">
+                    <div class="text-lg font-semibold mb-2">Savings</div>
+                    <div class="flex items-center justify-center mb-2">
+                        {% set trend = analytics.month_over_month.savings_trend %}
+                        {% if trend == 'up' %}
+                            <span class="material-icons text-green-500 mr-1">trending_up</span>
+                            <span class="text-green-500 font-semibold">+{{ analytics.month_over_month.savings_change }}%</span>
+                        {% elif trend == 'down' %}
+                            <span class="material-icons text-red-500 mr-1">trending_down</span>
+                            <span class="text-red-500 font-semibold">{{ analytics.month_over_month.savings_change }}%</span>
+                        {% else %}
+                            <span class="material-icons text-gray-500 mr-1">trending_flat</span>
+                            <span class="text-gray-500 font-semibold">{{ analytics.month_over_month.savings_change }}%</span>
+                        {% endif %}
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        {% if trend == 'up' %}Higher savings this month{% elif trend == 'down' %}Lower savings this month{% else %}Stable savings{% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Report Generation -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-lg font-semibold flex items-center">
+                    <span class="material-icons mr-2 text-teal-600">description</span>
+                    Custom Report Generation
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Report Type</label>
+                    <select id="reportType" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="spending_summary">Spending Summary</option>
+                        <option value="income_analysis">Income Analysis</option>
+                        <option value="budget_performance">Budget Performance</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Date Range</label>
+                    <select id="dateRange" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="current_month">Current Month</option>
+                        <option value="last_month">Last Month</option>
+                        <option value="last_3_months">Last 3 Months</option>
+                        <option value="last_6_months">Last 6 Months</option>
+                        <option value="current_year">Current Year</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-end">
+                    <button onclick="generateCustomReport()" class="w-full bg-teal-600 text-white py-2 px-4 rounded-md hover:bg-teal-700 transition-colors">
+                        <span class="material-icons text-sm mr-1">file_download</span>
+                        Generate Report
+                    </button>
+                </div>
+            </div>
+            
+            <div id="reportStatus" class="mt-4 text-sm text-gray-600">
+                <!-- Report generation status will appear here -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center text-sm text-gray-500 mt-10">
+            <p>Live AI Banking Analytics - Powered by Gemini AI</p>
+        </div>
+    </main>
+
+    <script>
+        // Theme logic
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'dark' ? 'dark_mode' : 'light_mode';
+            themeText.textContent = newTheme === 'dark' ? 'Light' : 'Dark';
+        }
+        (function initTheme(){
+            const saved = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', saved);
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            themeIcon.textContent = saved === 'dark' ? 'dark_mode' : 'light_mode';
+            themeText.textContent = saved === 'dark' ? 'Light' : 'Dark';
+        })();
+
+        // Data from server
+        const analytics = {{ analytics|tojson }};
+
+        // Spending Trends (line chart)
+        const trendCtx = document.getElementById('trendChart');
+        const trendLabels = analytics.spending_trends.map(x => x.month);
+        const spendingData = analytics.spending_trends.map(x => x.spending);
+        const incomeData = analytics.spending_trends.map(x => x.income);
+        const savingsData = analytics.spending_trends.map(x => x.savings);
+        new Chart(trendCtx, {
+            type: 'line',
+            data: {
+                labels: trendLabels,
+                datasets: [
+                    { label: 'Spending', data: spendingData, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.1)', tension: 0.3, fill: true },
+                    { label: 'Income', data: incomeData, borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.1)', tension: 0.3, fill: true },
+                    { label: 'Savings', data: savingsData, borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', tension: 0.3, fill: true }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+        
+        // Custom Report Generation
+        async function generateCustomReport() {
+            const reportType = document.getElementById('reportType').value;
+            const dateRange = document.getElementById('dateRange').value;
+            const statusDiv = document.getElementById('reportStatus');
+            
+            // Show loading status
+            statusDiv.innerHTML = `
+                <div class="flex items-center text-blue-600">
+                    <span class="material-icons text-sm mr-1 animate-spin">refresh</span>
+                    <span>Generating ${reportType.replace('_', ' ')} report...</span>
+                </div>
+            `;
+            
+            try {
+                const formData = new FormData();
+                formData.append('report_type', reportType);
+                formData.append('date_range', dateRange);
+                
+                const response = await fetch('/api/generate-report', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Create and download CSV file
+                    const blob = new Blob([data.csv_data], { type: 'text/csv' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = data.filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                    
+                    // Show success status
+                    statusDiv.innerHTML = `
+                        <div class="flex items-center text-green-600">
+                            <span class="material-icons text-sm mr-1">download_done</span>
+                            <span>Report downloaded successfully: ${data.filename}</span>
+                        </div>
+                    `;
+                } else {
+                    statusDiv.innerHTML = `
+                        <div class="flex items-center text-red-600">
+                            <span class="material-icons text-sm mr-1">error</span>
+                            <span>Error generating report: ${data.error}</span>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Report generation error:', error);
+                statusDiv.innerHTML = `
+                    <div class="flex items-center text-red-600">
+                        <span class="material-icons text-sm mr-1">error</span>
+                        <span>Failed to generate report. Please try again.</span>
+                    </div>
+                `;
+            }
+            
+            // Clear status after 5 seconds
+            setTimeout(() => {
+                statusDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        // Category Breakdown (donut)
+        const catCtx = document.getElementById('categoryChart');
+        const catLabels = analytics.category_breakdown.map(x => x.name);
+        const catValues = analytics.category_breakdown.map(x => x.amount);
+        const catColors = analytics.category_breakdown.map(x => x.color);
+        new Chart(catCtx, {
+            type: 'doughnut',
+            data: { labels: catLabels, datasets: [{ data: catValues, backgroundColor: catColors }] },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // Budget vs. Actual (bar)
+        const budgetCtx = document.getElementById('budgetChart');
+        const budgetLabels = analytics.budget_vs_actual.map(x => x.category);
+        const budgetTargets = analytics.budget_vs_actual.map(x => x.budget);
+        const budgetActuals = analytics.budget_vs_actual.map(x => x.actual);
+        new Chart(budgetCtx, {
+            type: 'bar',
+            data: {
+                labels: budgetLabels,
+                datasets: [
+                    { label: 'Budget', data: budgetTargets, backgroundColor: 'rgba(59,130,246,0.4)', borderColor: '#3b82f6', borderWidth: 1 },
+                    { label: 'Actual', data: budgetActuals, backgroundColor: 'rgba(239,68,68,0.4)', borderColor: '#ef4444', borderWidth: 1 }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+</body>
+</html>

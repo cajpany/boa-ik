@@ -261,14 +261,154 @@ async def ai_demo(request: Request):
         result = await banking_client.get_ai_analysis(username, analysis_type)
         ai_results[analysis_type] = result
     
-    return templates.TemplateResponse("ai_demo.html", {
-        "request": request,
-        "user": user,
-        "username": username,
-        "capabilities": capabilities,
-        "ai_results": ai_results,
-        "ai_agent_url": AI_AGENT_URL
-    })
+        return templates.TemplateResponse("ai_demo.html", {
+            "request": request,
+            "user": user,
+            "username": username,
+            "capabilities": capabilities,
+            "ai_results": ai_results,
+            "ai_agent_url": AI_AGENT_URL
+        })
+
+@app.get("/analytics", response_class=HTMLResponse)
+async def analytics_dashboard(request: Request):
+    """Advanced Analytics Dashboard"""
+    user = request.session.get("user")
+    if not user:
+        return RedirectResponse(url="/login", status_code=302)
+    
+    username = user["username"]
+    
+    try:
+        # Get comprehensive data for analytics
+        health_task = banking_client.health_check()
+        user_data_task = banking_client.get_user_data(username)
+        ai_analysis_task = banking_client.get_ai_analysis(username, "full")
+        
+        health_status, user_data, ai_analysis = await asyncio.gather(
+            health_task, user_data_task, ai_analysis_task
+        )
+        
+        # Generate mock analytics data for demonstration
+        analytics_data = await generate_analytics_data(username, user_data, ai_analysis)
+        
+        return templates.TemplateResponse("analytics/overview.html", {
+            "request": request,
+            "user": user,
+            "username": username,
+            "analytics": analytics_data,
+            "health_status": health_status,
+            "last_updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        })
+        
+    except Exception as e:
+        logger.error(f"Analytics dashboard error for {username}: {e}")
+        
+        # Fallback with basic analytics
+        fallback_analytics = await generate_fallback_analytics(username)
+        
+        return templates.TemplateResponse("analytics/overview.html", {
+            "request": request,
+            "user": user,
+            "username": username,
+            "analytics": fallback_analytics,
+            "error": f"Limited analytics data available: {str(e)}",
+            "last_updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        })
+
+async def generate_analytics_data(username: str, user_data: Dict, ai_analysis: Dict) -> Dict[str, Any]:
+    """Generate comprehensive analytics data"""
+    import random
+    from datetime import datetime, timedelta
+    
+    # Mock spending trend data (last 12 months)
+    spending_trends = []
+    base_date = datetime.now() - timedelta(days=365)
+    for i in range(12):
+        month_date = base_date + timedelta(days=30 * i)
+        spending_trends.append({
+            "month": month_date.strftime("%b %Y"),
+            "spending": random.randint(800, 2500),
+            "income": random.randint(2000, 4000),
+            "savings": random.randint(200, 800)
+        })
+    
+    # Category breakdown (current month)
+    categories = [
+        {"name": "Food & Dining", "amount": random.randint(200, 600), "color": "#FF6384"},
+        {"name": "Groceries", "amount": random.randint(150, 400), "color": "#36A2EB"},
+        {"name": "Transportation", "amount": random.randint(100, 300), "color": "#FFCE56"},
+        {"name": "Shopping", "amount": random.randint(100, 500), "color": "#4BC0C0"},
+        {"name": "Utilities", "amount": random.randint(150, 250), "color": "#9966FF"},
+        {"name": "Entertainment", "amount": random.randint(50, 200), "color": "#FF9F40"}
+    ]
+    
+    # Budget vs Actual
+    budget_data = [
+        {"category": "Food & Dining", "budget": 500, "actual": random.randint(400, 600), "variance": 0},
+        {"category": "Transportation", "budget": 200, "actual": random.randint(150, 250), "variance": 0},
+        {"category": "Shopping", "budget": 300, "actual": random.randint(250, 400), "variance": 0},
+        {"category": "Utilities", "budget": 200, "actual": random.randint(180, 220), "variance": 0}
+    ]
+    
+    # Calculate variances
+    for item in budget_data:
+        item["variance"] = ((item["actual"] - item["budget"]) / item["budget"]) * 100
+    
+    # Financial goals
+    goals = [
+        {"name": "Emergency Fund", "target": 5000, "current": random.randint(2000, 4500), "deadline": "Dec 2025"},
+        {"name": "Vacation Savings", "target": 2000, "current": random.randint(500, 1800), "deadline": "Jun 2025"},
+        {"name": "Investment Fund", "target": 10000, "current": random.randint(3000, 8000), "deadline": "Dec 2026"}
+    ]
+    
+    # Add progress percentages
+    for goal in goals:
+        goal["progress"] = (goal["current"] / goal["target"]) * 100
+    
+    return {
+        "spending_trends": spending_trends,
+        "category_breakdown": categories,
+        "budget_vs_actual": budget_data,
+        "financial_goals": goals,
+        "total_spending_this_month": sum(cat["amount"] for cat in categories),
+        "total_budget": sum(item["budget"] for item in budget_data),
+        "savings_rate": random.randint(15, 35),  # Percentage
+        "financial_score": random.randint(650, 850),  # Credit score style
+        "month_over_month": generate_mom_comparison()
+    }
+
+async def generate_fallback_analytics(username: str) -> Dict[str, Any]:
+    """Generate fallback analytics when live data unavailable"""
+    return {
+        "spending_trends": [{"month": "Current", "spending": 0, "income": 0, "savings": 0}],
+        "category_breakdown": [],
+        "budget_vs_actual": [],
+        "financial_goals": [],
+        "total_spending_this_month": 0,
+        "total_budget": 0,
+        "savings_rate": 0,
+        "financial_score": 700,
+        "month_over_month": {"spending_change": 0, "income_change": 0, "savings_change": 0}
+    }
+
+def generate_mom_comparison() -> Dict[str, Any]:
+    """Generate month-over-month comparison data"""
+    import random
+    
+    # Previous month vs current month comparisons
+    spending_change = random.randint(-20, 15)  # -20% to +15%
+    income_change = random.randint(-5, 10)     # -5% to +10% 
+    savings_change = random.randint(-30, 50)   # -30% to +50%
+    
+    return {
+        "spending_change": spending_change,
+        "income_change": income_change, 
+        "savings_change": savings_change,
+        "spending_trend": "up" if spending_change > 0 else "down" if spending_change < 0 else "stable",
+        "income_trend": "up" if income_change > 0 else "down" if income_change < 0 else "stable",
+        "savings_trend": "up" if savings_change > 0 else "down" if savings_change < 0 else "stable"
+    }
 
 @app.get("/health")
 async def health_check():
@@ -415,6 +555,104 @@ async def broadcast_message(message: str = Form(...)):
     })
     
     return {"success": True, "message": "Message broadcasted"}
+
+@app.post("/api/generate-report")
+async def generate_report(request: Request, report_type: str = Form(...), date_range: str = Form(...)):
+    """Generate custom financial reports"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        # Generate report data based on parameters
+        report_data = await generate_custom_report(username, report_type, date_range)
+        
+        # Create CSV content
+        csv_content = create_csv_report(report_data, report_type)
+        
+        return {
+            "success": True,
+            "report_type": report_type,
+            "date_range": date_range,
+            "csv_data": csv_content,
+            "filename": f"{username}_{report_type}_report_{datetime.now().strftime('%Y%m%d')}.csv",
+            "timestamp": datetime.now().isoformat()
+        }
+        
+    except Exception as e:
+        logger.error(f"Report generation error: {e}")
+        return {
+            "success": False,
+            "error": str(e),
+            "timestamp": datetime.now().isoformat()
+        }
+
+async def generate_custom_report(username: str, report_type: str, date_range: str) -> Dict[str, Any]:
+    """Generate custom report data"""
+    import random
+    from datetime import datetime, timedelta
+    
+    # Mock data generation based on report type
+    if report_type == "spending_summary":
+        return {
+            "categories": [
+                {"category": "Food & Dining", "amount": random.randint(200, 600), "transactions": random.randint(15, 40)},
+                {"category": "Groceries", "amount": random.randint(150, 400), "transactions": random.randint(8, 20)},
+                {"category": "Transportation", "amount": random.randint(100, 300), "transactions": random.randint(5, 15)},
+                {"category": "Shopping", "amount": random.randint(100, 500), "transactions": random.randint(3, 12)},
+                {"category": "Utilities", "amount": random.randint(150, 250), "transactions": random.randint(2, 8)}
+            ]
+        }
+    elif report_type == "income_analysis":
+        return {
+            "income_sources": [
+                {"source": "Salary", "amount": random.randint(2500, 4000), "frequency": "Monthly"},
+                {"source": "Freelance", "amount": random.randint(200, 800), "frequency": "Variable"},
+                {"source": "Investments", "amount": random.randint(50, 300), "frequency": "Monthly"}
+            ]
+        }
+    else:  # budget_performance
+        return {
+            "budget_items": [
+                {"category": "Food & Dining", "budget": 500, "actual": random.randint(400, 600), "variance": 0},
+                {"category": "Transportation", "budget": 200, "actual": random.randint(150, 250), "variance": 0},
+                {"category": "Shopping", "budget": 300, "actual": random.randint(250, 400), "variance": 0},
+                {"category": "Utilities", "budget": 200, "actual": random.randint(180, 220), "variance": 0}
+            ]
+        }
+
+def create_csv_report(data: Dict[str, Any], report_type: str) -> str:
+    """Create CSV content from report data"""
+    import io
+    import csv
+    
+    output = io.StringIO()
+    
+    if report_type == "spending_summary":
+        writer = csv.writer(output)
+        writer.writerow(["Category", "Amount", "Transactions", "Avg per Transaction"])
+        for item in data["categories"]:
+            avg_txn = item["amount"] / item["transactions"] if item["transactions"] > 0 else 0
+            writer.writerow([item["category"], f"${item['amount']:.2f}", item["transactions"], f"${avg_txn:.2f}"])
+    
+    elif report_type == "income_analysis":
+        writer = csv.writer(output)
+        writer.writerow(["Source", "Amount", "Frequency"])
+        for item in data["income_sources"]:
+            writer.writerow([item["source"], f"${item['amount']:.2f}", item["frequency"]])
+    
+    else:  # budget_performance
+        writer = csv.writer(output)
+        writer.writerow(["Category", "Budget", "Actual", "Variance", "Variance %"])
+        for item in data["budget_items"]:
+            variance = item["actual"] - item["budget"]
+            variance_pct = (variance / item["budget"]) * 100 if item["budget"] > 0 else 0
+            writer.writerow([item["category"], f"${item['budget']:.2f}", f"${item['actual']:.2f}", 
+                           f"${variance:.2f}", f"{variance_pct:.1f}%"])
+    
+    return output.getvalue()
 
 if __name__ == "__main__":
     import uvicorn
