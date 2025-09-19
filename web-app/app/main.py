@@ -13,10 +13,12 @@ import logging
 from contextlib import asynccontextmanager
 
 # Import route modules
-from .routes import auth, dashboard, transactions, payments, insights, support
+from .routes import auth, dashboard, transactions, payments, insights, support, api
 from .database import engine, Base
 from .config import settings
 from .middleware import CSRFMiddleware, SecurityHeadersMiddleware, RateLimitMiddleware
+from .clients.mcp_client import close_mcp_client
+from .clients.ai_client import close_ai_client
 
 # Configure logging
 logging.basicConfig(
@@ -42,7 +44,10 @@ async def lifespan(app: FastAPI):
     yield
     
     # Shutdown
-    logger.info("Application shutdown")
+    logger.info("Shutting down application...")
+    await close_mcp_client()
+    await close_ai_client()
+    logger.info("Application shutdown complete")
 
 # Create FastAPI app
 app = FastAPI(
@@ -105,6 +110,7 @@ app.include_router(transactions.router, prefix="/transactions", tags=["Transacti
 app.include_router(payments.router, prefix="/payments", tags=["Payments"])
 app.include_router(insights.router, prefix="/insights", tags=["Insights"])
 app.include_router(support.router, prefix="/support", tags=["Support"])
+app.include_router(api.router, prefix="/api", tags=["API"])
 
 @app.get("/")
 async def root(request: Request):
@@ -127,8 +133,8 @@ async def health_check():
 @app.get("/api/status")
 async def api_status():
     """API status with external service connectivity"""
-    from .services.mcp_client import MCPClient
-    from .services.ai_client import AIClient
+    from .clients.mcp_client import get_mcp_client
+    from .clients.ai_client import get_ai_client
     
     status = {
         "app": "healthy",
@@ -139,15 +145,15 @@ async def api_status():
     
     # Check MCP Server
     try:
-        mcp = MCPClient()
+        mcp = await get_mcp_client()
         mcp_health = await mcp.health_check()
-        status["mcp_server"] = "healthy" if mcp_health else "unhealthy"
+        status["mcp_server"] = mcp_health.status
     except Exception as e:
         status["mcp_server"] = f"error: {str(e)}"
     
     # Check AI Agent
     try:
-        ai = AIClient()
+        ai = await get_ai_client()
         ai_health = await ai.health_check()
         status["ai_agent"] = "healthy" if ai_health else "unhealthy"
     except Exception as e:

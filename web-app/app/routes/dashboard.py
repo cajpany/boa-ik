@@ -10,8 +10,9 @@ from typing import Dict, Any
 
 from ..database import get_db
 from ..models.user import User
-from ..services.mcp_client import mcp_client
-from ..services.ai_client import ai_client
+from ..clients.mcp_client import MCPClient
+from ..clients.ai_client import AIClient
+from ..dependencies import get_mcp_client_dependency, get_ai_client_dependency
 from .auth import get_current_user
 from ..middleware.csrf import get_csrf_token
 
@@ -23,12 +24,13 @@ logger = logging.getLogger(__name__)
 async def dashboard_page(
     request: Request,
     user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    mcp_client: MCPClient = Depends(get_mcp_client_dependency)
 ):
     """Main dashboard page with account overview"""
     try:
         # Get user data from MCP
-        user_data = await mcp_client.get_user_data(user.username)
+        user_data = await mcp_client.get_user_dashboard_data(user.username)
         
         # Get recent AI insights
         from sqlalchemy.future import select
@@ -46,9 +48,25 @@ async def dashboard_page(
         # Prepare dashboard data
         dashboard_data = {
             "user": user,
-            "accounts": user_data.get("accounts", []),
-            "total_balance": user_data.get("total_balance", 0),
-            "recent_transactions": user_data.get("recent_transactions", [])[:5],
+            "accounts": [
+                {
+                    "account_id": acc.account_id,
+                    "account_type": acc.account_type,
+                    "balance": float(acc.balance),
+                    "currency": acc.currency
+                } for acc in user_data.accounts
+            ],
+            "total_balance": float(user_data.total_balance),
+            "recent_transactions": [
+                {
+                    "transaction_id": txn.transaction_id,
+                    "description": txn.description,
+                    "amount": float(txn.amount),
+                    "date": txn.date.isoformat(),
+                    "merchant": txn.merchant,
+                    "category": txn.category or txn.ai_category
+                } for txn in user_data.recent_transactions[:5]
+            ],
             "recent_insights": recent_insights,
             "mcp_status": "connected",
             "ai_status": "active"
@@ -86,31 +104,25 @@ async def dashboard_page(
 @router.get("/accounts", response_class=HTMLResponse)
 async def accounts_page(
     request: Request,
-    user: User = Depends(get_current_user)
+    user: User = Depends(get_current_user),
+    mcp_client: MCPClient = Depends(get_mcp_client_dependency)
 ):
     """Accounts overview page"""
     try:
         # Get comprehensive user data
-        user_data = await mcp_client.get_user_data(user.username)
-        accounts = user_data.get("accounts", [])
+        accounts = await mcp_client.get_user_accounts(user.username)
         
-        # Get balance for each account
-        account_details = []
-        for account in accounts:
-            try:
-                balance_data = await mcp_client.get_user_balance(account.get("account_id", ""))
-                account_details.append({
-                    **account,
-                    "balance": balance_data.get("balance", 0),
-                    "currency": balance_data.get("currency", "USD")
-                })
-            except Exception as e:
-                logger.warning(f"Failed to get balance for account {account.get('account_id')}: {e}")
-                account_details.append({
-                    **account,
-                    "balance": 0,
-                    "currency": "USD"
-                })
+        # Convert to dict format for template
+        account_details = [
+            {
+                "account_id": acc.account_id,
+                "account_type": acc.account_type,
+                "balance": float(acc.balance),
+                "currency": acc.currency,
+                "available_balance": float(acc.available_balance) if acc.available_balance else None,
+                "pending_balance": float(acc.pending_balance) if acc.pending_balance else None
+            } for acc in accounts
+        ]
         
         return templates.TemplateResponse(
             "accounts.html",
@@ -118,7 +130,7 @@ async def accounts_page(
                 "request": request,
                 "user": user,
                 "accounts": account_details,
-                "total_balance": sum(acc.get("balance", 0) for acc in account_details)
+                "total_balance": sum(acc["balance"] for acc in account_details)
             }
         )
         
@@ -138,7 +150,8 @@ async def accounts_page(
 @router.get("/quick-actions", response_class=HTMLResponse)
 async def quick_actions(
     request: Request,
-    user: User = Depends(get_current_user)
+    user: User = Depends(get_current_user),
+    mcp_client: MCPClient = Depends(get_mcp_client_dependency)
 ):
     """Quick actions widget - for HTMX partial updates"""
     try:
@@ -150,7 +163,13 @@ async def quick_actions(
             {
                 "request": request,
                 "user": user,
-                "contacts": contacts.get("contacts", [])[:3]  # Top 3 contacts
+                "contacts": [
+                    {
+                        "username": contact.username,
+                        "full_name": contact.full_name,
+                        "account_id": contact.account_id
+                    } for contact in contacts[:3]
+                ]  # Top 3 contacts
             }
         )
         
@@ -169,12 +188,13 @@ async def quick_actions(
 @router.get("/ai-summary", response_class=HTMLResponse) 
 async def ai_summary_widget(
     request: Request,
-    user: User = Depends(get_current_user)
+    user: User = Depends(get_current_user),
+    ai_client: AIClient = Depends(get_ai_client_dependency)
 ):
     """AI summary widget - for HTMX updates"""
     try:
         # Get AI analysis
-        ai_analysis = await ai_client.analyze_spending(user.username, days_back=7)
+        ai_analysis = await ai_client.generate_spending_summary(user.username, days_back=7)
         
         return templates.TemplateResponse(
             "partials/ai_summary.html",
