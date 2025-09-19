@@ -90,7 +90,10 @@ Complete microservices banking application with 9 services:
 ```bash
 # Clone this repository
 git clone [your-repo-url]
-cd bank-of-anthos-ai
+cd boa-clean
+
+# Clone Bank of Anthos (external dependency)
+git clone https://github.com/GoogleCloudPlatform/bank-of-anthos.git
 
 # Configure your environment (see SETUP.md)
 cp .env.example .env

@@ -1,3 +1,6 @@
+# External Dependencies (not part of our hackathon submission)
+bank-of-anthos/
+
 # Google Cloud and Personal Credentials
 .gcloud/
 gcp-key.json

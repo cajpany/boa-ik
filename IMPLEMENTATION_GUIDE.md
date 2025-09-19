@@ -320,6 +320,132 @@ mkdir -p docs/research
 
 ---
 
+## 🏗️ ARCHITECTURAL APPROACH
+
+### **Project Structure Strategy**
+
+**Project Name**: Smart Banking Assistant - Transaction Intelligence Agent for Bank of Anthos
+
+**Approach**: Extend existing Bank of Anthos deployment with AI services
+- ✅ **Same GKE Cluster**: Use `gke-hackathon-cluster` (cost-efficient)
+- ✅ **Non-Intrusive**: Keep Bank of Anthos untouched (hackathon requirement)
+- ✅ **Separate Services**: Add AI agents as new microservices
+
+### **Directory Structure**
+```
+/Users/himeshp/apps/hackthons/gke-10/boa-clean/
+├── bank-of-anthos/          # Original cloned repo (unchanged)
+├── smart-banking-ai/        # 🆕 Our AI services directory
+│   ├── mcp-server/          # Model Context Protocol gateway
+│   ├── transaction-agent/   # Core intelligence agent
+│   ├── fraud-agent/         # Fraud detection agent
+│   ├── budget-agent/        # Budget recommendation agent
+│   ├── agent-registry/      # A2A communication hub
+│   └── k8s-manifests/       # Kubernetes deployments
+├── README.md                # Project overview
+├── IMPLEMENTATION_GUIDE.md  # This implementation plan
+└── [other docs]/            # All reference documentation
+```
+
+### **Deployment Architecture**
+```
+┌─────────────────────────────────────────────────────────┐
+│                gke-hackathon-cluster                    │
+│                                                         │
+│  ┌─────────────────────────────────────────────────┐    │
+│  │           EXISTING (Untouched)                  │    │
+│  │  Bank of Anthos (9 microservices)             │    │
+│  │  - frontend ✅, userservice ✅                 │    │
+│  │  - balancereader ✅, transactionhistory ✅     │    │
+│  │  - ledgerwriter ✅, contacts ✅, etc.          │    │
+│  └─────────────────────────────────────────────────┘    │
+│                           ↕ API calls                   │
+│  ┌─────────────────────────────────────────────────┐    │
+│  │              NEW AI LAYER                       │    │
+│  │  🤖 MCP Server (API Gateway)                   │    │
+│  │  🧠 Transaction Intelligence Agent             │    │
+│  │  📊 Spending Analysis Agent                    │    │
+│  │  🛡️ Fraud Detection Agent                     │    │
+│  │  💰 Budget Recommendation Agent               │    │
+│  │  📡 A2A Agent Registry                        │    │
+│  └─────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────┘
+```
+
+### **Integration Points**
+- **MCP Server** ↔ Bank of Anthos APIs (via ClusterIP services)
+- **AI Agents** ↔ MCP Server (via internal networking)
+- **Frontend** remains unchanged (users see enhanced intelligence transparently)
+- **External Access** via existing LoadBalancer IP
+
+### **Technology Stack**
+
+#### **Backend Services**
+- **Language**: Python/Go (for agents and MCP server)
+- **AI/ML**: Google Gemini API
+- **Agent Framework**: Agent Development Kit (ADK)
+- **Communication**: Model Context Protocol (MCP), A2A protocol
+- **Database**: PostgreSQL (leverage existing Bank of Anthos DBs)
+
+#### **Infrastructure**
+- **Platform**: Google Kubernetes Engine (GKE)
+- **Container Registry**: Google Artifact Registry
+- **Networking**: GKE native networking
+- **Monitoring**: Google Cloud Operations
+
+#### **Development Tools**
+- **Kubernetes Management**: kubectl-ai
+- **Development Workflow**: Gemini CLI
+- **Container Build**: Cloud Build
+- **CI/CD**: GitHub Actions (optional)
+
+### **MVP Feature Scope**
+
+#### **1. Transaction Intelligence Agent**
+**Core Functionality:**
+- **Smart Transaction Categorization**: Automatically categorize transactions using AI
+- **Spending Pattern Analysis**: Identify spending trends and anomalies
+- **Financial Insights**: Generate personalized spending reports
+- **Budget Recommendations**: Suggest budget optimizations based on patterns
+
+**Technical Implementation:**
+- Query Bank of Anthos `transaction-history` service via MCP
+- Use Gemini AI for transaction analysis and categorization
+- Store insights and patterns for future recommendations
+- Provide RESTful API for frontend consumption
+
+#### **2. MCP Server (API Gateway)**
+**Purpose**: Interface between AI agents and Bank of Anthos microservices
+**Capabilities:**
+- Connect to `balance-reader`, `transaction-history`, `ledger-writer` services
+- Provide standardized API for agents to consume banking data
+- Handle authentication and rate limiting
+- Deploy as microservice on GKE
+
+#### **3. Agent Orchestration System**
+**Functionality:**
+- Coordinate multiple agents using A2A protocol
+- Handle agent lifecycle management
+- Provide agent discovery and communication
+- Monitor agent health and performance
+
+### **Success Metrics & Targets**
+
+#### **Technical Metrics**
+- ✅ All services deployed successfully on GKE
+- ✅ Agents communicate via A2A protocol
+- ✅ MCP server handles API requests correctly
+- ✅ System processes transactions in real-time
+- ✅ 95%+ uptime during demo period
+
+#### **Functional Metrics**
+- ✅ Transaction categorization accuracy >85%
+- ✅ Generate spending insights within 5 seconds
+- ✅ Handle 100+ concurrent users
+- ✅ Support all Bank of Anthos transaction types
+
+---
+
 ## PHASE 2: MCP SERVER DEVELOPMENT
 **Duration**: Day 1 Evening + Day 2 Morning (4-6 hours)
 **Goal**: Build MCP server to interface with Bank of Anthos APIs
@@ -328,9 +454,13 @@ mkdir -p docs/research
 
 #### Task 2.1.1: Design MCP Server Structure
 ```bash
-# Create MCP server project structure
-mkdir -p mcp-server/{src,config,tests,docs}
-cd mcp-server
+# Create the Smart Banking AI directory structure
+cd /Users/himeshp/apps/hackthons/gke-10/boa-clean
+mkdir -p smart-banking-ai/{mcp-server,transaction-agent,fraud-agent,budget-agent,agent-registry,k8s-manifests}
+
+# Set up MCP server project structure
+cd smart-banking-ai/mcp-server
+mkdir -p {src,config,tests,docs}
 
 # Create basic project files
 touch src/main.py
