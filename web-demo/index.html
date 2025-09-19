@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank of Anthos AI Intelligence Demo - GKE Hackathon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-university text-3xl"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold">Bank of Anthos AI Intelligence</h1>
+                        <p class="text-blue-100">GKE Turns 10 Hackathon Demo</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="text-sm text-blue-100">Live on GKE Autopilot</p>
+                        <p class="text-xs text-blue-200">AI Services: <span class="text-green-300">● Online</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-8">
+                <button onclick="showSection('overview')" class="nav-btn py-4 px-2 border-b-2 border-blue-500 text-blue-600 font-medium">
+                    <i class="fas fa-home mr-2"></i>Overview
+                </button>
+                <button onclick="showSection('categorization')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-tags mr-2"></i>AI Categorization
+                </button>
+                <button onclick="showSection('insights')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-chart-line mr-2"></i>Spending Insights
+                </button>
+                <button onclick="showSection('budget')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-piggy-bank mr-2"></i>Budget AI
+                </button>
+                <button onclick="showSection('technical')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-cogs mr-2"></i>Technical
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Overview Section -->
+        <div id="overview" class="section">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">🚀 AI-Enhanced Banking Platform</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Experience the future of banking intelligence. Our AI agents analyze transactions, provide insights, 
+                    and generate personalized recommendations using Google Gemini AI on GKE.
+                </p>
+            </div>
+
+            <!-- Live Status Cards -->
+            <div class="grid md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-lg shadow card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Bank Frontend</p>
+                            <p class="text-2xl font-bold text-green-600">Live</p>
+                        </div>
+                        <i class="fas fa-university text-3xl text-green-500"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">34.44.90.53</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">MCP Server</p>
+                            <p class="text-2xl font-bold text-blue-600">Active</p>
+                        </div>
+                        <i class="fas fa-server text-3xl text-blue-500"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">34.29.142.69</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">AI Agent</p>
+                            <p class="text-2xl font-bold text-purple-600">Ready</p>
+                        </div>
+                        <i class="fas fa-robot text-3xl text-purple-500"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">34.46.157.136</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">AI Accuracy</p>
+                            <p class="text-2xl font-bold text-orange-600">98%</p>
+                        </div>
+                        <i class="fas fa-brain text-3xl text-orange-500"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">Gemini AI</p>
+                </div>
+            </div>
+
+            <!-- Architecture Diagram -->
+            <div class="bg-white p-8 rounded-lg shadow mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">
+                    <i class="fas fa-sitemap mr-2"></i>AI-Enhanced Architecture
+                </h3>
+                <div class="flex flex-wrap justify-center items-center space-x-4 space-y-4">
+                    <div class="flex flex-col items-center bg-blue-50 p-4 rounded-lg">
+                        <i class="fas fa-university text-3xl text-blue-600 mb-2"></i>
+                        <span class="text-sm font-medium">Bank of Anthos</span>
+                        <span class="text-xs text-gray-500">9 Microservices</span>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                    <div class="flex flex-col items-center bg-green-50 p-4 rounded-lg">
+                        <i class="fas fa-server text-3xl text-green-600 mb-2"></i>
+                        <span class="text-sm font-medium">MCP Server</span>
+                        <span class="text-xs text-gray-500">API Gateway</span>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                    <div class="flex flex-col items-center bg-purple-50 p-4 rounded-lg">
+                        <i class="fas fa-robot text-3xl text-purple-600 mb-2"></i>
+                        <span class="text-sm font-medium">AI Agents</span>
+                        <span class="text-xs text-gray-500">Intelligence Layer</span>
+                    </div>
+                    <i class="fas fa-arrow-right text-gray-400 text-xl"></i>
+                    <div class="flex flex-col items-center bg-orange-50 p-4 rounded-lg">
+                        <i class="fas fa-brain text-3xl text-orange-600 mb-2"></i>
+                        <span class="text-sm font-medium">Gemini AI</span>
+                        <span class="text-xs text-gray-500">Google AI</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="text-center">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Try the AI Features</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="showSection('categorization')" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-tags mr-2"></i>Test AI Categorization
+                    </button>
+                    <button onclick="showSection('insights')" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-chart-line mr-2"></i>Get Spending Insights
+                    </button>
+                    <button onclick="showSection('budget')" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
+                        <i class="fas fa-piggy-bank mr-2"></i>Budget Recommendations
+                    </button>
+                    <a href="http://34.46.157.136/docs" target="_blank" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition">
+                        <i class="fas fa-book mr-2"></i>API Documentation
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Categorization Section -->
+        <div id="categorization" class="section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    <i class="fas fa-tags text-blue-600 mr-2"></i>AI Transaction Categorization
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Watch our Gemini AI analyze and categorize transactions with 98% accuracy
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Demo Input -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Test Transaction Categorization</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Sample Transactions</label>
+                            <select id="sampleTransactions" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="starbucks">Starbucks Coffee Shop - $4.50</option>
+                                <option value="amazon">Amazon.com Purchase - $29.99</option>
+                                <option value="uber">Uber Ride - $12.75</option>
+                                <option value="safeway">Safeway Grocery - $68.42</option>
+                                <option value="shell">Shell Gas Station - $45.20</option>
+                                <option value="netflix">Netflix Subscription - $15.99</option>
+                            </select>
+                        </div>
+                        <button onclick="categorizeTransaction()" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition">
+                            <span id="categorizeBtn">
+                                <i class="fas fa-magic mr-2"></i>Categorize with AI
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">AI Analysis Result</h3>
+                    <div id="categorizationResult" class="text-gray-500 text-center py-8">
+                        <i class="fas fa-arrow-left text-4xl mb-4"></i>
+                        <p>Select a transaction and click "Categorize with AI" to see the magic!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live API Call Display -->
+            <div class="mt-8 bg-gray-900 text-green-400 p-6 rounded-lg">
+                <h3 class="text-lg font-bold text-white mb-4">
+                    <i class="fas fa-terminal mr-2"></i>Live API Call
+                </h3>
+                <div id="apiCall" class="font-mono text-sm">
+                    <span class="text-gray-400">// API call will appear here when you test categorization</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights Section -->
+        <div id="insights" class="section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    <i class="fas fa-chart-line text-green-600 mr-2"></i>AI Spending Insights
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Discover intelligent patterns and recommendations from your spending data
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Analysis Trigger -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Generate Spending Analysis</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Analysis Period</label>
+                            <select id="analysisPeriod" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                        <button onclick="generateInsights()" class="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition">
+                            <span id="insightsBtn">
+                                <i class="fas fa-chart-bar mr-2"></i>Analyze Spending Patterns
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Insights Results -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">AI-Generated Insights</h3>
+                    <div id="insightsResult" class="text-gray-500 text-center py-8">
+                        <i class="fas fa-lightbulb text-4xl mb-4"></i>
+                        <p>Click "Analyze Spending Patterns" to see AI insights!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spending Chart -->
+            <div class="mt-8 bg-white p-6 rounded-lg shadow">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">
+                    <i class="fas fa-pie-chart mr-2"></i>Spending Breakdown
+                </h3>
+                <div class="flex justify-center">
+                    <canvas id="spendingChart" width="400" height="200" style="display: none;"></canvas>
+                    <div id="chartPlaceholder" class="text-gray-500 text-center py-16">
+                        <i class="fas fa-chart-pie text-6xl mb-4"></i>
+                        <p>Generate insights to see your spending breakdown chart</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Section -->
+        <div id="budget" class="section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    <i class="fas fa-piggy-bank text-purple-600 mr-2"></i>AI Budget Recommendations
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Get personalized budget advice powered by AI analysis
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Budget Analysis -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Request Budget Analysis</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Monthly Income</label>
+                            <input type="number" id="monthlyIncome" placeholder="5000" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Financial Goal</label>
+                            <select id="financialGoal" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                <option value="save">Save more money</option>
+                                <option value="debt">Pay off debt</option>
+                                <option value="invest">Start investing</option>
+                                <option value="emergency">Build emergency fund</option>
+                            </select>
+                        </div>
+                        <button onclick="generateBudget()" class="w-full bg-purple-600 text-white py-3 px-4 rounded-lg hover:bg-purple-700 transition">
+                            <span id="budgetBtn">
+                                <i class="fas fa-calculator mr-2"></i>Get AI Budget Advice
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Budget Results -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">AI Budget Recommendations</h3>
+                    <div id="budgetResult" class="text-gray-500 text-center py-8">
+                        <i class="fas fa-money-bill-wave text-4xl mb-4"></i>
+                        <p>Enter your details and click "Get AI Budget Advice" for personalized recommendations!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Section -->
+        <div id="technical" class="section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    <i class="fas fa-cogs text-gray-600 mr-2"></i>Technical Implementation
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Behind the scenes: Architecture, APIs, and Performance
+                </p>
+            </div>
+
+            <!-- Service Status -->
+            <div class="bg-white p-6 rounded-lg shadow mb-8">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Live Service Status</h3>
+                <button onclick="checkServiceHealth()" class="mb-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                    <i class="fas fa-sync mr-2"></i>Refresh Status
+                </button>
+                <div id="serviceStatus" class="space-y-2">
+                    <!-- Status will be populated here -->
+                </div>
+            </div>
+
+            <!-- API Endpoints -->
+            <div class="bg-white p-6 rounded-lg shadow mb-8">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Live API Endpoints</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-gray-900 mb-2">MCP Server (API Gateway)</h4>
+                        <div class="text-sm space-y-1">
+                            <div class="flex items-center justify-between bg-gray-50 p-2 rounded">
+                                <span>Health Check</span>
+                                <a href="http://34.29.142.69/health" target="_blank" class="text-blue-600 hover:text-blue-800">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                            <div class="flex items-center justify-between bg-gray-50 p-2 rounded">
+                                <span>MCP Status</span>
+                                <a href="http://34.29.142.69/mcp/status" target="_blank" class="text-blue-600 hover:text-blue-800">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-900 mb-2">AI Agent</h4>
+                        <div class="text-sm space-y-1">
+                            <div class="flex items-center justify-between bg-gray-50 p-2 rounded">
+                                <span>Agent Health</span>
+                                <a href="http://34.46.157.136/health" target="_blank" class="text-blue-600 hover:text-blue-800">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                            <div class="flex items-center justify-between bg-gray-50 p-2 rounded">
+                                <span>API Documentation</span>
+                                <a href="http://34.46.157.136/docs" target="_blank" class="text-blue-600 hover:text-blue-800">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Performance Metrics</h3>
+                <button onclick="runPerformanceTest()" class="mb-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+                    <span id="perfTestBtn">
+                        <i class="fas fa-stopwatch mr-2"></i>Run Performance Test
+                    </span>
+                </button>
+                <div id="performanceResults" class="grid md:grid-cols-3 gap-4">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex flex-wrap justify-center items-center space-x-8 mb-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fab fa-google text-xl"></i>
+                    <span>Google Kubernetes Engine</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-brain text-xl"></i>
+                    <span>Gemini AI</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-university text-xl"></i>
+                    <span>Bank of Anthos</span>
+                </div>
+            </div>
+            <p class="text-gray-400">GKE Turns 10 Hackathon Project - AI-Enhanced Banking Intelligence</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

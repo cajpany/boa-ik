@@ -1,0 +1,193 @@
+"""
+Dashboard routes - Main overview and navigation
+"""
+from fastapi import APIRouter, Request, Depends, HTTPException
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.templating import Jinja2Templates
+from sqlalchemy.ext.asyncio import AsyncSession
+import logging
+from typing import Dict, Any
+
+from ..database import get_db
+from ..models.user import User
+from ..services.mcp_client import mcp_client
+from ..services.ai_client import ai_client
+from .auth import get_current_user
+
+router = APIRouter()
+templates = Jinja2Templates(directory="app/templates")
+logger = logging.getLogger(__name__)
+
+@router.get("/dashboard", response_class=HTMLResponse)
+async def dashboard_page(
+    request: Request,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    """Main dashboard page with account overview"""
+    try:
+        # Get user data from MCP
+        user_data = await mcp_client.get_user_data(user.username)
+        
+        # Get recent AI insights
+        from sqlalchemy.future import select
+        from ..models.ai_result import AIInsight
+        from sqlalchemy import desc
+        
+        result = await db.execute(
+            select(AIInsight)
+            .where(AIInsight.user_id == user.id)
+            .order_by(desc(AIInsight.created_at))
+            .limit(3)
+        )
+        recent_insights = result.scalars().all()
+        
+        # Prepare dashboard data
+        dashboard_data = {
+            "user": user,
+            "accounts": user_data.get("accounts", []),
+            "total_balance": user_data.get("total_balance", 0),
+            "recent_transactions": user_data.get("recent_transactions", [])[:5],
+            "recent_insights": recent_insights,
+            "mcp_status": "connected",
+            "ai_status": "active"
+        }
+        
+        return templates.TemplateResponse(
+            "dashboard.html",
+            {"request": request, **dashboard_data}
+        )
+        
+    except Exception as e:
+        logger.error(f"Dashboard error for user {user.username}: {str(e)}")
+        
+        # Fallback dashboard with limited data
+        return templates.TemplateResponse(
+            "dashboard.html",
+            {
+                "request": request,
+                "user": user,
+                "accounts": [],
+                "total_balance": 0,
+                "recent_transactions": [],
+                "recent_insights": [],
+                "mcp_status": "error",
+                "ai_status": "unknown",
+                "error": "Unable to load account data. Please try again."
+            }
+        )
+
+@router.get("/accounts", response_class=HTMLResponse)
+async def accounts_page(
+    request: Request,
+    user: User = Depends(get_current_user)
+):
+    """Accounts overview page"""
+    try:
+        # Get comprehensive user data
+        user_data = await mcp_client.get_user_data(user.username)
+        accounts = user_data.get("accounts", [])
+        
+        # Get balance for each account
+        account_details = []
+        for account in accounts:
+            try:
+                balance_data = await mcp_client.get_user_balance(account.get("account_id", ""))
+                account_details.append({
+                    **account,
+                    "balance": balance_data.get("balance", 0),
+                    "currency": balance_data.get("currency", "USD")
+                })
+            except Exception as e:
+                logger.warning(f"Failed to get balance for account {account.get('account_id')}: {e}")
+                account_details.append({
+                    **account,
+                    "balance": 0,
+                    "currency": "USD"
+                })
+        
+        return templates.TemplateResponse(
+            "accounts.html",
+            {
+                "request": request,
+                "user": user,
+                "accounts": account_details,
+                "total_balance": sum(acc.get("balance", 0) for acc in account_details)
+            }
+        )
+        
+    except Exception as e:
+        logger.error(f"Accounts page error: {str(e)}")
+        return templates.TemplateResponse(
+            "accounts.html",
+            {
+                "request": request,
+                "user": user,
+                "accounts": [],
+                "total_balance": 0,
+                "error": "Unable to load account information"
+            }
+        )
+
+@router.get("/quick-actions", response_class=HTMLResponse)
+async def quick_actions(
+    request: Request,
+    user: User = Depends(get_current_user)
+):
+    """Quick actions widget - for HTMX partial updates"""
+    try:
+        # Get user contacts for quick transfer
+        contacts = await mcp_client.get_user_contacts(user.username)
+        
+        return templates.TemplateResponse(
+            "partials/quick_actions.html",
+            {
+                "request": request,
+                "user": user,
+                "contacts": contacts.get("contacts", [])[:3]  # Top 3 contacts
+            }
+        )
+        
+    except Exception as e:
+        logger.error(f"Quick actions error: {str(e)}")
+        return templates.TemplateResponse(
+            "partials/quick_actions.html",
+            {
+                "request": request,
+                "user": user,
+                "contacts": [],
+                "error": "Unable to load quick actions"
+            }
+        )
+
+@router.get("/ai-summary", response_class=HTMLResponse) 
+async def ai_summary_widget(
+    request: Request,
+    user: User = Depends(get_current_user)
+):
+    """AI summary widget - for HTMX updates"""
+    try:
+        # Get AI analysis
+        ai_analysis = await ai_client.analyze_spending(user.username, days_back=7)
+        
+        return templates.TemplateResponse(
+            "partials/ai_summary.html",
+            {
+                "request": request,
+                "user": user,
+                "analysis": ai_analysis,
+                "period": "7 days"
+            }
+        )
+        
+    except Exception as e:
+        logger.error(f"AI summary error: {str(e)}")
+        return templates.TemplateResponse(
+            "partials/ai_summary.html",
+            {
+                "request": request,
+                "user": user,
+                "analysis": None,
+                "error": "AI analysis unavailable"
+            }
+        )

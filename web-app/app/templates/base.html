@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Banking Platform{% endblock %}</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Support widget */
+        .support-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        /* HTMX loading indicators */
+        .htmx-indicator {
+            opacity: 0;
+            transition: opacity 200ms ease-in;
+        }
+        
+        .htmx-request .htmx-indicator {
+            opacity: 1;
+        }
+        
+        .htmx-request.htmx-indicator {
+            opacity: 1;
+        }
+    </style>
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    {% if user %}
+    <nav class="bg-white shadow-sm border-b sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and brand -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-university text-2xl text-blue-600"></i>
+                    </div>
+                    <div class="hidden md:block ml-4">
+                        <h1 class="text-xl font-semibold text-gray-900">AI Banking</h1>
+                    </div>
+                </div>
+                
+                <!-- Navigation links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="/dashboard" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <i class="fas fa-home mr-1"></i> Dashboard
+                        </a>
+                        <a href="/accounts" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <i class="fas fa-wallet mr-1"></i> Accounts
+                        </a>
+                        <a href="/transactions" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <i class="fas fa-exchange-alt mr-1"></i> Transactions
+                        </a>
+                        <a href="/payments" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <i class="fas fa-paper-plane mr-1"></i> Payments
+                        </a>
+                        <a href="/insights" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+                            <i class="fas fa-chart-line mr-1"></i> Insights
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- User menu -->
+                <div class="relative">
+                    <div class="flex items-center space-x-4">
+                        <!-- Notifications -->
+                        <button class="p-1 rounded-full text-gray-400 hover:text-gray-500">
+                            <i class="fas fa-bell text-lg"></i>
+                        </button>
+                        
+                        <!-- User dropdown -->
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-gray-700">{{ user.full_name or user.username }}</span>
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <span class="text-xs font-medium text-white">{{ user.username[0].upper() }}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Logout -->
+                        <form action="/auth/logout" method="post" class="inline">
+                            <button type="submit" class="text-sm text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+    
+    <!-- Main content -->
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Support Widget -->
+    {% if user %}
+    <div class="support-widget">
+        <button 
+            id="support-widget-toggle"
+            class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-colors duration-200"
+            onclick="toggleSupportWidget()"
+        >
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+        
+        <!-- Support chat panel -->
+        <div 
+            id="support-widget-panel" 
+            class="hidden bg-white rounded-lg shadow-xl border w-80 h-96 mb-4 mr-2 flex flex-col"
+        >
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-semibold">AI Support</h3>
+                    <button onclick="toggleSupportWidget()" class="text-white hover:text-gray-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 p-4 overflow-y-auto" id="support-messages">
+                <div class="text-sm text-gray-600 mb-4">
+                    <i class="fas fa-robot text-blue-600 mr-2"></i>
+                    Hi! I'm your AI banking assistant. Ask me about your transactions, spending patterns, or account details.
+                </div>
+            </div>
+            <div class="p-4 border-t">
+                <div class="flex space-x-2">
+                    <input 
+                        type="text" 
+                        id="support-input" 
+                        placeholder="Ask me anything..."
+                        class="flex-1 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        onkeypress="if(event.key==='Enter') sendSupportMessage()"
+                    >
+                    <button 
+                        onclick="sendSupportMessage()"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+                    >
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Toast notifications -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+    
+    <!-- Scripts -->
+    <script>
+        // Support widget functionality
+        function toggleSupportWidget() {
+            const panel = document.getElementById('support-widget-panel');
+            panel.classList.toggle('hidden');
+            
+            if (!panel.classList.contains('hidden')) {
+                document.getElementById('support-input').focus();
+            }
+        }
+        
+        function sendSupportMessage() {
+            const input = document.getElementById('support-input');
+            const messages = document.getElementById('support-messages');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'mb-3 text-right';
+            userMsg.innerHTML = `
+                <div class="bg-blue-600 text-white px-3 py-2 rounded-lg inline-block max-w-xs text-sm">
+                    ${message}
+                </div>
+            `;
+            messages.appendChild(userMsg);
+            
+            // Clear input
+            input.value = '';
+            
+            // Show typing indicator
+            const typingMsg = document.createElement('div');
+            typingMsg.className = 'mb-3';
+            typingMsg.id = 'typing-indicator';
+            typingMsg.innerHTML = `
+                <div class="bg-gray-100 text-gray-600 px-3 py-2 rounded-lg inline-block text-sm">
+                    <i class="fas fa-robot text-blue-600 mr-1"></i>
+                    <span class="loading"></span> AI is thinking...
+                </div>
+            `;
+            messages.appendChild(typingMsg);
+            
+            // Scroll to bottom
+            messages.scrollTop = messages.scrollHeight;
+            
+            // Send to AI (placeholder - implement in Phase 2.5)
+            setTimeout(() => {
+                document.getElementById('typing-indicator').remove();
+                
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'mb-3';
+                aiMsg.innerHTML = `
+                    <div class="bg-gray-100 text-gray-800 px-3 py-2 rounded-lg inline-block max-w-xs text-sm">
+                        <i class="fas fa-robot text-blue-600 mr-1"></i>
+                        Thanks for your question! AI support will be available in the next phase.
+                    </div>
+                `;
+                messages.appendChild(aiMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }, 2000);
+        }
+        
+        // Toast notifications
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast bg-white border-l-4 ${
+                type === 'success' ? 'border-green-500' : 
+                type === 'error' ? 'border-red-500' : 
+                type === 'warning' ? 'border-yellow-500' : 'border-blue-500'
+            } shadow-lg rounded p-4 max-w-sm fade-in`;
+            
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas ${
+                            type === 'success' ? 'fa-check-circle text-green-500' :
+                            type === 'error' ? 'fa-exclamation-circle text-red-500' :
+                            type === 'warning' ? 'fa-exclamation-triangle text-yellow-500' :
+                            'fa-info-circle text-blue-500'
+                        }"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-gray-700">${message}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('toast-container').appendChild(toast);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.remove();
+                }
+            }, 5000);
+        }
+        
+        // Active navigation highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('bg-blue-50', 'text-blue-600');
+                    link.classList.remove('text-gray-700');
+                }
+            });
+        });
+        
+        // HTMX global events
+        document.body.addEventListener('htmx:afterRequest', function(event) {
+            if (event.detail.xhr.status >= 400) {
+                showToast('An error occurred. Please try again.', 'error');
+            }
+        });
+        
+        document.body.addEventListener('htmx:responseError', function(event) {
+            showToast('Network error. Please check your connection.', 'error');
+        });
+    </script>
+    
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

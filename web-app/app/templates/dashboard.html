@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Banking Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex justify-between items-start">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Welcome back, {{ user.full_name or user.username }}!</h1>
+                <p class="text-gray-600 mt-2">Here's an overview of your financial activity</p>
+            </div>
+            <div class="text-right text-sm text-gray-500">
+                <p>Last login: {{ user.last_login.strftime('%B %d, %Y at %I:%M %p') if user.last_login else 'First time' }}</p>
+                <p>Services: 
+                    <span class="text-green-600">MCP {{ mcp_status }}</span> • 
+                    <span class="text-blue-600">AI {{ ai_status }}</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {% if error %}
+    <div class="mb-6 bg-yellow-50 border border-yellow-200 text-yellow-700 px-4 py-3 rounded">
+        <div class="flex">
+            <i class="fas fa-exclamation-triangle mr-2 mt-0.5"></i>
+            <span>{{ error }}</span>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-wallet text-blue-600 text-2xl"></i>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Total Balance</dt>
+                            <dd class="text-lg font-medium text-gray-900">${{ "%.2f"|format(total_balance) }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-credit-card text-green-600 text-2xl"></i>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Active Accounts</dt>
+                            <dd class="text-lg font-medium text-gray-900">{{ accounts|length }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exchange-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Recent Transactions</dt>
+                            <dd class="text-lg font-medium text-gray-900">{{ recent_transactions|length }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white overflow-hidden shadow rounded-lg card-hover">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-brain text-orange-600 text-2xl"></i>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">AI Insights</dt>
+                            <dd class="text-lg font-medium text-gray-900">{{ recent_insights|length }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Account Overview -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">
+                    <i class="fas fa-university mr-2 text-blue-600"></i>Account Overview
+                </h3>
+            </div>
+            <div class="p-6">
+                {% if accounts %}
+                    <div class="space-y-4">
+                        {% for account in accounts %}
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-piggy-bank text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">{{ account.get('account_type', 'Account') }}</p>
+                                    <p class="text-sm text-gray-500">{{ account.get('account_id', 'N/A') }}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-semibold text-gray-900">${{ "%.2f"|format(account.get('balance', 0)) }}</p>
+                                <p class="text-sm text-gray-500">{{ account.get('currency', 'USD') }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-8">
+                        <i class="fas fa-university text-gray-300 text-4xl mb-4"></i>
+                        <p class="text-gray-500">No account data available</p>
+                        <p class="text-sm text-gray-400 mt-2">Check MCP server connection</p>
+                    </div>
+                {% endif %}
+                
+                <div class="mt-6">
+                    <a href="/accounts" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-blue-600 bg-blue-50 hover:bg-blue-100 transition-colors">
+                        View All Accounts
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">
+                    <i class="fas fa-clock mr-2 text-green-600"></i>Recent Activity
+                </h3>
+            </div>
+            <div class="p-6">
+                {% if recent_transactions %}
+                    <div class="space-y-4">
+                        {% for txn in recent_transactions %}
+                        <div class="flex items-center justify-between py-3 border-b border-gray-100 last:border-b-0">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-exchange-alt text-gray-600 text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">{{ txn.get('description', 'Transaction') }}</p>
+                                    <p class="text-sm text-gray-500">{{ txn.get('date', 'Recent') }}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-semibold text-gray-900">
+                                    {% if txn.get('amount', 0) > 0 %}+{% endif %}${{ "%.2f"|format(txn.get('amount', 0)) }}
+                                </p>
+                                {% if txn.get('category') %}
+                                <p class="text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded-full">{{ txn.category }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-8">
+                        <i class="fas fa-receipt text-gray-300 text-4xl mb-4"></i>
+                        <p class="text-gray-500">No recent transactions</p>
+                        <p class="text-sm text-gray-400 mt-2">Make a payment to see activity</p>
+                    </div>
+                {% endif %}
+                
+                <div class="mt-6">
+                    <a href="/transactions" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-green-600 bg-green-50 hover:bg-green-100 transition-colors">
+                        View All Transactions
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Insights Section -->
+    <div class="mt-8 bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <div class="flex justify-between items-center">
+                <h3 class="text-lg font-medium text-gray-900">
+                    <i class="fas fa-lightbulb mr-2 text-yellow-600"></i>AI Insights
+                </h3>
+                <div 
+                    hx-get="/ai-summary" 
+                    hx-trigger="load, every 30s"
+                    hx-target="#ai-summary-content"
+                    class="text-sm text-blue-600 hover:text-blue-800 cursor-pointer"
+                >
+                    <i class="fas fa-sync-alt htmx-indicator"></i> Auto-updating
+                </div>
+            </div>
+        </div>
+        <div class="p-6" id="ai-summary-content">
+            {% if recent_insights %}
+                <div class="space-y-4">
+                    {% for insight in recent_insights %}
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg border-l-4 border-blue-500">
+                        <div class="flex items-start">
+                            <i class="fas fa-brain text-blue-600 mt-1 mr-3"></i>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-gray-900">{{ insight.title }}</h4>
+                                <p class="text-gray-700 text-sm mt-1">{{ insight.description }}</p>
+                                <div class="mt-2 flex items-center text-xs text-gray-500">
+                                    <span>{{ insight.insight_type.title() }}</span>
+                                    <span class="mx-2">•</span>
+                                    <span>{{ insight.created_at.strftime('%B %d, %Y') }}</span>
+                                    {% if insight.is_actionable %}
+                                    <span class="ml-2 bg-green-100 text-green-800 px-2 py-1 rounded-full">Actionable</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-8">
+                    <i class="fas fa-robot text-gray-300 text-4xl mb-4"></i>
+                    <p class="text-gray-500">AI is analyzing your spending patterns</p>
+                    <p class="text-sm text-gray-400 mt-2">Check back soon for personalized insights!</p>
+                    
+                    <div class="mt-4">
+                        <button 
+                            hx-post="/insights/generate" 
+                            hx-target="#ai-summary-content"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+                        >
+                            <i class="fas fa-magic mr-2"></i>Generate AI Insights
+                        </button>
+                    </div>
+                </div>
+            {% endif %}
+            
+            <div class="mt-6">
+                <a href="/insights" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-purple-600 bg-purple-50 hover:bg-purple-100 transition-colors">
+                    View All Insights
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mt-8 bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">
+                <i class="fas fa-bolt mr-2 text-yellow-500"></i>Quick Actions
+            </h3>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="/payments" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-paper-plane text-blue-600 text-2xl mb-2"></i>
+                    <span class="text-sm font-medium text-gray-900">Send Payment</span>
+                </a>
+                
+                <a href="/transactions" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-search text-green-600 text-2xl mb-2"></i>
+                    <span class="text-sm font-medium text-gray-900">Search Transactions</span>
+                </a>
+                
+                <a href="/insights" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-chart-pie text-purple-600 text-2xl mb-2"></i>
+                    <span class="text-sm font-medium text-gray-900">Spending Analysis</span>
+                </a>
+                
+                <button onclick="toggleSupportWidget()" class="flex flex-col items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-comments text-orange-600 text-2xl mb-2"></i>
+                    <span class="text-sm font-medium text-gray-900">AI Support</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Dashboard-specific functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        // Show welcome message on first login
+        {% if not user.last_login %}
+        showToast('Welcome to AI Banking! Your intelligent banking assistant is ready to help.', 'success');
+        {% endif %}
+        
+        // Auto-refresh dashboard data every 5 minutes
+        setInterval(() => {
+            window.location.reload();
+        }, 300000); // 5 minutes
+    });
+</script>
+{% endblock %}

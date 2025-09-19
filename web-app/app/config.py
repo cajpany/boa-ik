@@ -1,0 +1,63 @@
+"""
+Configuration settings for the AI Banking Web Application
+"""
+import os
+from typing import List
+from pydantic import BaseSettings
+
+class Settings(BaseSettings):
+    """Application settings with environment variable support"""
+    
+    # Application
+    APP_NAME: str = "AI Banking Platform"
+    APP_VERSION: str = "1.0.0"
+    DEBUG: bool = False
+    
+    # Security
+    SECRET_KEY: str = "your-secret-key-change-this-in-production"
+    SESSION_MAX_AGE: int = 3600  # 1 hour
+    HTTPS_ONLY: bool = False  # Set to True in production
+    ALLOWED_HOSTS: List[str] = ["*"]
+    CORS_ORIGINS: List[str] = ["*"]
+    
+    # Database
+    DATABASE_URL: str = "sqlite:///./banking_app.db"  # SQLite for development
+    DATABASE_ECHO: bool = False
+    
+    # External Services - Your existing endpoints
+    MCP_SERVER_URL: str = "http://34.29.142.69"
+    AI_AGENT_URL: str = "http://34.46.157.136"
+    BANK_FRONTEND_URL: str = "http://34.44.90.53"
+    
+    # API Timeouts
+    MCP_TIMEOUT: int = 30
+    AI_TIMEOUT: int = 60
+    
+    # Background Jobs
+    REDIS_URL: str = "redis://localhost:6379"  # For background tasks
+    
+    # Logging
+    LOG_LEVEL: str = "INFO"
+    
+    # Development settings
+    RELOAD: bool = True
+    
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+        case_sensitive = True
+
+# Create settings instance
+settings = Settings()
+
+# Environment-specific overrides
+if os.getenv("ENVIRONMENT") == "production":
+    settings.DEBUG = False
+    settings.HTTPS_ONLY = True
+    settings.DATABASE_ECHO = False
+    settings.RELOAD = False
+    settings.ALLOWED_HOSTS = ["your-domain.com", "localhost"]
+    settings.CORS_ORIGINS = ["https://your-domain.com"]
+elif os.getenv("ENVIRONMENT") == "development":
+    settings.DEBUG = True
+    settings.DATABASE_ECHO = True
