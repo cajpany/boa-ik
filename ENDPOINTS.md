@@ -2,10 +2,28 @@
 
 **Last Updated**: September 19, 2025  
 **Cluster**: gke-hackathon-cluster (us-central1)
+**Status**: 🚀 **AI SERVICES DEPLOYED AND LIVE!**
 
 ## 🎯 **Public Access**
 
-### **Bank of Anthos Frontend** 
+### **🤖 AI Services - LIVE DEMO URLS**
+
+#### **MCP Server** (Model Context Protocol Gateway)
+- **URL**: http://34.29.142.69
+- **Type**: LoadBalancer (External)
+- **Port**: 80 → 8080
+- **Status**: ✅ LIVE
+- **Purpose**: Bank of Anthos API gateway for AI agents
+
+#### **Transaction Intelligence Agent**
+- **URL**: http://34.46.157.136
+- **Type**: LoadBalancer (External) 
+- **Port**: 80 → 8080
+- **Status**: ✅ LIVE
+- **Purpose**: AI-powered transaction analysis with Gemini AI
+- **Documentation**: http://34.46.157.136/docs
+
+### **🏦 Bank of Anthos Frontend** 
 - **URL**: http://34.44.90.53
 - **Type**: LoadBalancer (External)
 - **Port**: 80
@@ -38,7 +56,59 @@
 | **accounts-db** | 34.118.225.56 | 5432 | PostgreSQL - User accounts |
 | **ledger-db** | 34.118.235.151 | 5432 | PostgreSQL - Transaction ledger |
 
-## 🧪 **Testing Commands**
+## 🧪 **AI Services Testing**
+
+### **🚀 Quick AI Demo Commands**
+```bash
+# Test MCP Server health and Bank of Anthos connectivity
+curl -s http://34.29.142.69/health | jq .
+curl -s http://34.29.142.69/mcp/status | jq .
+
+# Test AI Agent capabilities
+curl -s http://34.46.157.136/health | jq .
+curl -s http://34.46.157.136/agent/capabilities | jq .
+
+# Test AI transaction categorization
+curl -s -X POST http://34.46.157.136/agent/categorize \
+  -H "Content-Type: application/json" \
+  -d '{"username": "demo", "limit": 10}' | jq .
+```
+
+### **🐈 MCP Server API Endpoints**
+```bash
+# Base URL: http://34.29.142.69
+
+# Health and status
+GET  /health              # Service health + Bank connectivity  
+GET  /mcp/status          # MCP protocol status
+
+# User data (POST with JSON body)
+POST /mcp/user/profile       # {"username": "user"}
+POST /mcp/user/balance       # {"account_id": "123"}
+POST /mcp/user/contacts      # {"username": "user"}
+POST /mcp/transactions/history # {"account_id": "123", "limit": 100}
+
+# AI-optimized endpoints
+POST /mcp/banking/user-data           # Comprehensive user data
+POST /mcp/banking/transaction-analysis # Transaction data for AI
+```
+
+### **🤖 AI Agent API Endpoints**
+```bash
+# Base URL: http://34.46.157.136
+
+# Info and capabilities
+GET  /                     # API information
+GET  /health               # Agent health + dependencies
+GET  /agent/capabilities   # AI capabilities and categories
+GET  /docs                 # Interactive API documentation
+
+# AI analysis endpoints (POST with JSON body)
+POST /agent/categorize     # {"username": "user", "limit": 50}
+POST /agent/analyze        # {"username": "user", "days_back": 30}
+POST /agent/budget         # {"username": "user"}
+POST /agent/full-analysis  # {"username": "user"}
+```
 
 ### **Frontend Health Check**
 ```bash
@@ -95,13 +165,26 @@ curl http://localhost:8082/api/transactions?user_id=testuser&limit=10
 curl http://localhost:8081/api/balance?user_id=testuser
 ```
 
-## 📝 **Notes for Development**
+## 📝 **Architecture Notes**
 
-- **External Access**: Only frontend has external LoadBalancer
-- **Internal Communication**: Services communicate via ClusterIP
-- **DNS Resolution**: Services can reach each other by name (e.g., `http://userservice:8080`)
-- **Security**: All backend services are internal-only (good security practice)
+### **🎆 AI Services Architecture**
+- **MCP Server**: Gateway between AI agents and Bank of Anthos services
+- **Transaction Agent**: AI-powered analysis using Google Gemini 
+- **Integration**: MCP ↔ Bank of Anthos ↔ AI Agent ↔ Gemini AI
+- **Deployment**: Production-ready on GKE with LoadBalancer access
+
+### **🔒 Security & Access**
+- **External Access**: Frontend + AI Services have external LoadBalancers
+- **Internal Communication**: Bank services communicate via ClusterIP
+- **DNS Resolution**: Services reach each other by name (e.g., `http://userservice:8080`)
+- **API Security**: All services validate requests and handle errors gracefully
+
+### **🎨 Demo Features**
+- **Live AI Categorization**: Real-time transaction analysis
+- **Spending Insights**: AI-generated financial recommendations  
+- **Interactive Documentation**: FastAPI Swagger UI at `/docs`
+- **Health Monitoring**: All services have health check endpoints
 
 ---
 
-**🚀 Ready for AI Agent Integration!** Use these endpoints to build the MCP server and intelligent agents.
+**🎆 HACKATHON READY!** AI services are live and demonstrating intelligent Bank of Anthos integration!

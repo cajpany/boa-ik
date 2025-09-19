@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-server
+  namespace: default
+  labels:
+    app: mcp-server
+    component: ai-gateway
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mcp-server
+  template:
+    metadata:
+      labels:
+        app: mcp-server
+        component: ai-gateway
+    spec:
+      containers:
+      - name: mcp-server
+        image: us-central1-docker.pkg.dev/PROJECT_ID/gke-hackathon-repo/mcp-server:latest
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: PORT
+          value: "8080"
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-secrets
+              key: gemini-api-key
+        - name: PROJECT_ID
+          valueFrom:
+            configMapKeyRef:
+              name: ai-config
+              key: project-id
+        - name: BANK_OF_ANTHOS_BASE_URL
+          value: "http://userservice:8080"
+        - name: BALANCE_SERVICE_URL
+          value: "http://balancereader:8080"
+        - name: TRANSACTION_SERVICE_URL
+          value: "http://transactionhistory:8080"
+        - name: LEDGER_SERVICE_URL
+          value: "http://ledgerwriter:8080"
+        - name: CONTACTS_SERVICE_URL
+          value: "http://contacts:8080"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+      restartPolicy: Always

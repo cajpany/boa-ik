@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-config
+  namespace: default
+  labels:
+    component: ai-configuration
+data:
+  project-id: "PROJECT_ID_PLACEHOLDER"
+  region: "us-central1"
+  cluster-name: "gke-hackathon-cluster"
+  environment: "production"
+  # Bank of Anthos service endpoints (internal cluster DNS)
+  userservice-url: "http://userservice:8080"
+  balancereader-url: "http://balancereader:8080"
+  transactionhistory-url: "http://transactionhistory:8080"
+  ledgerwriter-url: "http://ledgerwriter:8080"
+  contacts-url: "http://contacts:8080"
+  # AI service configuration
+  mcp-server-url: "http://mcp-server:8080"
+  transaction-agent-url: "http://transaction-agent:8080"
+  # Features
+  enable-fraud-detection: "true"
+  enable-spending-insights: "true"
+  enable-transaction-categorization: "true"

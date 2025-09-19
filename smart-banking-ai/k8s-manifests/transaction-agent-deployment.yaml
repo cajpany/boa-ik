@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transaction-agent
+  namespace: default
+  labels:
+    app: transaction-agent
+    component: ai-intelligence
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: transaction-agent
+  template:
+    metadata:
+      labels:
+        app: transaction-agent
+        component: ai-intelligence
+    spec:
+      containers:
+      - name: transaction-agent
+        image: us-central1-docker.pkg.dev/PROJECT_ID/gke-hackathon-repo/transaction-agent:latest
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: PORT
+          value: "8080"
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-secrets
+              key: gemini-api-key
+        - name: PROJECT_ID
+          valueFrom:
+            configMapKeyRef:
+              name: ai-config
+              key: project-id
+        - name: MCP_SERVER_URL
+          value: "http://mcp-server:8080"
+        - name: AGENT_REGISTRY_URL
+          value: "http://agent-registry:8080"
+        - name: ENVIRONMENT
+          value: "production"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "300m"
+          limits:
+            memory: "1Gi"
+            cpu: "800m"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+      restartPolicy: Always

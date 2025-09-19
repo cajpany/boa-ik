@@ -1,0 +1,48 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai-services-ingress
+  namespace: default
+  labels:
+    component: ai-gateway
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: "ai-services-ip"
+    kubernetes.io/ingress.class: "gce"
+    kubernetes.io/ingress.allow-http: "true"
+spec:
+  ingressClassName: "gce"
+  rules:
+  - host: ai.bank-of-anthos.demo  # Update with your domain or use default
+    http:
+      paths:
+      - path: /mcp
+        pathType: Prefix
+        backend:
+          service:
+            name: mcp-server
+            port:
+              number: 8080
+      - path: /agent
+        pathType: Prefix
+        backend:
+          service:
+            name: transaction-agent
+            port:
+              number: 8080
+  # Default rule for IP-based access
+  - http:
+      paths:
+      - path: /mcp
+        pathType: Prefix
+        backend:
+          service:
+            name: mcp-server
+            port:
+              number: 8080
+      - path: /agent
+        pathType: Prefix
+        backend:
+          service:
+            name: transaction-agent
+            port:
+              number: 8080
