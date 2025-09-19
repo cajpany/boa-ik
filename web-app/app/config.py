@@ -16,9 +16,16 @@ class Settings(BaseSettings):
     # Security
     SECRET_KEY: str = "your-secret-key-change-this-in-production"
     SESSION_MAX_AGE: int = 3600  # 1 hour
+    SESSION_WARNING_TIME: int = 300  # 5 minutes before expiry
     HTTPS_ONLY: bool = False  # Set to True in production
     ALLOWED_HOSTS: List[str] = ["*"]
     CORS_ORIGINS: List[str] = ["*"]
+    
+    # Authentication
+    MAX_LOGIN_ATTEMPTS: int = 5
+    LOGIN_LOCKOUT_TIME: int = 300  # 5 minutes
+    PASSWORD_MIN_LENGTH: int = 8
+    REQUIRE_STRONG_PASSWORDS: bool = False  # For demo mode
     
     # Database
     DATABASE_URL: str = "sqlite:///./banking_app.db"  # SQLite for development

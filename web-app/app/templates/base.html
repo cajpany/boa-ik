@@ -136,6 +136,7 @@
                         
                         <!-- Logout -->
                         <form action="/auth/logout" method="post" class="inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                             <button type="submit" class="text-sm text-gray-500 hover:text-gray-700">
                                 <i class="fas fa-sign-out-alt"></i>
                             </button>
@@ -208,6 +209,12 @@
     
     <!-- Scripts -->
     <script>
+        // Global CSRF token for HTMX requests
+        {% if csrf_token %}
+        document.body.addEventListener('htmx:configRequest', function(event) {
+            event.detail.headers['X-CSRF-Token'] = '{{ csrf_token }}';
+        });
+        {% endif %}
         // Support widget functionality
         function toggleSupportWidget() {
             const panel = document.getElementById('support-widget-panel');
@@ -324,7 +331,13 @@
         // HTMX global events
         document.body.addEventListener('htmx:afterRequest', function(event) {
             if (event.detail.xhr.status >= 400) {
-                showToast('An error occurred. Please try again.', 'error');
+                if (event.detail.xhr.status === 403) {
+                    showToast('Security token expired. Please refresh the page.', 'warning');
+                } else if (event.detail.xhr.status === 429) {
+                    showToast('Too many requests. Please wait before trying again.', 'warning');
+                } else {
+                    showToast('An error occurred. Please try again.', 'error');
+                }
             }
         });
         

@@ -16,6 +16,7 @@ from contextlib import asynccontextmanager
 from .routes import auth, dashboard, transactions, payments, insights, support
 from .database import engine, Base
 from .config import settings
+from .middleware import CSRFMiddleware, SecurityHeadersMiddleware, RateLimitMiddleware
 
 # Configure logging
 logging.basicConfig(
@@ -53,11 +54,20 @@ app = FastAPI(
     redoc_url="/api/redoc"
 )
 
-# Security middleware
+# Security middleware (order matters - CSRF should be after session)
 app.add_middleware(
     TrustedHostMiddleware,
     allowed_hosts=settings.ALLOWED_HOSTS
 )
+
+# Add security headers middleware
+app.add_middleware(
+    SecurityHeadersMiddleware,
+    enable_hsts=settings.HTTPS_ONLY
+)
+
+# Add rate limiting middleware
+app.add_middleware(RateLimitMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
@@ -74,6 +84,12 @@ app.add_middleware(
     max_age=settings.SESSION_MAX_AGE,
     same_site="lax",
     https_only=settings.HTTPS_ONLY
+)
+
+# CSRF middleware (must be after SessionMiddleware)
+app.add_middleware(
+    CSRFMiddleware,
+    secret_key=settings.SECRET_KEY
 )
 
 # Static files

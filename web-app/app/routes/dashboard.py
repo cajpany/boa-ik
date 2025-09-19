@@ -13,6 +13,7 @@ from ..models.user import User
 from ..services.mcp_client import mcp_client
 from ..services.ai_client import ai_client
 from .auth import get_current_user
+from ..middleware.csrf import get_csrf_token
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
@@ -55,7 +56,11 @@ async def dashboard_page(
         
         return templates.TemplateResponse(
             "dashboard.html",
-            {"request": request, **dashboard_data}
+            {
+                "request": request, 
+                "csrf_token": get_csrf_token(request),
+                **dashboard_data
+            }
         )
         
     except Exception as e:
@@ -73,7 +78,8 @@ async def dashboard_page(
                 "recent_insights": [],
                 "mcp_status": "error",
                 "ai_status": "unknown",
-                "error": "Unable to load account data. Please try again."
+                "error": "Unable to load account data. Please try again.",
+                "csrf_token": get_csrf_token(request)
             }
         )
 
