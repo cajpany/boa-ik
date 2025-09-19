@@ -114,8 +114,7 @@ class GeminiClient:
         categories: List[str]
     ) -> str:
         """Create prompt for transaction categorization"""
-        return f\"\"\"
-You are a financial AI assistant that categorizes bank transactions.
+        return f"""You are a financial AI assistant that categorizes bank transactions.
 
 TRANSACTION DETAILS:
 - Description: {transaction.get('description', 'N/A')}
@@ -145,7 +144,7 @@ GUIDELINES:
 - Be consistent with similar transactions
 
 Respond with ONLY the JSON object:
-\"\"\"
+"""
     
     async def analyze_spending_patterns(
         self, 
@@ -202,8 +201,7 @@ Respond with ONLY the JSON object:
             if amount > 0:  # Only count outgoing transactions
                 category_totals[category] = category_totals.get(category, 0) + amount
         
-        return f\"\"\"
-You are a personal financial advisor AI analyzing spending patterns.
+        return f"""You are a personal financial advisor AI analyzing spending patterns.
 
 SPENDING SUMMARY:
 - Total Transactions: {transaction_count}
@@ -239,7 +237,7 @@ GUIDELINES:
 - Keep insights specific and relevant
 
 Respond with ONLY the JSON array:
-\"\"\"
+"""
     
     async def generate_budget_recommendations(
         self, 
@@ -282,8 +280,7 @@ Respond with ONLY the JSON array:
         user_goals: Optional[Dict[str, Any]]
     ) -> str:
         """Create prompt for budget recommendations"""
-        return f\"\"\"
-You are a financial planning AI creating personalized budget recommendations.
+        return f"""You are a financial planning AI creating personalized budget recommendations.
 
 CURRENT SPENDING ANALYSIS:
 {json.dumps(spending_analysis, indent=2)}
@@ -316,7 +313,7 @@ GUIDELINES:
 - Balance frugality with quality of life
 
 Respond with ONLY the JSON array:
-\"\"\"
+"""
     
     def _parse_categorization_response(
         self, 

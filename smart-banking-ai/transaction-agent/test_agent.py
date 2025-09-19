@@ -228,12 +228,18 @@ async def test_budget_recommendations():
         print(f"\\n📋 Generated {len(recommendations)} budget recommendations:")
         for i, rec in enumerate(recommendations, 1):
             change = rec.get('change_amount', 0)
+            if change is None:
+                change = 0
+            
             change_icon = "📉" if change < 0 else "📈" if change > 0 else "➡️"
             
             print(f"\\n{i}. {rec.get('category', 'Unknown Category')}")
             print(f"   Current: ${rec.get('current_spending', 0):.2f}")
             print(f"   Recommended: ${rec.get('recommended_budget', 0):.2f}")
-            print(f"   Change: {change_icon} ${change:.2f} ({rec.get('change_percentage', 0):.1f}%)")
+            change_pct = rec.get('change_percentage', 0)
+            if change_pct is None:
+                change_pct = 0
+            print(f"   Change: {change_icon} ${float(change):.2f} ({float(change_pct):.1f}%)")
             print(f"   Reasoning: {rec.get('reasoning', 'No reasoning provided')}")
             
             tips = rec.get('tips', [])
