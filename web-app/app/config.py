@@ -3,7 +3,7 @@ Configuration settings for the AI Banking Web Application
 """
 import os
 from typing import List
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     """Application settings with environment variable support"""
@@ -59,6 +59,7 @@ class Settings(BaseSettings):
         env_file = ".env"
         env_file_encoding = "utf-8"
         case_sensitive = True
+        extra = "ignore"  # Allow extra environment variables
 
 # Create settings instance
 settings = Settings()

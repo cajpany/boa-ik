@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Live AI Banking Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full bg-white rounded-lg shadow-md p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">🏦 Live AI Banking</h1>
+            <p class="text-gray-600 mt-2">AI-Enhanced Bank of Anthos Demo</p>
+            <div class="mt-4 px-3 py-2 bg-green-100 text-green-800 text-sm rounded-lg">
+                🌟 Connected to Live AI Services
+            </div>
+        </div>
+        
+        <form method="post" action="/login" class="space-y-6">
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    value="demo" 
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Enter any username"
+                >
+            </div>
+            
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    value="password" 
+                    required
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Enter any password"
+                >
+            </div>
+            
+            {% if error %}
+            <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+                {{ error }}
+            </div>
+            {% endif %}
+            
+            <button 
+                type="submit" 
+                class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+            >
+                🚀 Access Live AI Banking Demo
+            </button>
+        </form>
+        
+        <!-- Demo Info -->
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <h3 class="text-sm font-medium text-blue-800 mb-2">Demo Information</h3>
+            <ul class="text-xs text-blue-700 space-y-1">
+                <li>• Use any username/password combination to login</li>
+                <li>• Connects to live MCP server at {{ mcp_url if mcp_url else "34.29.142.69" }}</li>
+                <li>• Uses real Gemini AI for transaction analysis</li>
+                <li>• Shows live service status and capabilities</li>
+            </ul>
+        </div>
+        
+        <!-- Service Links -->
+        <div class="mt-6 text-center space-y-2">
+            <div class="text-xs text-gray-500">External Services</div>
+            <div class="space-x-4">
+                <a href="{{ bank_frontend_url }}" target="_blank" class="text-xs text-blue-600 hover:text-blue-800">
+                    🏦 Bank Frontend
+                </a>
+                <a href="http://34.46.157.136/docs" target="_blank" class="text-xs text-purple-600 hover:text-purple-800">
+                    🤖 AI API Docs
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

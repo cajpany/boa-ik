@@ -137,18 +137,36 @@ class MCPClient:
     async def get_user_profile(self, username: str) -> Optional[UserProfileResponse]:
         """Get user profile from Bank of Anthos"""
         try:
-            data = await self._make_request('GET', f'/users/{username}')
-            return UserProfileResponse(**data)
+            data = await self._make_request('POST', '/mcp/user/profile', 
+                                          data={'username': username})
+            if data.get('success'):
+                profile_data = data.get('data')
+                if profile_data:
+                    return UserProfileResponse(**profile_data)
+            return None
         except Exception as e:
             logger.error(f"Failed to get user profile for {username}: {str(e)}")
             return None
     
-    async def get_user_accounts(self, username: str) -> List[AccountBalance]:
+    async def get_user_accounts(self, username: str, account_id: str = "1234567890") -> List[AccountBalance]:
         """Get user account balances"""
         try:
-            data = await self._make_request('GET', f'/users/{username}/accounts')
-            accounts = data.get('accounts', [])
-            return [AccountBalance(**account) for account in accounts]
+            # Use the comprehensive banking data endpoint
+            data = await self._make_request('POST', '/mcp/banking/user-data', 
+                                          data={'username': username, 'account_id': account_id})
+            if data.get('success'):
+                banking_data = data.get('data', {})
+                balance = banking_data.get('balance')
+                if balance is not None:
+                    # Create a mock AccountBalance object since we have limited data
+                    account_balance = {
+                        'account_id': account_id,
+                        'balance': float(balance),
+                        'currency': 'USD',
+                        'account_name': 'Main Account'
+                    }
+                    return [AccountBalance(**account_balance)]
+            return []
         except Exception as e:
             logger.error(f"Failed to get accounts for {username}: {str(e)}")
             return []
@@ -156,23 +174,22 @@ class MCPClient:
     async def get_user_transactions(
         self, 
         username: str, 
+        account_id: str = "1234567890",
         limit: int = 50,
         days_back: Optional[int] = None
     ) -> List[Transaction]:
         """Get user transaction history"""
         try:
-            params = {'limit': limit}
-            if days_back:
-                params['days_back'] = days_back
-                
-            data = await self._make_request(
-                'GET', 
-                f'/users/{username}/transactions', 
-                params=params
-            )
+            # Use MCP transaction analysis endpoint
+            data = await self._make_request('POST', '/mcp/banking/transaction-analysis', 
+                                          data={'account_id': account_id, 'limit': limit})
             
-            transactions = data.get('transactions', [])
-            return [Transaction(**txn) for txn in transactions]
+            if data.get('success'):
+                analysis_data = data.get('data', {})
+                transactions = analysis_data.get('transactions', [])
+                return [Transaction(**txn) for txn in transactions]
+            
+            return []
             
         except Exception as e:
             logger.error(f"Failed to get transactions for {username}: {str(e)}")
@@ -181,9 +198,13 @@ class MCPClient:
     async def get_user_contacts(self, username: str) -> List[ContactInfo]:
         """Get user contacts"""
         try:
-            data = await self._make_request('GET', f'/users/{username}/contacts')
-            contacts = data.get('contacts', [])
-            return [ContactInfo(**contact) for contact in contacts]
+            data = await self._make_request('POST', '/mcp/user/contacts', 
+                                          data={'username': username})
+            if data.get('success'):
+                contact_data = data.get('data', {})
+                contacts = contact_data.get('contacts', [])
+                return [ContactInfo(**contact) for contact in contacts]
+            return []
         except Exception as e:
             logger.error(f"Failed to get contacts for {username}: {str(e)}")
             return []

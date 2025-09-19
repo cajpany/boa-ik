@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Demo - Live AI Banking Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        .json-viewer {
+            background: #1a1a1a;
+            color: #f8f8f2;
+            border-radius: 0.5rem;
+            overflow: auto;
+            max-height: 300px;
+        }
+        .capability-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .result-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gray-900">🤖 AI Demo - Live Banking Intelligence</h1>
+                    <span class="ml-3 px-2 py-1 bg-purple-100 text-purple-800 text-xs font-medium rounded-full">
+                        GEMINI AI
+                    </span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-500">
+                        User: <span class="font-medium">{{ username }}</span>
+                    </div>
+                    <a href="/dashboard" class="text-sm text-blue-600 hover:text-blue-800">← Dashboard</a>
+                    <a href="/logout" class="text-sm text-red-600 hover:text-red-800">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- AI Capabilities Overview -->
+        <div class="capability-card p-6 rounded-lg shadow-md text-white mb-8">
+            <h2 class="text-xl font-semibold mb-4 flex items-center">
+                <span class="material-icons mr-2">psychology</span>
+                Live AI Capabilities
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {% if capabilities and capabilities.supported_categories %}
+                    {% for category in capabilities.supported_categories[:8] %}
+                    <div class="bg-white bg-opacity-20 rounded p-3 text-center">
+                        <div class="text-sm font-medium">{{ category }}</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-4 text-center opacity-75">
+                        <p>AI capabilities loading...</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mt-4 text-sm opacity-90">
+                <div class="flex items-center space-x-6">
+                    <span>🧠 Model: {{ capabilities.ai_model if capabilities else "Gemini AI" }}</span>
+                    <span>🚀 Version: {{ capabilities.version if capabilities else "1.0" }}</span>
+                    <span>🔗 Live Connection: Active</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AI Analysis Results -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Transaction Categorization -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <span class="material-icons mr-2 text-blue-600">category</span>
+                    Transaction Categorization
+                </h3>
+                
+                {% if ai_results.categorize %}
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Total Transactions:</span>
+                        <span class="font-medium">{{ ai_results.categorize.total_transactions or 0 }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Processing Time:</span>
+                        <span class="font-medium">{{ "%.3f"|format(ai_results.categorize.processing_time or 0) }}s</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Status:</span>
+                        <span class="text-green-600 font-medium">
+                            {{ "Success" if ai_results.categorize.success else "Error" }}
+                        </span>
+                    </div>
+                </div>
+                
+                <details class="mt-4">
+                    <summary class="cursor-pointer text-sm text-gray-500 hover:text-gray-700">
+                        📋 View Raw Response
+                    </summary>
+                    <pre class="json-viewer mt-2 p-3 text-xs">{{ ai_results.categorize|tojson(indent=2) }}</pre>
+                </details>
+                {% else %}
+                <p class="text-gray-500 text-sm">No categorization data available</p>
+                {% endif %}
+            </div>
+            
+            <!-- Spending Analysis -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <span class="material-icons mr-2 text-green-600">analytics</span>
+                    Spending Analysis
+                </h3>
+                
+                {% if ai_results.analyze %}
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Insights Generated:</span>
+                        <span class="font-medium">{{ ai_results.analyze.insights|length if ai_results.analyze.insights else 0 }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Processing Time:</span>
+                        <span class="font-medium">{{ "%.3f"|format(ai_results.analyze.processing_time or 0) }}s</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Status:</span>
+                        <span class="text-green-600 font-medium">
+                            {{ "Success" if ai_results.analyze.success else "Error" }}
+                        </span>
+                    </div>
+                </div>
+                
+                <details class="mt-4">
+                    <summary class="cursor-pointer text-sm text-gray-500 hover:text-gray-700">
+                        📋 View Raw Response
+                    </summary>
+                    <pre class="json-viewer mt-2 p-3 text-xs">{{ ai_results.analyze|tojson(indent=2) }}</pre>
+                </details>
+                {% else %}
+                <p class="text-gray-500 text-sm">No analysis data available</p>
+                {% endif %}
+            </div>
+            
+            <!-- Budget Recommendations -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <span class="material-icons mr-2 text-purple-600">savings</span>
+                    Budget Recommendations
+                </h3>
+                
+                {% if ai_results.budget %}
+                <div class="space-y-3">
+                    {% if ai_results.budget.recommendations %}
+                    <div class="space-y-2">
+                        {% for rec in ai_results.budget.recommendations[:3] %}
+                        <div class="bg-purple-50 border border-purple-200 rounded p-2">
+                            <p class="text-sm text-purple-700">{{ rec }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="text-sm text-gray-600">Processing Time:</span>
+                        <span class="font-medium">{{ "%.3f"|format(ai_results.budget.processing_time or 0) }}s</span>
+                    </div>
+                </div>
+                
+                <details class="mt-4">
+                    <summary class="cursor-pointer text-sm text-gray-500 hover:text-gray-700">
+                        📋 View Raw Response
+                    </summary>
+                    <pre class="json-viewer mt-2 p-3 text-xs">{{ ai_results.budget|tojson(indent=2) }}</pre>
+                </details>
+                {% else %}
+                <p class="text-gray-500 text-sm">No budget data available</p>
+                {% endif %}
+            </div>
+            
+            <!-- Full Analysis -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <span class="material-icons mr-2 text-orange-600">assessment</span>
+                    Full AI Analysis
+                </h3>
+                
+                {% if ai_results.full %}
+                <div class="space-y-3">
+                    {% if ai_results.full.analysis %}
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <span class="text-gray-600">Total Transactions:</span>
+                            <div class="font-medium">{{ ai_results.full.analysis.total_transactions or 0 }}</div>
+                        </div>
+                        <div>
+                            <span class="text-gray-600">Insights:</span>
+                            <div class="font-medium">{{ ai_results.full.analysis.spending_insights|length if ai_results.full.analysis.spending_insights else 0 }}</div>
+                        </div>
+                        <div>
+                            <span class="text-gray-600">Recommendations:</span>
+                            <div class="font-medium">{{ ai_results.full.analysis.budget_recommendations|length if ai_results.full.analysis.budget_recommendations else 0 }}</div>
+                        </div>
+                        <div>
+                            <span class="text-gray-600">Processing Time:</span>
+                            <div class="font-medium">{{ "%.3f"|format(ai_results.full.processing_time or 0) }}s</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <details class="mt-4">
+                    <summary class="cursor-pointer text-sm text-gray-500 hover:text-gray-700">
+                        📋 View Raw Response
+                    </summary>
+                    <pre class="json-viewer mt-2 p-3 text-xs">{{ ai_results.full|tojson(indent=2) }}</pre>
+                </details>
+                {% else %}
+                <p class="text-gray-500 text-sm">No full analysis data available</p>
+                {% endif %}
+            </div>
+            
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-wrap gap-4 justify-center">
+            <button onclick="location.reload()" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                🔄 Refresh AI Analysis
+            </button>
+            <a href="{{ ai_agent_url }}/docs" target="_blank" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                📚 AI Agent API Docs
+            </a>
+            <a href="/dashboard" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                🏠 Return to Dashboard
+            </a>
+        </div>
+        
+        <!-- Technical Details -->
+        <div class="mt-12 bg-gray-50 border border-gray-200 rounded-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <span class="material-icons mr-2">settings</span>
+                Technical Details
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div>
+                    <h4 class="font-medium text-gray-700 mb-2">AI Service</h4>
+                    <ul class="space-y-1 text-gray-600">
+                        <li>🔗 URL: {{ ai_agent_url }}</li>
+                        <li>🧠 Model: Gemini 1.5 Flash</li>
+                        <li>🔄 Status: Live</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium text-gray-700 mb-2">Analysis Types</h4>
+                    <ul class="space-y-1 text-gray-600">
+                        <li>📊 Transaction Categorization</li>
+                        <li>📈 Spending Analysis</li>
+                        <li>💰 Budget Recommendations</li>
+                        <li>🎯 Financial Insights</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium text-gray-700 mb-2">Integration</h4>
+                    <ul class="space-y-1 text-gray-600">
+                        <li>🏦 Bank of Anthos Data</li>
+                        <li>🌐 MCP Protocol Gateway</li>
+                        <li>⚡ Real-time Processing</li>
+                        <li>📊 Live Dashboard Updates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-sm text-gray-500">
+            <p>🤖 Live AI Banking Demo - Powered by Google Gemini AI</p>
+            <p class="mt-1">Real-time AI analysis of banking data with sub-second response times</p>
+        </footer>
+        
+    </main>
+</body>
+</html>

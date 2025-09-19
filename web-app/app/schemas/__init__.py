@@ -12,11 +12,12 @@ from .mcp_schemas import (
     ContactInfo
 )
 
-from .auth_schemas import (
-    LoginRequest,
-    SessionStatus,
-    ProfileUpdate
-)
+# Auth schemas temporarily disabled - create auth_schemas.py if needed
+# from .auth_schemas import (
+#     LoginRequest,
+#     SessionStatus,
+#     ProfileUpdate
+# )
 
 from .ai_schemas import (
     SpendingAnalysisResponse,
@@ -46,10 +47,10 @@ __all__ = [
     "TransactionAnalysisResponse",
     "ContactInfo",
     
-    # Auth schemas
-    "LoginRequest",
-    "SessionStatus",
-    "ProfileUpdate",
+    # Auth schemas (disabled)
+    # "LoginRequest",
+    # "SessionStatus", 
+    # "ProfileUpdate",
     
     # AI schemas
     "SpendingAnalysisResponse",

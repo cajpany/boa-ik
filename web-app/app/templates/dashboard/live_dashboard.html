@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live AI Banking Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-connected { background-color: #10B981; }
+        .status-error { background-color: #EF4444; }
+        .status-unknown { background-color: #F59E0B; }
+        .service-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .ai-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .data-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gray-900">🏦 Live AI Banking Platform</h1>
+                    <span class="ml-3 px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">
+                        LIVE DEMO
+                    </span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-500">
+                        Welcome, <span class="font-medium">{{ username }}</span>
+                    </div>
+                    <a href="/logout" class="text-sm text-red-600 hover:text-red-800">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Service Status Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <!-- MCP Server Status -->
+            <div class="service-card p-6 rounded-lg shadow-md text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold">MCP Server</h3>
+                        <p class="text-sm opacity-90">Bank Data Gateway</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="flex items-center">
+                            <span class="status-indicator {% if mcp_status == 'connected' %}status-connected{% elif mcp_status == 'error' %}status-error{% else %}status-unknown{% endif %}"></span>
+                            <span class="text-sm font-medium">{{ mcp_status|title }}</span>
+                        </div>
+                        {% if bank_services %}
+                        <div class="text-xs mt-1">
+                            Services: {{ bank_services.values()|list|length }} active
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Agent Status -->
+            <div class="ai-card p-6 rounded-lg shadow-md text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold">AI Agent</h3>
+                        <p class="text-sm opacity-90">Gemini Intelligence</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="flex items-center">
+                            <span class="status-indicator {% if ai_status == 'active' %}status-connected{% elif ai_status == 'error' %}status-error{% else %}status-unknown{% endif %}"></span>
+                            <span class="text-sm font-medium">{{ ai_status|title }}</span>
+                        </div>
+                        <div class="text-xs mt-1">
+                            {% if ai_processing_time %}
+                            Response: {{ "%.3f"|format(ai_processing_time) }}s
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Account Balance -->
+            <div class="data-card p-6 rounded-lg shadow-md text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold">Account Balance</h3>
+                        <p class="text-sm opacity-90">Main Account</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold">
+                            ${{ "%.2f"|format(balance) }}
+                        </div>
+                        <div class="text-xs">
+                            {% if user_data.timestamp %}
+                            Updated: {{ user_data.timestamp[:10] if user_data.timestamp else "N/A" }}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Live Banking Data -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <span class="material-icons mr-2 text-blue-600">account_balance</span>
+                    Live Banking Data
+                </h2>
+                
+                {% if error %}
+                <div class="bg-red-50 border border-red-200 rounded-md p-4 mb-4">
+                    <div class="flex">
+                        <span class="material-icons text-red-400 mr-2">error</span>
+                        <div class="text-red-700">
+                            <h4 class="text-sm font-medium">Connection Error</h4>
+                            <p class="text-sm">{{ error }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="space-y-4">
+                    <div class="border-l-4 border-blue-400 pl-4">
+                        <h4 class="font-medium text-gray-700">User Profile</h4>
+                        <p class="text-sm text-gray-600">
+                            {% if user_data.profile %}
+                            Profile loaded successfully
+                            {% else %}
+                            No profile data available
+                            {% endif %}
+                        </p>
+                    </div>
+                    
+                    <div class="border-l-4 border-green-400 pl-4">
+                        <h4 class="font-medium text-gray-700">Account Balance</h4>
+                        <p class="text-sm text-gray-600">
+                            {% if balance %}
+                            ${{ "%.2f"|format(balance) }} USD
+                            {% else %}
+                            No balance data available
+                            {% endif %}
+                        </p>
+                    </div>
+                    
+                    <div class="border-l-4 border-purple-400 pl-4">
+                        <h4 class="font-medium text-gray-700">Contacts</h4>
+                        <p class="text-sm text-gray-600">
+                            {{ contacts|length }} contact(s) found
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Raw Data Section -->
+                <details class="mt-6">
+                    <summary class="cursor-pointer text-sm text-gray-500 hover:text-gray-700">
+                        📋 View Raw MCP Data
+                    </summary>
+                    <pre class="mt-2 text-xs bg-gray-50 p-3 rounded border overflow-auto max-h-48">{{ user_data|tojson(indent=2) }}</pre>
+                </details>
+            </div>
+            
+            <!-- AI Analysis Results -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    <span class="material-icons mr-2 text-purple-600">psychology</span>
+                    AI Analysis Results
+                </h2>
+                
+                <div class="space-y-4">
+                    
+                    <div class="border-l-4 border-purple-400 pl-4">
+                        <h4 class="font-medium text-gray-700">Spending Insights</h4>
+                        {% if ai_insights and ai_insights|length > 0 %}
+                        <ul class="text-sm text-gray-600 mt-1 space-y-1">
+                            {% for insight in ai_insights[:3] %}
+                            <li>• {{ insight }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <p class="text-sm text-gray-600">No spending insights available (no transaction data)</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="border-l-4 border-green-400 pl-4">
+                        <h4 class="font-medium text-gray-700">Budget Recommendations</h4>
+                        {% if budget_recommendations and budget_recommendations|length > 0 %}
+                        <ul class="text-sm text-gray-600 mt-1 space-y-1">
+                            {% for rec in budget_recommendations[:3] %}
+                            <li>• {{ rec }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <p class="text-sm text-gray-600">No budget recommendations available</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="border-l-4 border-blue-400 pl-4">
+                        <h4 class="font-medium text-gray-700">Categorized Transactions</h4>
+                        <p class="text-sm text-gray-600">
+                            {{ categorized_transactions|length }} transaction(s) analyzed
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Raw AI Data Section -->
+                <details class="mt-6">
+                    <summary class="cursor-pointer text-sm text-gray-500 hover:text-gray-700">
+                        🤖 View Raw AI Analysis
+                    </summary>
+                    <pre class="mt-2 text-xs bg-gray-50 p-3 rounded border overflow-auto max-h-48">{{ ai_analysis|tojson(indent=2) }}</pre>
+                </details>
+            </div>
+            
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-wrap gap-4 justify-center">
+            <a href="/ai-demo" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                🤖 AI Demo Page
+            </a>
+            <a href="http://34.46.157.136/docs" target="_blank" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                📚 AI Agent API Docs
+            </a>
+            <a href="http://34.44.90.53" target="_blank" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                🏦 Bank of Anthos Frontend
+            </a>
+            <button onclick="location.reload()" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                🔄 Refresh Data
+            </button>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-sm text-gray-500">
+            <p>Last updated: {{ last_updated }}</p>
+            <p>🌟 Live AI Banking Demo - Bank of Anthos + Gemini AI Integration</p>
+            <p class="mt-2">
+                <a href="/health" class="text-blue-600 hover:text-blue-800">Health Check</a> | 
+                <a href="/api/status" class="text-blue-600 hover:text-blue-800">API Status</a>
+            </p>
+        </footer>
+        
+    </main>
+</body>
+</html>
