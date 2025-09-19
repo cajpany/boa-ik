@@ -369,12 +369,12 @@
                     
                     <!-- Recommendations -->
                     <div>
-                        <div class="text-lg font-bold text-gray-900 dark:text-white mb-4">📋 Recommendations:</div>
-                        <div class="space-y-3">
+                        <div style="color: #000000 !important; font-size: 1.25rem !important; font-weight: 900 !important; margin-bottom: 1rem !important;">📋 Recommendations:</div>
+                        <div class="space-y-4">
                             {% for recommendation in predictions.financial_health.recommendations %}
-                            <div class="flex items-start p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
-                                <span class="material-icons text-green-600 dark:text-green-400 mr-3 mt-0.5">check_circle</span>
-                                <span class="text-base font-medium text-gray-800 dark:text-gray-200">{{ recommendation }}</span>
+                            <div style="background: #ffffff; padding: 1rem; border-radius: 0.5rem; border: 2px solid #16a34a; display: flex; align-items: flex-start;">
+                                <span class="material-icons text-green-600 mr-3 mt-1">check_circle</span>
+                                <span style="color: #000000 !important; font-size: 1.125rem !important; font-weight: 700 !important; line-height: 1.5 !important;">{{ recommendation }}</span>
                             </div>
                             {% endfor %}
                         </div>
