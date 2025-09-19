@@ -487,12 +487,12 @@
                     {% endfor %}
                 </div>
                 
-                <div class="mt-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 rounded-lg">
+                <div class="mt-6 p-6 bg-white dark:bg-gray-100 rounded-lg border-2 border-purple-400 dark:border-purple-600">
                     <div class="flex items-start">
-                        <span class="material-icons text-purple-600 mr-2">auto_awesome</span>
-                        <div>
-                            <h4 class="font-medium text-purple-900 dark:text-purple-100 mb-1">Powered by Gemini AI</h4>
-                            <p class="text-sm text-purple-700 dark:text-purple-300">
+                        <span class="material-icons text-purple-600 mr-4 text-2xl">auto_awesome</span>
+                        <div style="background: #ffffff; padding: 1rem; border-radius: 0.5rem; width: 100%;">
+                            <h4 style="color: #7c3aed !important; font-size: 1.25rem !important; font-weight: 900 !important; margin-bottom: 0.5rem !important;">✨ Powered by Gemini AI</h4>
+                            <p style="color: #000000 !important; font-size: 1rem !important; font-weight: 600 !important; line-height: 1.5 !important; margin: 0 !important;">
                                 These predictions are generated using advanced AI models that analyze your spending patterns, 
                                 seasonal trends, and financial behavior to provide personalized recommendations.
                             </p>
@@ -502,8 +502,10 @@
             </div>
 
             <!-- Footer -->
-            <div class="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
-                Last updated: {{ last_updated }} | Predictions refresh every hour
+            <div class="mt-8 text-center p-4 bg-white dark:bg-gray-200 rounded-lg border">
+                <p style="color: #000000 !important; font-size: 1rem !important; font-weight: 600 !important; margin: 0 !important;">
+                    Last updated: {{ last_updated }} | Predictions refresh every hour
+                </p>
             </div>
         </main>
     </div>
