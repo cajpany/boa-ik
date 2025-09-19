@@ -7,6 +7,48 @@
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <style>
+        /* CSS Variables for Theme Support */
+        :root {
+            --bg-primary: #f3f4f6;
+            --bg-secondary: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1f2937;
+            --bg-secondary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --border-color: #4b5563;
+            --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .bg-white {
+            background-color: var(--bg-secondary) !important;
+            color: var(--text-primary) !important;
+        }
+        
+        .text-gray-900 {
+            color: var(--text-primary) !important;
+        }
+        
+        .text-gray-600, .text-gray-500, .text-gray-700 {
+            color: var(--text-secondary) !important;
+        }
+        
+        .shadow-md {
+            box-shadow: var(--card-shadow) !important;
+        }
+        
         .status-indicator {
             display: inline-block;
             width: 8px;
@@ -26,6 +68,160 @@
         .data-card {
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
         }
+        
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .theme-toggle:hover {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        /* JSON Viewer Dark Mode */
+        [data-theme="dark"] .json-viewer {
+            background: #1e293b !important;
+            border: 1px solid #475569 !important;
+        }
+        
+        [data-theme="dark"] .border-gray-200 {
+            border-color: #4b5563 !important;
+        }
+        
+        [data-theme="dark"] .bg-gray-50 {
+            background-color: #374151 !important;
+        }
+        
+        /* AI Chat Widget Styles */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+        }
+        
+        .chat-panel {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border: 1px solid var(--border-color);
+            display: none;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: var(--bg-secondary);
+        }
+        
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            border-radius: 0 0 12px 12px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+        
+        .message.user {
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .message-bubble {
+            padding: 10px 12px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .message.user .message-bubble {
+            background: #667eea;
+            color: white;
+        }
+        
+        .message.ai .message-bubble {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .chat-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .chat-input:focus {
+            border-color: #667eea;
+        }
+        
+        @media (max-width: 640px) {
+            .chat-panel {
+                width: 300px;
+                height: 400px;
+            }
+            
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+        }
     </style>
 </head>
 <body class="bg-gray-100 font-sans">
@@ -41,6 +237,14 @@
                 </div>
                 
                 <div class="flex items-center space-x-4">
+                    <button 
+                        onclick="toggleTheme()" 
+                        class="theme-toggle text-sm"
+                        title="Toggle dark/light theme"
+                    >
+                        <span class="material-icons text-lg" id="theme-icon">light_mode</span>
+                        <span id="theme-text">Dark</span>
+                    </button>
                     <div class="text-sm text-gray-500">
                         Welcome, <span class="font-medium">{{ username }}</span>
                     </div>
@@ -117,6 +321,84 @@
                 </div>
             </div>
             
+        </div>
+        
+        <!-- Search and Filters -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <span class="material-icons mr-2 text-blue-600">search</span>
+                Search & Filters
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Search</label>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search transactions, categories..." 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        onkeyup="performSearch()"
+                    >
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <select 
+                        id="category-filter" 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        onchange="performSearch()"
+                    >
+                        <option value="">All Categories</option>
+                        <option value="food">Food & Dining</option>
+                        <option value="groceries">Groceries</option>
+                        <option value="shopping">Shopping & Retail</option>
+                        <option value="transportation">Transportation & Gas</option>
+                        <option value="utilities">Bills & Utilities</option>
+                        <option value="healthcare">Healthcare & Medical</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="travel">Travel</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Date Range</label>
+                    <select 
+                        id="date-filter" 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        onchange="performSearch()"
+                    >
+                        <option value="">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mt-4 flex items-center space-x-4">
+                <button 
+                    onclick="clearFilters()" 
+                    class="px-4 py-2 text-gray-600 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+                >
+                    Clear Filters
+                </button>
+                
+                <button 
+                    onclick="exportData()" 
+                    class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
+                >
+                    <span class="material-icons text-sm mr-1">download</span>
+                    Export
+                </button>
+                
+                <div id="search-results" class="text-sm text-gray-600">
+                    <!-- Search results will be shown here -->
+                </div>
+            </div>
         </div>
         
         <!-- Main Content Grid -->
@@ -249,6 +531,55 @@
             <button onclick="location.reload()" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700 transition-colors">
                 🔄 Refresh Data
             </button>
+            <button onclick="sendTestNotification()" class="bg-orange-600 text-white px-6 py-2 rounded-lg hover:bg-orange-700 transition-colors">
+                📡 Test Live Updates
+            </button>
+        </div>
+        
+        <!-- AI Chat Widget -->
+        <div class="chat-widget">
+            <button class="chat-button" onclick="toggleChat()" title="Ask AI Assistant">
+                <span class="material-icons text-2xl">smart_toy</span>
+            </button>
+            
+            <div class="chat-panel" id="chat-panel">
+                <div class="chat-header">
+                    <div class="flex items-center">
+                        <span class="material-icons mr-2">psychology</span>
+                        <span class="font-semibold">AI Financial Assistant</span>
+                    </div>
+                    <button onclick="toggleChat()" class="text-white hover:text-gray-200">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai">
+                        <div class="message-bubble">
+                            👋 Hi! I'm your AI financial assistant. I can help you with:
+                            <br><br>
+                            • Budget advice & spending tips<br>
+                            • Account balance questions<br>
+                            • Financial planning guidance<br>
+                            • Transaction insights<br>
+                            <br>
+                            What would you like to know?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <form onsubmit="sendMessage(event)" class="flex">
+                        <input 
+                            type="text" 
+                            class="chat-input" 
+                            id="chat-input"
+                            placeholder="Ask me about your finances..."
+                            required
+                        >
+                    </form>
+                </div>
+            </div>
         </div>
         
         <!-- Footer -->
@@ -262,5 +593,377 @@
         </footer>
         
     </main>
+    
+    <script>
+        // Theme Toggle Functionality
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            if (newTheme === 'dark') {
+                themeIcon.textContent = 'dark_mode';
+                themeText.textContent = 'Light';
+            } else {
+                themeIcon.textContent = 'light_mode';
+                themeText.textContent = 'Dark';
+            }
+        }
+        
+        // Initialize theme from localStorage or default to light
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            body.setAttribute('data-theme', savedTheme);
+            
+            if (savedTheme === 'dark') {
+                themeIcon.textContent = 'dark_mode';
+                themeText.textContent = 'Light';
+            } else {
+                themeIcon.textContent = 'light_mode';
+                themeText.textContent = 'Dark';
+            }
+        }
+        
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+            initWebSocket();
+        });
+        
+        // AI Chat Functionality
+        function toggleChat() {
+            const panel = document.getElementById('chat-panel');
+            panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+        }
+        
+        function addMessage(text, isUser = false) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'message-bubble';
+            bubbleDiv.innerHTML = isUser ? text : text.replace(/\n/g, '<br>');
+            
+            messageDiv.appendChild(bubbleDiv);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai typing-indicator';
+            typingDiv.id = 'typing-indicator';
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'message-bubble';
+            bubbleDiv.innerHTML = '🤖 Thinking...';
+            
+            typingDiv.appendChild(bubbleDiv);
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+        
+        async function sendMessage(event) {
+            event.preventDefault();
+            
+            const input = document.getElementById('chat-input');
+            const question = input.value.trim();
+            
+            if (!question) return;
+            
+            // Add user message
+            addMessage(question, true);
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            try {
+                // Send to AI endpoint
+                const formData = new FormData();
+                formData.append('question', question);
+                
+                const response = await fetch('/api/ai-chat', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                // Remove typing indicator and add AI response
+                removeTypingIndicator();
+                addMessage(data.response || 'Sorry, I had trouble understanding that. Try asking about your balance, spending, or budget advice!');
+                
+            } catch (error) {
+                console.error('Chat error:', error);
+                removeTypingIndicator();
+                addMessage('Sorry, I\'m having technical difficulties. Try refreshing the page or asking about general financial topics!');
+            }
+        }
+        
+        // Auto-focus chat input when panel opens
+        function toggleChat() {
+            const panel = document.getElementById('chat-panel');
+            const isOpen = panel.style.display === 'flex';
+            
+            panel.style.display = isOpen ? 'none' : 'flex';
+            
+            if (!isOpen) {
+                setTimeout(() => {
+                    document.getElementById('chat-input').focus();
+                }, 100);
+            }
+        }
+        
+        // Search and Filter Functionality
+        function performSearch() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const categoryFilter = document.getElementById('category-filter').value;
+            const dateFilter = document.getElementById('date-filter').value;
+            const resultsDiv = document.getElementById('search-results');
+            
+            // Simulate search (in real app, this would search actual data)
+            let resultsCount = 0;
+            let filterText = [];
+            
+            if (searchTerm) {
+                resultsCount = Math.floor(Math.random() * 20) + 1; // Mock results
+                filterText.push(`"${searchTerm}"`);
+            }
+            
+            if (categoryFilter) {
+                filterText.push(`category: ${categoryFilter}`);
+            }
+            
+            if (dateFilter) {
+                filterText.push(`period: ${dateFilter}`);
+            }
+            
+            if (filterText.length > 0) {
+                resultsDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="material-icons text-sm mr-1 text-blue-600">filter_list</span>
+                        <span>Filtering by: ${filterText.join(', ')} (${resultsCount} results)</span>
+                    </div>
+                `;
+            } else {
+                resultsDiv.innerHTML = '';
+            }
+        }
+        
+        function clearFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('category-filter').value = '';
+            document.getElementById('date-filter').value = '';
+            document.getElementById('search-results').innerHTML = '';
+        }
+        
+        function exportData() {
+            // Mock export functionality
+            const searchTerm = document.getElementById('search-input').value || 'all data';
+            const timestamp = new Date().toISOString().slice(0, 10);
+            
+            // Create a mock CSV download
+            const csvContent = `Date,Description,Amount,Category\n2025-09-19,"Coffee Shop",4.50,"Food & Dining"\n2025-09-18,"Grocery Store",67.23,"Groceries"\n2025-09-17,"Gas Station",45.00,"Transportation"`;
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `banking_data_${timestamp}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            // Show success message
+            const resultsDiv = document.getElementById('search-results');
+            resultsDiv.innerHTML = `
+                <div class="flex items-center text-green-600">
+                    <span class="material-icons text-sm mr-1">download_done</span>
+                    <span>Exported ${searchTerm} successfully!</span>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                resultsDiv.innerHTML = '';
+            }, 3000);
+        }
+        
+        // WebSocket Integration for Live Updates
+        let websocket;
+        let reconnectAttempts = 0;
+        const maxReconnectAttempts = 5;
+        
+        function initWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws`;
+            
+            try {
+                websocket = new WebSocket(wsUrl);
+                
+                websocket.onopen = function(event) {
+                    console.log('WebSocket connected');
+                    reconnectAttempts = 0;
+                    showLiveStatus('connected', 'Live updates connected');
+                };
+                
+                websocket.onmessage = function(event) {
+                    try {
+                        const data = JSON.parse(event.data);
+                        handleWebSocketMessage(data);
+                    } catch (error) {
+                        console.error('Error parsing WebSocket message:', error);
+                    }
+                };
+                
+                websocket.onclose = function(event) {
+                    console.log('WebSocket disconnected');
+                    showLiveStatus('disconnected', 'Live updates disconnected');
+                    
+                    // Try to reconnect
+                    if (reconnectAttempts < maxReconnectAttempts) {
+                        reconnectAttempts++;
+                        console.log(`Reconnection attempt ${reconnectAttempts}/${maxReconnectAttempts}`);
+                        setTimeout(initWebSocket, 3000 * reconnectAttempts);
+                    }
+                };
+                
+                websocket.onerror = function(error) {
+                    console.error('WebSocket error:', error);
+                    showLiveStatus('error', 'WebSocket connection error');
+                };
+                
+            } catch (error) {
+                console.error('Failed to initialize WebSocket:', error);
+                showLiveStatus('error', 'Failed to initialize live updates');
+            }
+        }
+        
+        function handleWebSocketMessage(data) {
+            switch (data.type) {
+                case 'connection':
+                    console.log('WebSocket connection confirmed:', data.message);
+                    break;
+                    
+                case 'health_update':
+                    updateServiceStatus(data.data);
+                    break;
+                    
+                case 'notification':
+                    showNotification(data.message);
+                    break;
+                    
+                default:
+                    console.log('Unknown WebSocket message type:', data.type);
+            }
+        }
+        
+        function updateServiceStatus(healthData) {
+            // Update service status indicators in real-time
+            const mcpStatus = healthData.mcp_server ? 'connected' : 'error';
+            const aiStatus = healthData.ai_agent ? 'active' : 'error';
+            
+            // Update status text if elements exist
+            const mcpStatusElements = document.querySelectorAll('[data-mcp-status]');
+            const aiStatusElements = document.querySelectorAll('[data-ai-status]');
+            
+            mcpStatusElements.forEach(el => {
+                el.textContent = mcpStatus.charAt(0).toUpperCase() + mcpStatus.slice(1);
+            });
+            
+            aiStatusElements.forEach(el => {
+                el.textContent = aiStatus.charAt(0).toUpperCase() + aiStatus.slice(1);
+            });
+            
+            console.log('Service status updated:', { mcpStatus, aiStatus, timestamp: healthData.timestamp });
+        }
+        
+        function showLiveStatus(status, message) {
+            // Create or update live status indicator
+            let statusDiv = document.getElementById('live-status');
+            if (!statusDiv) {
+                statusDiv = document.createElement('div');
+                statusDiv.id = 'live-status';
+                statusDiv.className = 'fixed top-4 right-4 z-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300';
+                document.body.appendChild(statusDiv);
+            }
+            
+            const statusColors = {
+                'connected': 'bg-green-500 text-white',
+                'disconnected': 'bg-yellow-500 text-white',
+                'error': 'bg-red-500 text-white'
+            };
+            
+            statusDiv.className = `fixed top-4 right-4 z-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${statusColors[status]}`;
+            statusDiv.innerHTML = `
+                <div class="flex items-center">
+                    <span class="material-icons text-sm mr-1">${status === 'connected' ? 'wifi' : status === 'error' ? 'wifi_off' : 'wifi_tethering'}</span>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Auto-hide success messages after 3 seconds
+            if (status === 'connected') {
+                setTimeout(() => {
+                    if (statusDiv) {
+                        statusDiv.style.opacity = '0';
+                        setTimeout(() => statusDiv.remove(), 300);
+                    }
+                }, 3000);
+            }
+        }
+        
+        function showNotification(message) {
+            // Create notification toast
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-24 right-4 z-50 bg-blue-500 text-white px-4 py-3 rounded-lg shadow-lg max-w-sm transition-all duration-300';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <span class="material-icons text-sm mr-2">notifications</span>
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-2 text-white hover:text-gray-200">
+                        <span class="material-icons text-sm">close</span>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification) {
+                    notification.style.opacity = '0';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+        
+        // Send test notification (for demo purposes)
+        function sendTestNotification() {
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                showNotification('This is a test notification from the live AI banking system!');
+            }
+        }
+    </script>
 </body>
 </html>

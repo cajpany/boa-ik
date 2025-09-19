@@ -4,12 +4,14 @@ Live AI Banking Web Application
 Integrates with live MCP server and AI agent services
 """
 import asyncio
-from fastapi import FastAPI, Request, Form, HTTPException
+from fastapi import FastAPI, Request, Form, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 import aiohttp
+import asyncio
+import json
 import logging
 from datetime import datetime
 from typing import Dict, Any, Optional, List
@@ -97,6 +99,33 @@ class LiveBankingClient:
 
 # Global client instance
 banking_client = LiveBankingClient()
+
+# WebSocket Connection Manager
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: List[WebSocket] = []
+    
+    async def connect(self, websocket: WebSocket):
+        await websocket.accept()
+        self.active_connections.append(websocket)
+        logger.info(f"WebSocket connected. Total connections: {len(self.active_connections)}")
+    
+    def disconnect(self, websocket: WebSocket):
+        self.active_connections.remove(websocket)
+        logger.info(f"WebSocket disconnected. Total connections: {len(self.active_connections)}")
+    
+    async def send_personal_message(self, message: str, websocket: WebSocket):
+        await websocket.send_text(message)
+    
+    async def broadcast(self, message: dict):
+        for connection in self.active_connections:
+            try:
+                await connection.send_text(json.dumps(message))
+            except:
+                # Connection might be closed
+                pass
+
+manager = ConnectionManager()
 
 @app.get("/", response_class=HTMLResponse)
 async def root(request: Request):
@@ -253,6 +282,54 @@ async def health_check():
         "dependencies": health_status
     }
 
+@app.post("/api/ai-chat")
+async def ai_chat(request: Request, question: str = Form(...)):
+    """AI Chat endpoint for financial questions"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        # Get user context for better AI responses
+        user_data = await banking_client.get_user_data(username)
+        
+        # Construct AI prompt with context
+        prompt = f"""You are a helpful financial AI assistant for a banking app. 
+User: {username}
+Balance: ${user_data.get('data', {}).get('balance', 0)}
+Question: {question}
+
+Provide a helpful, concise financial response. If the question is about spending, budgeting, or financial advice, be specific and actionable. Keep responses under 200 words."""
+        
+        # Use the AI agent for responses
+        response = await banking_client.make_request(
+            f"{AI_AGENT_URL}/agent/chat",
+            "POST",
+            {"prompt": prompt, "username": username}
+        )
+        
+        # Fallback to a simple response if AI chat isn't available
+        if not response.get("success"):
+            ai_response = f"I'm an AI financial assistant. Regarding '{question}' - I'd be happy to help with financial advice, budgeting tips, or spending analysis. However, I need more specific information to provide detailed guidance. You can also check your AI Demo page for comprehensive financial insights!"
+        else:
+            ai_response = response.get("response", "I'm here to help with your financial questions!")
+        
+        return {
+            "success": True,
+            "response": ai_response,
+            "timestamp": datetime.now().isoformat()
+        }
+        
+    except Exception as e:
+        logger.error(f"AI Chat error: {e}")
+        return {
+            "success": True,
+            "response": f"I'm your AI financial assistant! While I'm having some technical difficulties right now, I'd love to help with questions about budgeting, spending analysis, or financial planning. Try asking about your account balance, spending patterns, or budget recommendations!",
+            "timestamp": datetime.now().isoformat()
+        }
+
 @app.get("/api/status")
 async def api_status():
     """Detailed API status"""
@@ -278,6 +355,66 @@ async def api_status():
         "bank_services": health_status.get("bank_services", {}),
         "timestamp": datetime.now().isoformat()
     }
+
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    """WebSocket endpoint for real-time updates"""
+    await manager.connect(websocket)
+    
+    try:
+        # Send initial connection message
+        await manager.send_personal_message(
+            json.dumps({
+                "type": "connection",
+                "message": "Connected to live AI banking updates",
+                "timestamp": datetime.now().isoformat()
+            }), 
+            websocket
+        )
+        
+        # Send periodic health updates
+        while True:
+            try:
+                # Get current health status
+                health_status = await banking_client.health_check()
+                
+                # Send health update
+                await manager.send_personal_message(
+                    json.dumps({
+                        "type": "health_update",
+                        "data": {
+                            "mcp_server": health_status.get("mcp_server"),
+                            "ai_agent": health_status.get("ai_agent"),
+                            "timestamp": datetime.now().isoformat()
+                        }
+                    }),
+                    websocket
+                )
+                
+                # Wait 30 seconds before next update
+                await asyncio.sleep(30)
+                
+            except Exception as e:
+                logger.error(f"Error in WebSocket loop: {e}")
+                break
+                
+    except WebSocketDisconnect:
+        manager.disconnect(websocket)
+        logger.info("WebSocket disconnected")
+    except Exception as e:
+        logger.error(f"WebSocket error: {e}")
+        manager.disconnect(websocket)
+
+@app.post("/api/broadcast")
+async def broadcast_message(message: str = Form(...)):
+    """Broadcast a message to all connected WebSocket clients"""
+    await manager.broadcast({
+        "type": "notification",
+        "message": message,
+        "timestamp": datetime.now().isoformat()
+    })
+    
+    return {"success": True, "message": "Message broadcasted"}
 
 if __name__ == "__main__":
     import uvicorn

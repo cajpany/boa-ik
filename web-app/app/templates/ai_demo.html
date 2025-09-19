@@ -7,6 +7,48 @@
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <style>
+        /* CSS Variables for Theme Support */
+        :root {
+            --bg-primary: #f3f4f6;
+            --bg-secondary: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #1f2937;
+            --bg-secondary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --border-color: #4b5563;
+            --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .bg-white {
+            background-color: var(--bg-secondary) !important;
+            color: var(--text-primary) !important;
+        }
+        
+        .text-gray-900, .text-gray-800 {
+            color: var(--text-primary) !important;
+        }
+        
+        .text-gray-600, .text-gray-500, .text-gray-700 {
+            color: var(--text-secondary) !important;
+        }
+        
+        .shadow-md {
+            box-shadow: var(--card-shadow) !important;
+        }
+        
         .json-viewer {
             background: #1a1a1a;
             color: #f8f8f2;
@@ -14,11 +56,44 @@
             overflow: auto;
             max-height: 300px;
         }
+        
+        [data-theme="dark"] .json-viewer {
+            background: #0f172a !important;
+            border: 1px solid #475569 !important;
+        }
+        
         .capability-card {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
         .result-card {
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .theme-toggle:hover {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        [data-theme="dark"] .border-gray-200 {
+            border-color: #4b5563 !important;
+        }
+        
+        [data-theme="dark"] .bg-gray-50 {
+            background-color: #374151 !important;
         }
     </style>
 </head>
@@ -35,6 +110,14 @@
                 </div>
                 
                 <div class="flex items-center space-x-4">
+                    <button 
+                        onclick="toggleTheme()" 
+                        class="theme-toggle text-sm"
+                        title="Toggle dark/light theme"
+                    >
+                        <span class="material-icons text-lg" id="theme-icon">light_mode</span>
+                        <span id="theme-text">Dark</span>
+                    </button>
                     <div class="text-sm text-gray-500">
                         User: <span class="font-medium">{{ username }}</span>
                     </div>
@@ -289,5 +372,49 @@
         </footer>
         
     </main>
+    
+    <script>
+        // Theme Toggle Functionality (same as dashboard)
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            if (newTheme === 'dark') {
+                themeIcon.textContent = 'dark_mode';
+                themeText.textContent = 'Light';
+            } else {
+                themeIcon.textContent = 'light_mode';
+                themeText.textContent = 'Dark';
+            }
+        }
+        
+        // Initialize theme from localStorage or default to light
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            body.setAttribute('data-theme', savedTheme);
+            
+            if (savedTheme === 'dark') {
+                themeIcon.textContent = 'dark_mode';
+                themeText.textContent = 'Light';
+            } else {
+                themeIcon.textContent = 'light_mode';
+                themeText.textContent = 'Dark';
+            }
+        }
+        
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', initTheme);
+    </script>
 </body>
 </html>
