@@ -1,0 +1,76 @@
+# Google Cloud and Personal Credentials
+.gcloud/
+gcp-key.json
+service-account-key.json
+credentials.json
+*-key.json
+*-credentials.json
+config.yaml
+
+# Personal configuration
+.env*
+!.env.example
+personal-notes.md
+my-*
+
+# Kubernetes
+*.kubeconfig
+kubeconfig
+.kube/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.staging
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build artifacts
+dist/
+build/
+target/
+*.jar
+*.war
+*.ear
+
+# Docker
+Dockerfile.build
+docker-compose.override.yml
+
+# Terraform
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
