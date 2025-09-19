@@ -73,4 +73,4 @@ docker-compose.override.yml
 *.tmp
 *.temp
 temp/
-tmp/
+tmp/bank-of-anthos/
