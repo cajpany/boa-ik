@@ -73,7 +73,7 @@ async def dashboard_page(
         }
         
         return templates.TemplateResponse(
-            "dashboard.html",
+            "dashboard/main.html",
             {
                 "request": request, 
                 "csrf_token": get_csrf_token(request),
@@ -86,7 +86,7 @@ async def dashboard_page(
         
         # Fallback dashboard with limited data
         return templates.TemplateResponse(
-            "dashboard.html",
+            "dashboard/main.html",
             {
                 "request": request,
                 "user": user,

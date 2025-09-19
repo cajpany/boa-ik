@@ -1,0 +1,700 @@
+{% extends "base.html" %}
+
+{% block title %}AI Recommendations - AI Banking Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .recommendation-card {
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+    
+    .recommendation-card:hover {
+        border-color: #3B82F6;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .priority-high { border-left: 4px solid #ef4444; }
+    .priority-medium { border-left: 4px solid #f59e0b; }
+    .priority-low { border-left: 4px solid #10b981; }
+    
+    .impact-badge {
+        animation: pulse 2s infinite;
+    }
+    
+    .progress-ring {
+        transition: stroke-dashoffset 0.5s ease-in-out;
+    }
+    
+    .action-button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: all 0.3s ease;
+    }
+    
+    .action-button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .savings-highlight {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes glow {
+        from { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+        to { box-shadow: 0 0 30px rgba(16, 185, 129, 0.6); }
+    }
+    
+    .completed-card {
+        opacity: 0.7;
+        background: #f9fafb;
+    }
+    
+    .filter-tab {
+        transition: all 0.2s ease;
+    }
+    
+    .filter-tab.active {
+        background: #3B82F6;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8" x-data="recommendationsApp()">
+    
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">
+                    <i class="fas fa-magic mr-3 text-purple-600"></i>AI Recommendations
+                </h1>
+                <p class="text-gray-600 mt-2">Personalized financial recommendations powered by artificial intelligence</p>
+            </div>
+            
+            <div class="mt-4 lg:mt-0 flex items-center space-x-4">
+                <!-- Potential Savings Summary -->
+                <div class="savings-highlight rounded-lg px-4 py-2">
+                    <div class="text-center">
+                        <div class="text-lg font-bold" x-text="'$' + totalPotentialSavings.toFixed(2)">$245.50</div>
+                        <div class="text-sm opacity-90">Potential Monthly Savings</div>
+                    </div>
+                </div>
+                
+                <!-- Refresh Recommendations -->
+                <button 
+                    @click="refreshRecommendations()"
+                    :disabled="isRefreshing"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+                >
+                    <i class="fas fa-sync mr-2" :class="{ 'animate-spin': isRefreshing }"></i>Refresh AI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters and Stats -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            <!-- Filter Tabs -->
+            <div class="lg:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-3">Filter Recommendations</label>
+                <div class="flex flex-wrap gap-2">
+                    <button 
+                        @click="selectedFilter = 'all'"
+                        :class="selectedFilter === 'all' ? 'filter-tab active' : 'filter-tab'"
+                        class="px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    >
+                        All (<span x-text="recommendations.length"></span>)
+                    </button>
+                    
+                    <button 
+                        @click="selectedFilter = 'high'"
+                        :class="selectedFilter === 'high' ? 'filter-tab active' : 'filter-tab'"
+                        class="px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    >
+                        High Priority (<span x-text="getFilteredCount('high')"></span>)
+                    </button>
+                    
+                    <button 
+                        @click="selectedFilter = 'actionable'"
+                        :class="selectedFilter === 'actionable' ? 'filter-tab active' : 'filter-tab'"
+                        class="px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    >
+                        Actionable (<span x-text="getFilteredCount('actionable')"></span>)
+                    </button>
+                    
+                    <button 
+                        @click="selectedFilter = 'completed'"
+                        :class="selectedFilter === 'completed' ? 'filter-tab active' : 'filter-tab'"
+                        class="px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    >
+                        Completed (<span x-text="getFilteredCount('completed')"></span>)
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Progress Stats -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-3">Overall Progress</label>
+                <div class="flex items-center">
+                    <div class="flex-1">
+                        <div class="flex justify-between text-sm text-gray-600 mb-1">
+                            <span>Completed</span>
+                            <span x-text="Math.round(completionRate) + '%'"></span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full transition-all duration-500" 
+                                 :style="{ width: completionRate + '%' }">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Impact Summary -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-3">Impact Summary</label>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-green-50 rounded-lg p-2">
+                        <div class="text-lg font-bold text-green-600" x-text="getImpactCount('positive')">8</div>
+                        <div class="text-xs text-green-700">Positive</div>
+                    </div>
+                    <div class="bg-yellow-50 rounded-lg p-2">
+                        <div class="text-lg font-bold text-yellow-600" x-text="getImpactCount('neutral')">3</div>
+                        <div class="text-xs text-yellow-700">Neutral</div>
+                    </div>
+                    <div class="bg-red-50 rounded-lg p-2">
+                        <div class="text-lg font-bold text-red-600" x-text="getImpactCount('warning')">2</div>
+                        <div class="text-xs text-red-700">Alerts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <template x-for="recommendation in filteredRecommendations" :key="recommendation.id">
+            <div class="recommendation-card bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden"
+                 :class="{ 
+                    'completed-card': recommendation.completed,
+                    'priority-high': recommendation.priority === 'high',
+                    'priority-medium': recommendation.priority === 'medium',
+                    'priority-low': recommendation.priority === 'low'
+                 }">
+                
+                <!-- Card Header -->
+                <div class="p-6 pb-4">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center"
+                             :style="{ backgroundColor: recommendation.category_color + '20' }">
+                            <i class="fas text-xl" :class="recommendation.icon" 
+                               :style="{ color: recommendation.category_color }"></i>
+                        </div>
+                        
+                        <div class="flex items-center space-x-2">
+                            <!-- Priority Badge -->
+                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"
+                                  :class="getPriorityBadgeClass(recommendation.priority)"
+                                  x-text="recommendation.priority + ' priority'"></span>
+                            
+                            <!-- Savings Badge -->
+                            <span x-show="recommendation.estimated_savings" 
+                                  class="impact-badge inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                                <i class="fas fa-dollar-sign mr-1"></i>
+                                <span x-text="'$' + recommendation.estimated_savings + '/mo'"></span>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Title and Description -->
+                    <div class="mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2" x-text="recommendation.title"></h3>
+                        <p class="text-gray-600 text-sm" x-text="recommendation.description"></p>
+                    </div>
+                    
+                    <!-- Progress Indicator (if applicable) -->
+                    <div x-show="recommendation.progress !== undefined" class="mb-4">
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-2">
+                            <span>Progress</span>
+                            <span x-text="recommendation.progress + '%'"></span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full transition-all duration-500"
+                                 :style="{ width: (recommendation.progress || 0) + '%' }">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Implementation Details -->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-1"></i>
+                                <span x-text="recommendation.time_to_implement"></span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-tasks mr-1"></i>
+                                <span x-text="recommendation.difficulty"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Confidence -->
+                    <div class="mb-6">
+                        <div class="flex items-center text-xs text-gray-500">
+                            <i class="fas fa-robot mr-2 text-blue-500"></i>
+                            <span>AI Confidence: </span>
+                            <span class="font-medium ml-1" x-text="recommendation.confidence + '%'"></span>
+                            <div class="ml-2 flex-1 bg-gray-200 rounded-full h-1">
+                                <div class="bg-blue-500 h-1 rounded-full transition-all duration-500"
+                                     :style="{ width: recommendation.confidence + '%' }">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Actions -->
+                <div class="px-6 pb-6">
+                    <div x-show="!recommendation.completed" class="space-y-3">
+                        <!-- Primary Action -->
+                        <button 
+                            @click="takeAction(recommendation)"
+                            class="action-button w-full py-3 px-4 text-white font-medium rounded-lg transition-all duration-200"
+                        >
+                            <i class="fas fa-play mr-2"></i>
+                            <span x-text="recommendation.action_text || 'Take Action'"></span>
+                        </button>
+                        
+                        <!-- Secondary Actions -->
+                        <div class="flex space-x-2">
+                            <button 
+                                @click="learnMore(recommendation)"
+                                class="flex-1 py-2 px-4 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-sm"
+                            >
+                                <i class="fas fa-info-circle mr-1"></i>Learn More
+                            </button>
+                            
+                            <button 
+                                @click="remindLater(recommendation)"
+                                class="flex-1 py-2 px-4 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-sm"
+                            >
+                                <i class="fas fa-clock mr-1"></i>Remind Later
+                            </button>
+                            
+                            <button 
+                                @click="dismissRecommendation(recommendation)"
+                                class="py-2 px-3 border border-gray-300 text-gray-500 rounded-lg hover:bg-gray-50 transition-colors"
+                            >
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Completed State -->
+                    <div x-show="recommendation.completed" class="text-center">
+                        <div class="flex items-center justify-center text-green-600 mb-2">
+                            <i class="fas fa-check-circle mr-2 text-xl"></i>
+                            <span class="font-medium">Completed!</span>
+                        </div>
+                        <p class="text-sm text-gray-500" x-text="'Completed on ' + recommendation.completed_date"></p>
+                        <button 
+                            @click="undoCompletion(recommendation)"
+                            class="mt-2 text-xs text-blue-600 hover:text-blue-800"
+                        >
+                            Mark as incomplete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <!-- Generate More Recommendations -->
+    <div class="text-center mb-8">
+        <button 
+            @click="generateMoreRecommendations()"
+            :disabled="generatingMore"
+            class="bg-gradient-to-r from-purple-500 to-blue-600 text-white px-8 py-3 rounded-lg hover:from-purple-600 hover:to-blue-700 transition-all duration-200 disabled:opacity-50"
+        >
+            <i class="fas fa-plus mr-2" :class="{ 'animate-spin': generatingMore }"></i>
+            Generate More Recommendations
+        </button>
+    </div>
+
+    <!-- Recommendation Detail Modal -->
+    <div x-show="showDetailModal" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50"
+         style="display: none;">
+        
+        <div class="relative top-20 mx-auto p-5 border w-96 max-w-md shadow-lg rounded-md bg-white">
+            <div class="mt-3" x-show="selectedRecommendation">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900" x-text="selectedRecommendation?.title"></h3>
+                    <button @click="closeDetailModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-medium text-gray-900 mb-2">How This Helps</h4>
+                        <p class="text-sm text-gray-600" x-text="selectedRecommendation?.detailed_explanation"></p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-medium text-gray-900 mb-2">Steps to Implement</h4>
+                        <ul class="space-y-1">
+                            <template x-for="step in (selectedRecommendation?.implementation_steps || [])" :key="step">
+                                <li class="text-sm text-gray-600 flex items-start">
+                                    <span class="inline-block w-2 h-2 bg-blue-500 rounded-full mr-3 mt-2 flex-shrink-0"></span>
+                                    <span x-text="step"></span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                    
+                    <div x-show="selectedRecommendation?.estimated_savings">
+                        <h4 class="font-medium text-gray-900 mb-2">Potential Savings</h4>
+                        <div class="bg-green-50 rounded-lg p-3">
+                            <div class="text-2xl font-bold text-green-600" x-text="'$' + (selectedRecommendation?.estimated_savings || 0) + '/month'"></div>
+                            <div class="text-sm text-green-700">Based on your spending patterns</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button 
+                        @click="closeDetailModal()"
+                        class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200"
+                    >
+                        Close
+                    </button>
+                    <button 
+                        @click="takeActionFromModal()"
+                        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                    >
+                        Take Action
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    function recommendationsApp() {
+        return {
+            // Data
+            selectedFilter: 'all',
+            isRefreshing: false,
+            generatingMore: false,
+            showDetailModal: false,
+            selectedRecommendation: null,
+            totalPotentialSavings: 245.50,
+            completionRate: 35,
+            
+            recommendations: [
+                {
+                    id: 1,
+                    title: 'Optimize Coffee Spending',
+                    description: 'You spend $78/month on coffee. Brewing at home 3 days per week could save you money.',
+                    category: 'savings',
+                    category_color: '#10b981',
+                    icon: 'fa-coffee',
+                    priority: 'high',
+                    estimated_savings: 45,
+                    time_to_implement: 'immediate',
+                    difficulty: 'easy',
+                    confidence: 89,
+                    progress: 25,
+                    completed: false,
+                    action_text: 'Create Coffee Budget',
+                    detailed_explanation: 'Based on your transaction history, you visit coffee shops 4-5 times per week. By reducing this to 2-3 times and making coffee at home, you can maintain your caffeine routine while saving significantly.',
+                    implementation_steps: [
+                        'Purchase a quality coffee maker or French press',
+                        'Buy your favorite coffee beans in bulk',
+                        'Set aside specific days for coffee shop visits',
+                        'Track your coffee spending for one month'
+                    ]
+                },
+                {
+                    id: 2,
+                    title: 'Subscription Audit',
+                    description: 'You have 3 unused subscriptions costing $47/month. Consider canceling services you don\'t use.',
+                    category: 'expense',
+                    category_color: '#ef4444',
+                    icon: 'fa-sync',
+                    priority: 'high',
+                    estimated_savings: 47,
+                    time_to_implement: 'short-term',
+                    difficulty: 'easy',
+                    confidence: 95,
+                    completed: false,
+                    action_text: 'Review Subscriptions',
+                    detailed_explanation: 'AI has identified recurring charges for services with low or no recent usage activity.',
+                    implementation_steps: [
+                        'List all active subscriptions',
+                        'Check last usage date for each service',
+                        'Cancel unused subscriptions',
+                        'Set calendar reminders for annual renewals'
+                    ]
+                },
+                {
+                    id: 3,
+                    title: 'Grocery Store Optimization',
+                    description: 'Shopping at different stores based on your purchase patterns could save 15-20%.',
+                    category: 'optimization',
+                    category_color: '#3b82f6',
+                    icon: 'fa-shopping-cart',
+                    priority: 'medium',
+                    estimated_savings: 32,
+                    time_to_implement: 'short-term',
+                    difficulty: 'moderate',
+                    confidence: 76,
+                    progress: 60,
+                    completed: false,
+                    action_text: 'Optimize Shopping',
+                    detailed_explanation: 'Analysis of your grocery spending shows potential savings by strategic store selection.',
+                    implementation_steps: [
+                        'Compare prices at nearby stores',
+                        'Use store apps for coupons and deals',
+                        'Plan weekly meal prep',
+                        'Consider store brands for common items'
+                    ]
+                },
+                {
+                    id: 4,
+                    title: 'Emergency Fund Goal',
+                    description: 'Build your emergency fund to 3 months of expenses. You\'re currently at 40% of this goal.',
+                    category: 'savings',
+                    category_color: '#8b5cf6',
+                    icon: 'fa-shield-alt',
+                    priority: 'medium',
+                    time_to_implement: 'long-term',
+                    difficulty: 'moderate',
+                    confidence: 88,
+                    progress: 40,
+                    completed: false,
+                    action_text: 'Increase Savings',
+                    detailed_explanation: 'A proper emergency fund protects against unexpected expenses and provides financial security.',
+                    implementation_steps: [
+                        'Calculate 3 months of essential expenses',
+                        'Set up automatic transfers to savings',
+                        'Use high-yield savings account',
+                        'Review and adjust monthly contributions'
+                    ]
+                },
+                {
+                    id: 5,
+                    title: 'Transportation Efficiency',
+                    description: 'Great job! Your transportation costs decreased 15% this month through efficient route planning.',
+                    category: 'achievement',
+                    category_color: '#10b981',
+                    icon: 'fa-car',
+                    priority: 'low',
+                    time_to_implement: 'completed',
+                    difficulty: 'easy',
+                    confidence: 92,
+                    completed: true,
+                    completed_date: 'January 15, 2024',
+                    detailed_explanation: 'Your optimized commute and carpooling efforts have resulted in significant savings.'
+                },
+                {
+                    id: 6,
+                    title: 'Credit Score Monitoring',
+                    description: 'Set up free credit monitoring to track your financial health and catch issues early.',
+                    category: 'financial_health',
+                    category_color: '#f59e0b',
+                    icon: 'fa-chart-line',
+                    priority: 'low',
+                    time_to_implement: 'immediate',
+                    difficulty: 'easy',
+                    confidence: 85,
+                    completed: false,
+                    action_text: 'Setup Monitoring',
+                    detailed_explanation: 'Regular credit monitoring helps maintain good financial health and alerts you to potential issues.',
+                    implementation_steps: [
+                        'Sign up for free credit monitoring service',
+                        'Set up alerts for credit score changes',
+                        'Review credit report quarterly',
+                        'Address any discrepancies promptly'
+                    ]
+                }
+            ],
+            
+            // Computed
+            get filteredRecommendations() {
+                if (this.selectedFilter === 'all') return this.recommendations;
+                if (this.selectedFilter === 'high') return this.recommendations.filter(r => r.priority === 'high');
+                if (this.selectedFilter === 'actionable') return this.recommendations.filter(r => !r.completed && r.priority !== 'low');
+                if (this.selectedFilter === 'completed') return this.recommendations.filter(r => r.completed);
+                return this.recommendations;
+            },
+            
+            // Methods
+            getFilteredCount(filter) {
+                if (filter === 'high') return this.recommendations.filter(r => r.priority === 'high').length;
+                if (filter === 'actionable') return this.recommendations.filter(r => !r.completed && r.priority !== 'low').length;
+                if (filter === 'completed') return this.recommendations.filter(r => r.completed).length;
+                return this.recommendations.length;
+            },
+            
+            getImpactCount(impact) {
+                if (impact === 'positive') return this.recommendations.filter(r => r.category === 'savings' || r.category === 'optimization').length;
+                if (impact === 'neutral') return this.recommendations.filter(r => r.category === 'financial_health').length;
+                if (impact === 'warning') return this.recommendations.filter(r => r.category === 'expense' && r.priority === 'high').length;
+                return 0;
+            },
+            
+            getPriorityBadgeClass(priority) {
+                if (priority === 'high') return 'bg-red-100 text-red-700';
+                if (priority === 'medium') return 'bg-yellow-100 text-yellow-700';
+                return 'bg-green-100 text-green-700';
+            },
+            
+            takeAction(recommendation) {
+                if (recommendation.action_text === 'Create Coffee Budget') {
+                    showToast('Coffee budget created! You\'ll save $45/month.', 'success');
+                    recommendation.progress = 50;
+                } else if (recommendation.action_text === 'Review Subscriptions') {
+                    showToast('Subscription review started. Check your email for details.', 'info');
+                    recommendation.progress = 25;
+                } else if (recommendation.action_text === 'Optimize Shopping') {
+                    showToast('Store comparison tool activated!', 'success');
+                    recommendation.progress += 20;
+                } else {
+                    showToast(`Action started for: ${recommendation.title}`, 'info');
+                    recommendation.progress = (recommendation.progress || 0) + 25;
+                }
+                
+                if (recommendation.progress >= 100) {
+                    recommendation.completed = true;
+                    recommendation.completed_date = new Date().toLocaleDateString();
+                    this.updateCompletionRate();
+                }
+            },
+            
+            learnMore(recommendation) {
+                this.selectedRecommendation = recommendation;
+                this.showDetailModal = true;
+            },
+            
+            remindLater(recommendation) {
+                showToast('Reminder set for next week', 'info');
+            },
+            
+            dismissRecommendation(recommendation) {
+                const index = this.recommendations.findIndex(r => r.id === recommendation.id);
+                if (index > -1) {
+                    this.recommendations.splice(index, 1);
+                    showToast('Recommendation dismissed', 'info');
+                }
+            },
+            
+            undoCompletion(recommendation) {
+                recommendation.completed = false;
+                recommendation.completed_date = null;
+                recommendation.progress = Math.max(0, (recommendation.progress || 0) - 25);
+                this.updateCompletionRate();
+                showToast('Marked as incomplete', 'info');
+            },
+            
+            closeDetailModal() {
+                this.showDetailModal = false;
+                this.selectedRecommendation = null;
+            },
+            
+            takeActionFromModal() {
+                if (this.selectedRecommendation) {
+                    this.takeAction(this.selectedRecommendation);
+                    this.closeDetailModal();
+                }
+            },
+            
+            refreshRecommendations() {
+                this.isRefreshing = true;
+                
+                setTimeout(() => {
+                    this.isRefreshing = false;
+                    // Add a new recommendation
+                    this.recommendations.unshift({
+                        id: Date.now(),
+                        title: 'Weekend Spending Alert',
+                        description: 'Your weekend spending is 40% higher than weekdays. Consider setting weekend budgets.',
+                        category: 'expense',
+                        category_color: '#f59e0b',
+                        icon: 'fa-calendar-weekend',
+                        priority: 'medium',
+                        estimated_savings: 28,
+                        time_to_implement: 'immediate',
+                        difficulty: 'easy',
+                        confidence: 84,
+                        completed: false,
+                        action_text: 'Set Weekend Budget'
+                    });
+                    showToast('New AI recommendations generated!', 'success');
+                }, 2500);
+            },
+            
+            generateMoreRecommendations() {
+                this.generatingMore = true;
+                
+                setTimeout(() => {
+                    this.generatingMore = false;
+                    // Add more recommendations
+                    const newRecs = [
+                        {
+                            id: Date.now() + 1,
+                            title: 'Automate Bill Payments',
+                            description: 'Set up autopay to avoid late fees and improve your credit score.',
+                            category: 'optimization',
+                            category_color: '#3b82f6',
+                            icon: 'fa-calendar-check',
+                            priority: 'low',
+                            time_to_implement: 'short-term',
+                            difficulty: 'easy',
+                            confidence: 91,
+                            completed: false,
+                            action_text: 'Setup Autopay'
+                        }
+                    ];
+                    this.recommendations.push(...newRecs);
+                    showToast(`${newRecs.length} new recommendations added!`, 'success');
+                }, 2000);
+            },
+            
+            updateCompletionRate() {
+                const completed = this.recommendations.filter(r => r.completed).length;
+                this.completionRate = (completed / this.recommendations.length) * 100;
+            }
+        }
+    }
+    
+    // Initialize completion rate
+    document.addEventListener('DOMContentLoaded', function() {
+        // Auto-refresh every 10 minutes
+        setInterval(() => {
+            if (!document.hidden) {
+                // Passive refresh logic here
+            }
+        }, 600000);
+    });
+</script>
+{% endblock %}

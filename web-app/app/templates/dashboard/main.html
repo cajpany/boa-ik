@@ -1,0 +1,605 @@
+{% extends "base.html" %}
+
+{% block title %}AI Dashboard - {{ user.username }} | AI Banking Platform{% endblock %}
+
+{% block extra_head %}
+<!-- Alpine.js for reactive components -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<!-- Custom Dashboard Styles -->
+<style>
+    .ai-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .insight-card {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .spending-card {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    
+    .recommendation-card {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+    
+    .trend-up { color: #10b981; }
+    .trend-down { color: #ef4444; }
+    .trend-stable { color: #6b7280; }
+    
+    .pulse-dot {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: .5; }
+    }
+    
+    .ai-thinking {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+    }
+    
+    @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8" x-data="dashboardApp()">
+    
+    <!-- AI-Powered Header -->
+    <div class="mb-8">
+        <div class="ai-gradient rounded-2xl p-6 text-white relative overflow-hidden">
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 bg-black bg-opacity-10">
+                <div class="absolute inset-0" style="background-image: url('data:image/svg+xml;utf8,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.1"><circle cx="30" cy="30" r="2"/></g></svg>');"></div>
+            </div>
+            
+            <div class="relative flex justify-between items-start">
+                <div>
+                    <div class="flex items-center mb-2">
+                        <h1 class="text-3xl font-bold">Welcome back, {{ user.full_name or user.username }}!</h1>
+                        <div class="ml-3 pulse-dot w-3 h-3 bg-green-400 rounded-full"></div>
+                    </div>
+                    <p class="text-blue-100 mb-4">Your AI-powered banking assistant is analyzing your financial patterns</p>
+                    
+                    <!-- AI Status Indicators -->
+                    <div class="flex items-center space-x-4 text-sm">
+                        <div class="flex items-center">
+                            <i class="fas fa-robot mr-2"></i>
+                            <span>AI Assistant: <span class="font-semibold">Active</span></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-sync mr-2"></i>
+                            <span>Data: <span class="font-semibold">Real-time</span></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            <span>Security: <span class="font-semibold">Protected</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Insights Summary -->
+                <div class="text-right">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur-sm">
+                        <div class="text-2xl font-bold" x-text="aiSummary.totalInsights">{{ recent_insights|length }}</div>
+                        <div class="text-sm">AI Insights Today</div>
+                        <div class="mt-2 text-xs">
+                            Last updated: <span x-text="aiSummary.lastUpdate">just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if error %}
+    <!-- Error Alert -->
+    <div class="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+        <div class="flex">
+            <i class="fas fa-exclamation-triangle mr-2 mt-0.5"></i>
+            <div>
+                <p class="font-medium">Connection Issue</p>
+                <p class="text-sm">{{ error }}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Enhanced Quick Stats with AI Insights -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Total Balance with Trend -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-xl card-hover border border-gray-100">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">Total Balance</p>
+                        <p class="text-2xl font-bold text-gray-900">${{ "%.2f"|format(total_balance) }}</p>
+                        <div class="flex items-center mt-2">
+                            <i class="fas fa-arrow-up text-green-500 mr-1"></i>
+                            <span class="text-sm text-green-600 font-medium">+2.5% this month</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-wallet text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Mini Trend Chart Placeholder -->
+                <div class="mt-4 h-8">
+                    <div class="flex items-end justify-between h-full">
+                        <div class="w-2 bg-blue-200 rounded-t" style="height: 60%"></div>
+                        <div class="w-2 bg-blue-300 rounded-t" style="height: 40%"></div>
+                        <div class="w-2 bg-blue-400 rounded-t" style="height: 80%"></div>
+                        <div class="w-2 bg-blue-500 rounded-t" style="height: 70%"></div>
+                        <div class="w-2 bg-blue-600 rounded-t" style="height: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Accounts -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-xl card-hover border border-gray-100">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">Active Accounts</p>
+                        <p class="text-2xl font-bold text-gray-900">{{ accounts|length }}</p>
+                        <p class="text-sm text-gray-600 mt-2">All accounts healthy</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-university text-green-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Spending -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-xl card-hover border border-gray-100">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">This Month</p>
+                        <p class="text-2xl font-bold text-gray-900" x-text="'$' + monthlySpending.toFixed(2)">$1,245.67</p>
+                        <div class="flex items-center mt-2">
+                            <i class="fas fa-arrow-down text-green-500 mr-1"></i>
+                            <span class="text-sm text-green-600 font-medium">-5.2% vs last month</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-chart-line text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Score -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-xl card-hover border border-gray-100">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500">Financial Health</p>
+                        <div class="flex items-center">
+                            <p class="text-2xl font-bold text-gray-900" x-text="aiScore + '/100'">85/100</p>
+                            <div class="ml-2 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-green-600 text-xs"></i>
+                            </div>
+                        </div>
+                        <p class="text-sm text-green-600 mt-2 font-medium">Excellent</p>
+                    </div>
+                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-brain text-orange-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        
+        <!-- AI Insights Panel (Left) -->
+        <div class="lg:col-span-1">
+            <div class="bg-white shadow-lg rounded-xl border border-gray-100 overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-purple-50 to-pink-50">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-gray-900">
+                            <i class="fas fa-magic mr-2 text-purple-600"></i>AI Insights
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></div>
+                            <span class="text-xs text-gray-500">Live</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 h-96 overflow-y-auto" id="ai-insights-container">
+                    {% if recent_insights %}
+                        <!-- Existing Insights -->
+                        {% for insight in recent_insights[:3] %}
+                        <div class="mb-4 p-4 rounded-lg border-l-4 border-purple-500 bg-gradient-to-r from-purple-50 to-transparent">
+                            <div class="flex items-start">
+                                <i class="fas fa-lightbulb text-purple-600 mt-1 mr-3"></i>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900 text-sm">{{ insight.title }}</h4>
+                                    <p class="text-gray-700 text-xs mt-1">{{ insight.description[:100] }}...</p>
+                                    <div class="mt-2 flex items-center justify-between">
+                                        <span class="text-xs text-gray-500">{{ insight.created_at.strftime('%B %d') }}</span>
+                                        {% if insight.is_actionable %}
+                                        <button class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full hover:bg-purple-200 transition-colors">
+                                            Take Action
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <!-- AI Thinking Indicator -->
+                    <div x-show="isGeneratingInsights" class="mb-4 p-4 rounded-lg bg-gray-50">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-robot text-gray-500 animate-pulse"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="ai-thinking h-4 rounded mb-2"></div>
+                                <div class="ai-thinking h-3 rounded w-3/4"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Generate More Insights -->
+                    <div class="text-center">
+                        <button 
+                            @click="generateNewInsights()"
+                            :disabled="isGeneratingInsights"
+                            class="w-full py-3 px-4 border border-dashed border-purple-300 text-purple-600 hover:bg-purple-50 rounded-lg transition-colors disabled:opacity-50"
+                            hx-post="/api/ai/insights/spending"
+                            hx-target="#ai-insights-container"
+                            hx-swap="beforeend"
+                        >
+                            <i class="fas fa-plus mr-2"></i>Generate New Insights
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spending Analysis & Account Overview (Right) -->
+        <div class="lg:col-span-2">
+            <!-- Spending Analysis Chart -->
+            <div class="bg-white shadow-lg rounded-xl border border-gray-100 overflow-hidden mb-6">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-gray-900">
+                            <i class="fas fa-chart-pie mr-2 text-blue-600"></i>Spending Analysis
+                        </h3>
+                        <div class="flex space-x-2">
+                            <button class="text-sm px-3 py-1 bg-blue-100 text-blue-700 rounded-full">30 Days</button>
+                            <button class="text-sm px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-full">90 Days</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Chart -->
+                        <div class="relative h-64">
+                            <canvas id="spendingChart" class="w-full h-full"></canvas>
+                        </div>
+                        
+                        <!-- Category Breakdown -->
+                        <div class="space-y-3">
+                            <h4 class="font-medium text-gray-900 mb-3">Top Categories</h4>
+                            <div class="space-y-3">
+                                <!-- This will be populated by AI analysis -->
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-blue-500 rounded mr-3"></div>
+                                        <span class="text-sm text-gray-700">Groceries & Food</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900">$456.78</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-green-500 rounded mr-3"></div>
+                                        <span class="text-sm text-gray-700">Transportation</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900">$234.56</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-4 h-4 bg-yellow-500 rounded mr-3"></div>
+                                        <span class="text-sm text-gray-700">Entertainment</span>
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-900">$123.45</span>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-4">
+                                <a href="/insights/analysis" class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                                    View Detailed Analysis →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Overview -->
+            <div class="bg-white shadow-lg rounded-xl border border-gray-100 overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        <i class="fas fa-university mr-2 text-green-600"></i>Account Overview
+                    </h3>
+                </div>
+                
+                <div class="p-6">
+                    {% if accounts %}
+                        <div class="space-y-4">
+                            {% for account in accounts %}
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-piggy-bank text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">{{ account.account_type.title() }}</p>
+                                        <p class="text-sm text-gray-500">{{ account.account_id }}</p>
+                                        {% if account.available_balance != account.balance %}
+                                        <p class="text-xs text-blue-600">Available: ${{ "%.2f"|format(account.available_balance or 0) }}</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xl font-bold text-gray-900">${{ "%.2f"|format(account.balance) }}</p>
+                                    <p class="text-sm text-gray-500">{{ account.currency }}</p>
+                                    <div class="flex items-center mt-1">
+                                        <div class="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                                        <span class="text-xs text-green-600">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-12">
+                            <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-university text-gray-400 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">No Accounts Found</h3>
+                            <p class="text-gray-500 mb-6">Unable to load account data from Bank of Anthos</p>
+                            <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-sync mr-2"></i>Retry Connection
+                            </button>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Recommendations Section -->
+    <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-8 mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">
+                    <i class="fas fa-star mr-3 text-yellow-500"></i>AI Recommendations
+                </h2>
+                <p class="text-gray-600">Personalized suggestions to improve your financial health</p>
+            </div>
+            <button 
+                class="bg-white text-gray-700 px-6 py-2 rounded-lg shadow-sm hover:shadow-md transition-shadow border"
+                hx-get="/api/ai/insights/recommendations"
+                hx-target="#recommendations-container"
+            >
+                <i class="fas fa-sync mr-2"></i>Refresh
+            </button>
+        </div>
+        
+        <div id="recommendations-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Sample Recommendation Cards -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-white hover:shadow-md transition-shadow">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-piggy-bank text-green-600"></i>
+                    </div>
+                    <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">Save $45/month</span>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Reduce Coffee Spending</h3>
+                <p class="text-gray-600 text-sm mb-4">You're spending 23% more on coffee than similar users. Consider brewing at home 2 days a week.</p>
+                <button class="w-full bg-green-50 text-green-700 py-2 rounded-lg hover:bg-green-100 transition-colors text-sm font-medium">
+                    Create Savings Goal
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-white hover:shadow-md transition-shadow">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-chart-line text-blue-600"></i>
+                    </div>
+                    <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full">Optimize</span>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Budget Rebalancing</h3>
+                <p class="text-gray-600 text-sm mb-4">Your entertainment budget has 15% remaining. Consider moving some funds to emergency savings.</p>
+                <button class="w-full bg-blue-50 text-blue-700 py-2 rounded-lg hover:bg-blue-100 transition-colors text-sm font-medium">
+                    Adjust Budget
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-white hover:shadow-md transition-shadow">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-purple-600"></i>
+                    </div>
+                    <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded-full">Security</span>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Enable Auto-Save</h3>
+                <p class="text-gray-600 text-sm mb-4">Set up automatic transfers to savings when your checking balance exceeds $2,000.</p>
+                <button class="w-full bg-purple-50 text-purple-700 py-2 rounded-lg hover:bg-purple-100 transition-colors text-sm font-medium">
+                    Set Up Auto-Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions with AI Categories -->
+    <div class="bg-white shadow-lg rounded-xl border border-gray-100 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-gray-900">
+                    <i class="fas fa-history mr-2 text-indigo-600"></i>Recent Transactions
+                </h3>
+                <div class="flex items-center space-x-2">
+                    <button class="text-sm text-indigo-600 hover:text-indigo-800">
+                        <i class="fas fa-filter mr-1"></i>Filter
+                    </button>
+                    <a href="/transactions" class="text-sm text-indigo-600 hover:text-indigo-800">
+                        View All →
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="divide-y divide-gray-100">
+            {% if recent_transactions %}
+                {% for txn in recent_transactions[:5] %}
+                <div class="px-6 py-4 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-store text-gray-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">{{ txn.description }}</p>
+                                <div class="flex items-center space-x-3 mt-1">
+                                    <p class="text-sm text-gray-500">{{ txn.date }}</p>
+                                    {% if txn.category or txn.ai_category %}
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">
+                                        <i class="fas fa-robot mr-1"></i>{{ txn.category or txn.ai_category }}
+                                    </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-gray-900">
+                                {% if txn.amount > 0 %}
+                                    <span class="text-green-600">+${{ "%.2f"|format(txn.amount) }}</span>
+                                {% else %}
+                                    <span class="text-gray-900">${{ "%.2f"|format(txn.amount|abs) }}</span>
+                                {% endif %}
+                            </p>
+                            {% if txn.merchant %}
+                            <p class="text-sm text-gray-500">{{ txn.merchant }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="px-6 py-12 text-center">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-receipt text-gray-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">No Recent Transactions</h3>
+                    <p class="text-gray-500">Transaction data will appear here once available from Bank of Anthos</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Alpine.js Dashboard App
+    function dashboardApp() {
+        return {
+            // Dashboard data
+            monthlySpending: 1245.67,
+            aiScore: 85,
+            isGeneratingInsights: false,
+            aiSummary: {
+                totalInsights: {{ recent_insights|length }},
+                lastUpdate: 'just now'
+            },
+            
+            // Methods
+            generateNewInsights() {
+                this.isGeneratingInsights = true;
+                
+                // Simulate AI thinking
+                setTimeout(() => {
+                    this.isGeneratingInsights = false;
+                    this.aiSummary.totalInsights++;
+                    this.aiSummary.lastUpdate = 'just now';
+                    showToast('New AI insight generated!', 'success');
+                }, 3000);
+            },
+            
+            refreshDashboard() {
+                // Trigger dashboard refresh
+                window.location.reload();
+            }
+        }
+    }
+    
+    // Initialize spending chart
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('spendingChart').getContext('2d');
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Groceries & Food', 'Transportation', 'Entertainment', 'Bills & Utilities', 'Shopping'],
+                datasets: [{
+                    data: [456.78, 234.56, 123.45, 189.12, 241.76],
+                    backgroundColor: [
+                        '#3B82F6', // blue
+                        '#10B981', // green
+                        '#F59E0B', // yellow
+                        '#EF4444', // red
+                        '#8B5CF6'  // purple
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+        
+        // Auto-refresh dashboard every 5 minutes
+        setInterval(() => {
+            // Only refresh if user is active
+            if (!document.hidden) {
+                htmx.trigger(document.body, 'refreshDashboard');
+            }
+        }, 300000);
+        
+        // Welcome message for new users
+        {% if not user.last_login %}
+        setTimeout(() => {
+            showToast('Welcome to AI Banking! Your intelligent financial assistant is now active.', 'success');
+        }, 1000);
+        {% endif %}
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,732 @@
+{% extends "base.html" %}
+
+{% block title %}Spending Analysis - AI Banking Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .chart-container {
+        position: relative;
+        height: 400px;
+        margin-bottom: 1rem;
+    }
+    
+    .metric-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        transition: transform 0.3s ease;
+    }
+    
+    .metric-card:hover {
+        transform: translateY(-4px);
+    }
+    
+    .trend-up { color: #10b981; }
+    .trend-down { color: #ef4444; }
+    .trend-stable { color: #6b7280; }
+    
+    .category-bar {
+        height: 8px;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+    
+    .category-bar:hover {
+        height: 12px;
+    }
+    
+    .insight-card {
+        border-left: 4px solid #3B82F6;
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    }
+    
+    .goal-progress {
+        background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8" x-data="analysisApp()">
+    
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Spending Analysis</h1>
+                <p class="text-gray-600 mt-2">AI-powered insights into your financial patterns and trends</p>
+            </div>
+            
+            <div class="mt-4 lg:mt-0 flex items-center space-x-4">
+                <!-- Time Period Selector -->
+                <select 
+                    x-model="selectedPeriod"
+                    @change="updateAnalysis()"
+                    class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500"
+                >
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                    <option value="365">Last year</option>
+                </select>
+                
+                <!-- Export Button -->
+                <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-download mr-2"></i>Export Report
+                </button>
+                
+                <!-- Refresh Analysis -->
+                <button 
+                    @click="refreshAnalysis()"
+                    :disabled="isRefreshing"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+                >
+                    <i class="fas fa-sync mr-2" :class="{ 'animate-spin': isRefreshing }"></i>Refresh AI Analysis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Total Spending -->
+        <div class="metric-card rounded-xl p-6 shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-blue-100 text-sm font-medium">Total Spending</p>
+                    <p class="text-2xl font-bold" x-text="'$' + totalSpending.toFixed(2)">$2,456.78</p>
+                    <div class="flex items-center mt-2">
+                        <i class="fas fa-arrow-up text-green-300 mr-1"></i>
+                        <span class="text-green-200 text-sm">+12.5% vs last period</span>
+                    </div>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-chart-line text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Average Transaction -->
+        <div class="bg-green-500 rounded-xl p-6 shadow-lg text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-green-100 text-sm font-medium">Avg Transaction</p>
+                    <p class="text-2xl font-bold" x-text="'$' + avgTransaction.toFixed(2)">$67.34</p>
+                    <div class="flex items-center mt-2">
+                        <i class="fas fa-arrow-down text-green-200 mr-1"></i>
+                        <span class="text-green-100 text-sm">-3.2% vs last period</span>
+                    </div>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-calculator text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction Count -->
+        <div class="bg-purple-500 rounded-xl p-6 shadow-lg text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-purple-100 text-sm font-medium">Transactions</p>
+                    <p class="text-2xl font-bold" x-text="transactionCount">47</p>
+                    <div class="flex items-center mt-2">
+                        <i class="fas fa-arrow-up text-purple-200 mr-1"></i>
+                        <span class="text-purple-100 text-sm">+8 from last period</span>
+                    </div>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-receipt text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Savings Rate -->
+        <div class="bg-orange-500 rounded-xl p-6 shadow-lg text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-orange-100 text-sm font-medium">Savings Rate</p>
+                    <p class="text-2xl font-bold" x-text="savingsRate + '%'">23%</p>
+                    <div class="flex items-center mt-2">
+                        <i class="fas fa-arrow-up text-orange-200 mr-1"></i>
+                        <span class="text-orange-100 text-sm">+2% improvement</span>
+                    </div>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-piggy-bank text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        
+        <!-- Spending by Category -->
+        <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        <i class="fas fa-chart-pie mr-2 text-blue-600"></i>Spending by Category
+                    </h3>
+                    <button 
+                        @click="toggleChartType('category')"
+                        class="text-sm text-blue-600 hover:text-blue-800"
+                    >
+                        <i class="fas fa-sync mr-1"></i>Switch View
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                
+                <!-- Category Legend with Details -->
+                <div class="mt-6 space-y-3">
+                    <template x-for="category in categoryData" :key="category.name">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 rounded mr-3" :style="{ backgroundColor: category.color }"></div>
+                                <span class="text-sm font-medium text-gray-700" x-text="category.name"></span>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold text-gray-900" x-text="'$' + category.amount.toFixed(2)"></div>
+                                <div class="text-xs text-gray-500" x-text="category.percentage + '%'"></div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spending Trend -->
+        <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        <i class="fas fa-chart-line mr-2 text-green-600"></i>Spending Trend
+                    </h3>
+                    <div class="flex items-center space-x-2">
+                        <button 
+                            @click="trendPeriod = 'daily'"
+                            :class="trendPeriod === 'daily' ? 'bg-blue-100 text-blue-700' : 'text-gray-600 hover:bg-gray-100'"
+                            class="text-sm px-3 py-1 rounded-full"
+                        >
+                            Daily
+                        </button>
+                        <button 
+                            @click="trendPeriod = 'weekly'"
+                            :class="trendPeriod === 'weekly' ? 'bg-blue-100 text-blue-700' : 'text-gray-600 hover:bg-gray-100'"
+                            class="text-sm px-3 py-1 rounded-full"
+                        >
+                            Weekly
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6">
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+                
+                <!-- Trend Insights -->
+                <div class="mt-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-trending-up text-green-600 mr-3"></i>
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Spending Trend Analysis</p>
+                            <p class="text-xs text-gray-600 mt-1" x-text="trendInsight">Your spending has been decreasing by an average of $45 per week</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Insights and Recommendations -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        
+        <!-- AI Insights Panel -->
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-purple-50 to-blue-50">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-gray-900">
+                            <i class="fas fa-brain mr-2 text-purple-600"></i>AI Financial Insights
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></div>
+                            <span class="text-xs text-gray-500">AI Active</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="space-y-6">
+                        <!-- Primary Insights -->
+                        <template x-for="insight in primaryInsights" :key="insight.id">
+                            <div class="insight-card rounded-lg p-4">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas" :class="insight.icon" class="text-blue-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-semibold text-gray-900 mb-2" x-text="insight.title"></h4>
+                                        <p class="text-gray-700 text-sm mb-3" x-text="insight.description"></p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-4">
+                                                <span class="text-xs font-medium px-2 py-1 rounded-full" 
+                                                      :class="insight.impact === 'positive' ? 'bg-green-100 text-green-700' : 
+                                                             insight.impact === 'negative' ? 'bg-red-100 text-red-700' : 
+                                                             'bg-gray-100 text-gray-700'"
+                                                      x-text="insight.impact + ' impact'"></span>
+                                                <span class="text-xs text-gray-500" x-text="insight.confidence + '% confidence'"></span>
+                                            </div>
+                                            <button 
+                                                x-show="insight.actionable"
+                                                class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700 transition-colors"
+                                            >
+                                                Take Action
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <!-- Load More Insights -->
+                        <div class="text-center">
+                            <button 
+                                @click="generateMoreInsights()"
+                                :disabled="generatingInsights"
+                                class="text-blue-600 hover:text-blue-800 font-medium disabled:opacity-50"
+                            >
+                                <i class="fas fa-plus mr-2"></i>Generate More Insights
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Tracking -->
+        <div>
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        <i class="fas fa-target mr-2 text-green-600"></i>Budget Progress
+                    </h3>
+                </div>
+                
+                <div class="p-6">
+                    <div class="space-y-6">
+                        <template x-for="budget in budgetCategories" :key="budget.category">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-gray-700" x-text="budget.category"></span>
+                                    <span class="text-sm text-gray-500">
+                                        <span x-text="'$' + budget.spent.toFixed(2)"></span> / 
+                                        <span x-text="'$' + budget.limit.toFixed(2)"></span>
+                                    </span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="goal-progress h-2 rounded-full" 
+                                         :style="{ width: Math.min((budget.spent / budget.limit) * 100, 100) + '%' }">
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="text-xs" 
+                                          :class="budget.spent > budget.limit ? 'text-red-600' : 'text-gray-500'"
+                                          x-text="Math.round((budget.spent / budget.limit) * 100) + '% used'">
+                                    </span>
+                                    <span x-show="budget.spent > budget.limit" class="text-xs text-red-600 font-medium">
+                                        Over budget!
+                                    </span>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <!-- Set Budget Button -->
+                        <button class="w-full mt-4 py-2 px-4 border border-dashed border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors text-sm">
+                            <i class="fas fa-plus mr-2"></i>Set New Budget
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Financial Health Score -->
+            <div class="mt-6 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        <i class="fas fa-heartbeat mr-2 text-red-500"></i>Financial Health
+                    </h3>
+                </div>
+                
+                <div class="p-6 text-center">
+                    <div class="relative w-32 h-32 mx-auto mb-4">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-green-600" x-text="healthScore + '/100'">85/100</div>
+                                <div class="text-sm text-gray-500">Health Score</div>
+                            </div>
+                        </div>
+                        <!-- Circular Progress (simplified) -->
+                        <svg class="w-32 h-32 transform -rotate-90" viewBox="0 0 128 128">
+                            <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                            <circle cx="64" cy="64" r="56" stroke="#10b981" stroke-width="8" fill="none"
+                                    :stroke-dasharray="2 * Math.PI * 56"
+                                    :stroke-dashoffset="2 * Math.PI * 56 * (1 - healthScore / 100)"
+                                    class="transition-all duration-1000">
+                            </circle>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Spending Control</span>
+                            <span class="font-medium text-green-600">Excellent</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Savings Rate</span>
+                            <span class="font-medium text-blue-600">Good</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Budget Adherence</span>
+                            <span class="font-medium text-yellow-600">Fair</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Deep Dive -->
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-search mr-2 text-indigo-600"></i>Category Deep Dive
+            </h3>
+        </div>
+        
+        <div class="p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Top Categories -->
+                <div>
+                    <h4 class="font-medium text-gray-900 mb-4">Top Spending Categories</h4>
+                    <div class="space-y-4">
+                        <template x-for="category in topCategories" :key="category.name">
+                            <div class="flex items-center">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <div class="flex items-center">
+                                            <i class="fas" :class="category.icon" :style="{ color: category.color }" class="mr-3"></i>
+                                            <span class="text-sm font-medium text-gray-700" x-text="category.name"></span>
+                                        </div>
+                                        <span class="text-sm font-semibold text-gray-900" x-text="'$' + category.amount.toFixed(2)"></span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="category-bar rounded-full" 
+                                             :style="{ backgroundColor: category.color, width: category.percentage + '%' }">
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between mt-1 text-xs text-gray-500">
+                                        <span x-text="category.transactions + ' transactions'"></span>
+                                        <span x-text="category.percentage.toFixed(1) + '% of total'"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                
+                <!-- Monthly Comparison -->
+                <div>
+                    <h4 class="font-medium text-gray-900 mb-4">Month-over-Month Comparison</h4>
+                    <div class="space-y-4">
+                        <template x-for="comparison in monthlyComparison" :key="comparison.category">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas" :class="comparison.icon" :style="{ color: comparison.color }" class="mr-3"></i>
+                                    <div>
+                                        <div class="font-medium text-gray-900" x-text="comparison.category"></div>
+                                        <div class="text-sm text-gray-500">
+                                            <span x-text="'$' + comparison.current.toFixed(2)"></span> this month
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="flex items-center" 
+                                         :class="comparison.change > 0 ? 'text-red-600' : comparison.change < 0 ? 'text-green-600' : 'text-gray-600'">
+                                        <i class="fas" :class="comparison.change > 0 ? 'fa-arrow-up' : comparison.change < 0 ? 'fa-arrow-down' : 'fa-minus'" class="mr-1"></i>
+                                        <span x-text="Math.abs(comparison.change).toFixed(1) + '%'"></span>
+                                    </div>
+                                    <div class="text-xs text-gray-500" x-text="'$' + comparison.previous.toFixed(2) + ' last month'"></div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    function analysisApp() {
+        return {
+            // Data
+            selectedPeriod: '30',
+            trendPeriod: 'weekly',
+            isRefreshing: false,
+            generatingInsights: false,
+            
+            // Metrics
+            totalSpending: 2456.78,
+            avgTransaction: 67.34,
+            transactionCount: 47,
+            savingsRate: 23,
+            healthScore: 85,
+            trendInsight: "Your spending has been decreasing by an average of $45 per week",
+            
+            // Chart Data
+            categoryData: [
+                { name: 'Groceries & Food', amount: 785.43, percentage: 32.0, color: '#10b981' },
+                { name: 'Transportation', amount: 456.78, percentage: 18.6, color: '#3b82f6' },
+                { name: 'Entertainment', amount: 334.22, percentage: 13.6, color: '#f59e0b' },
+                { name: 'Shopping', amount: 287.65, percentage: 11.7, color: '#ef4444' },
+                { name: 'Utilities', amount: 234.56, percentage: 9.5, color: '#8b5cf6' },
+                { name: 'Other', amount: 358.14, percentage: 14.6, color: '#6b7280' }
+            ],
+            
+            topCategories: [
+                { name: 'Groceries & Food', amount: 785.43, percentage: 32.0, transactions: 15, icon: 'fa-shopping-cart', color: '#10b981' },
+                { name: 'Transportation', amount: 456.78, percentage: 18.6, transactions: 8, icon: 'fa-car', color: '#3b82f6' },
+                { name: 'Entertainment', amount: 334.22, percentage: 13.6, transactions: 12, icon: 'fa-utensils', color: '#f59e0b' },
+                { name: 'Shopping', amount: 287.65, percentage: 11.7, transactions: 6, icon: 'fa-shopping-bag', color: '#ef4444' }
+            ],
+            
+            monthlyComparison: [
+                { category: 'Groceries', current: 785.43, previous: 723.56, change: 8.5, icon: 'fa-shopping-cart', color: '#10b981' },
+                { category: 'Transportation', current: 456.78, previous: 523.44, change: -12.7, icon: 'fa-car', color: '#3b82f6' },
+                { category: 'Entertainment', current: 334.22, previous: 298.77, change: 11.9, icon: 'fa-utensils', color: '#f59e0b' },
+                { category: 'Utilities', current: 234.56, previous: 234.56, change: 0, icon: 'fa-home', color: '#8b5cf6' }
+            ],
+            
+            budgetCategories: [
+                { category: 'Groceries', spent: 785.43, limit: 800.00 },
+                { category: 'Transportation', spent: 456.78, limit: 500.00 },
+                { category: 'Entertainment', spent: 334.22, limit: 250.00 },
+                { category: 'Shopping', spent: 287.65, limit: 300.00 }
+            ],
+            
+            primaryInsights: [
+                {
+                    id: 1,
+                    title: 'Entertainment Spending Alert',
+                    description: 'Your entertainment spending is 33% higher than your budget. Consider reducing dining out by 2 days per week.',
+                    impact: 'negative',
+                    confidence: 89,
+                    actionable: true,
+                    icon: 'fa-exclamation-triangle'
+                },
+                {
+                    id: 2,
+                    title: 'Grocery Savings Opportunity',
+                    description: 'You could save $45/month by shopping at different stores based on your purchase patterns.',
+                    impact: 'positive',
+                    confidence: 76,
+                    actionable: true,
+                    icon: 'fa-lightbulb'
+                },
+                {
+                    id: 3,
+                    title: 'Transportation Efficiency',
+                    description: 'Your transportation costs decreased 13% this month, showing good optimization.',
+                    impact: 'positive',
+                    confidence: 92,
+                    actionable: false,
+                    icon: 'fa-thumbs-up'
+                }
+            ],
+            
+            // Methods
+            updateAnalysis() {
+                showToast(`Updating analysis for last ${this.selectedPeriod} days...`, 'info');
+                // Simulate data refresh
+                setTimeout(() => {
+                    this.refreshCharts();
+                    showToast('Analysis updated successfully!', 'success');
+                }, 1500);
+            },
+            
+            refreshAnalysis() {
+                this.isRefreshing = true;
+                
+                // Simulate AI analysis refresh
+                setTimeout(() => {
+                    this.isRefreshing = false;
+                    this.generateNewInsight();
+                    showToast('AI analysis refreshed!', 'success');
+                }, 3000);
+            },
+            
+            generateMoreInsights() {
+                this.generatingInsights = true;
+                
+                setTimeout(() => {
+                    this.generatingInsights = false;
+                    this.generateNewInsight();
+                    showToast('New AI insights generated!', 'success');
+                }, 2000);
+            },
+            
+            generateNewInsight() {
+                const newInsights = [
+                    {
+                        id: Date.now(),
+                        title: 'Weekend Spending Pattern',
+                        description: 'Your weekend spending is 45% higher than weekdays. Consider setting weekend budgets.',
+                        impact: 'neutral',
+                        confidence: 84,
+                        actionable: true,
+                        icon: 'fa-calendar-weekend'
+                    },
+                    {
+                        id: Date.now() + 1,
+                        title: 'Subscription Audit Needed',
+                        description: 'You have 3 recurring subscriptions that haven\'t been used in 30+ days.',
+                        impact: 'negative',
+                        confidence: 95,
+                        actionable: true,
+                        icon: 'fa-sync'
+                    }
+                ];
+                
+                this.primaryInsights.push(newInsights[Math.floor(Math.random() * newInsights.length)]);
+            },
+            
+            toggleChartType(chartType) {
+                if (chartType === 'category') {
+                    // Switch between pie and bar chart
+                    showToast('Switching chart view...', 'info');
+                    this.refreshCharts();
+                }
+            },
+            
+            refreshCharts() {
+                // This would refresh the Chart.js instances
+                if (window.categoryChartInstance) {
+                    window.categoryChartInstance.update();
+                }
+                if (window.trendChartInstance) {
+                    window.trendChartInstance.update();
+                }
+            }
+        }
+    }
+    
+    // Initialize charts when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Category Chart
+        const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+        window.categoryChartInstance = new Chart(categoryCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Groceries & Food', 'Transportation', 'Entertainment', 'Shopping', 'Utilities', 'Other'],
+                datasets: [{
+                    data: [785.43, 456.78, 334.22, 287.65, 234.56, 358.14],
+                    backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#6b7280'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const value = context.parsed;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = ((value / total) * 100).toFixed(1);
+                                return `$${value.toFixed(2)} (${percentage}%)`;
+                            }
+                        }
+                    }
+                },
+                cutout: '70%',
+                animation: {
+                    animateScale: true,
+                    animateRotate: true
+                }
+            }
+        });
+        
+        // Trend Chart
+        const trendCtx = document.getElementById('trendChart').getContext('2d');
+        window.trendChartInstance = new Chart(trendCtx, {
+            type: 'line',
+            data: {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                datasets: [{
+                    label: 'Weekly Spending',
+                    data: [678, 589, 634, 556],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#3b82f6',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#f3f4f6'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value;
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                animation: {
+                    duration: 1000,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+        
+        // Auto-refresh charts every 5 minutes
+        setInterval(() => {
+            if (!document.hidden) {
+                if (window.categoryChartInstance) window.categoryChartInstance.update();
+                if (window.trendChartInstance) window.trendChartInstance.update();
+            }
+        }, 300000);
+    });
+</script>
+{% endblock %}

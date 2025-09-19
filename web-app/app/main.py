@@ -13,7 +13,7 @@ import logging
 from contextlib import asynccontextmanager
 
 # Import route modules
-from .routes import auth, dashboard, transactions, payments, insights, support, api
+from .routes import auth, dashboard, accounts, transactions, payments, insights, support, api
 from .database import engine, Base
 from .config import settings
 from .middleware import CSRFMiddleware, SecurityHeadersMiddleware, RateLimitMiddleware
@@ -106,6 +106,7 @@ templates = Jinja2Templates(directory="app/templates")
 # Include routers
 app.include_router(auth.router, prefix="/auth", tags=["Authentication"])
 app.include_router(dashboard.router, prefix="", tags=["Dashboard"])
+app.include_router(accounts.router, prefix="/accounts", tags=["Accounts"])
 app.include_router(transactions.router, prefix="/transactions", tags=["Transactions"])
 app.include_router(payments.router, prefix="/payments", tags=["Payments"])
 app.include_router(insights.router, prefix="/insights", tags=["Insights"])

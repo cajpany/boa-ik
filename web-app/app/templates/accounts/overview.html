@@ -1,0 +1,760 @@
+{% extends "base.html" %}
+
+{% block title %}Account Overview - AI Banking Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .account-card {
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    }
+    
+    .account-card:hover {
+        border-color: #3B82F6;
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .account-primary {
+        background: linear-gradient(145deg, #3B82F6 0%, #1E40AF 100%);
+        color: white;
+    }
+    
+    .account-savings {
+        background: linear-gradient(145deg, #10B981 0%, #059669 100%);
+        color: white;
+    }
+    
+    .account-credit {
+        background: linear-gradient(145deg, #F59E0B 0%, #D97706 100%);
+        color: white;
+    }
+    
+    .balance-trend {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .trend-positive::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #10B981 0%, #34D399 100%);
+        animation: pulse-green 2s infinite;
+    }
+    
+    .trend-negative::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #EF4444 0%, #F87171 100%);
+        animation: pulse-red 2s infinite;
+    }
+    
+    @keyframes pulse-green {
+        0%, 100% { opacity: 0.7; }
+        50% { opacity: 1; }
+    }
+    
+    @keyframes pulse-red {
+        0%, 100% { opacity: 0.7; }
+        50% { opacity: 1; }
+    }
+    
+    .health-indicator {
+        position: relative;
+        border-radius: 50%;
+        animation: health-glow 3s ease-in-out infinite alternate;
+    }
+    
+    .health-excellent {
+        background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    }
+    
+    .health-good {
+        background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+        box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+    }
+    
+    .health-warning {
+        background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+    
+    @keyframes health-glow {
+        from { filter: brightness(1); }
+        to { filter: brightness(1.1); }
+    }
+    
+    .action-button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: all 0.3s ease;
+        border: none;
+    }
+    
+    .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .quick-action-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1rem;
+    }
+    
+    .metric-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+    
+    .metric-card:hover {
+        background: rgba(255, 255, 255, 0.9);
+        transform: translateY(-2px);
+    }
+    
+    .sparkline {
+        height: 40px;
+        width: 100%;
+    }
+    
+    .ai-insight-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .ai-insight-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        animation: insight-shimmer 4s infinite;
+    }
+    
+    @keyframes insight-shimmer {
+        0%, 100% { transform: rotate(0deg); opacity: 0.5; }
+        50% { transform: rotate(180deg); opacity: 0.8; }
+    }
+    
+    .progress-circle {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .progress-circle svg {
+        transform: rotate(-90deg);
+    }
+    
+    .progress-circle .progress-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-weight: bold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8" x-data="accountOverviewApp()">
+    
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">
+                    <i class="fas fa-university mr-3 text-blue-600"></i>Account Overview
+                </h1>
+                <p class="text-gray-600 mt-2">Complete financial overview with AI-powered insights and health metrics</p>
+            </div>
+            
+            <div class="mt-4 lg:mt-0 flex items-center space-x-4">
+                <!-- Net Worth Display -->
+                <div class="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg px-6 py-3">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold" x-text="formatCurrency(netWorth)">$12,847.32</div>
+                        <div class="text-sm opacity-90">Total Net Worth</div>
+                        <div class="flex items-center justify-center mt-1" :class="netWorthTrend > 0 ? 'text-green-200' : 'text-red-200'">
+                            <i class="fas mr-1" :class="netWorthTrend > 0 ? 'fa-arrow-up' : 'fa-arrow-down'"></i>
+                            <span x-text="Math.abs(netWorthTrend) + '% this month'"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Refresh Data -->
+                <button 
+                    @click="refreshData()"
+                    :disabled="isRefreshing"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+                >
+                    <i class="fas fa-sync mr-2" :class="{ 'animate-spin': isRefreshing }"></i>Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Health Summary -->
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-6 mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-semibold text-gray-900">
+                <i class="fas fa-heartbeat mr-2 text-red-500"></i>Financial Health Score
+            </h2>
+            
+            <div class="flex items-center space-x-4">
+                <!-- Overall Health Score -->
+                <div class="progress-circle">
+                    <svg width="80" height="80">
+                        <circle cx="40" cy="40" r="35" stroke="#e5e7eb" stroke-width="6" fill="none"/>
+                        <circle cx="40" cy="40" r="35" stroke="#10b981" stroke-width="6" fill="none"
+                                stroke-dasharray="220" :stroke-dashoffset="220 - (healthScore * 2.2)"
+                                style="transition: stroke-dashoffset 0.5s ease"/>
+                    </svg>
+                    <div class="progress-text text-lg" :class="getHealthScoreColor(healthScore)" x-text="healthScore"></div>
+                </div>
+                
+                <div class="text-right">
+                    <div class="text-2xl font-bold" :class="getHealthScoreColor(healthScore)" x-text="getHealthRating(healthScore)">Excellent</div>
+                    <div class="text-sm text-gray-600">Financial Health</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Health Metrics -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="metric-card rounded-lg p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-gray-600">Savings Rate</span>
+                    <div class="health-indicator w-3 h-3" :class="getHealthIndicatorClass(savingsRate, 20, 15)"></div>
+                </div>
+                <div class="text-xl font-bold text-gray-900" x-text="savingsRate + '%'">22%</div>
+                <div class="text-xs text-gray-500">Target: 20%+</div>
+            </div>
+            
+            <div class="metric-card rounded-lg p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-gray-600">Debt-to-Income</span>
+                    <div class="health-indicator w-3 h-3" :class="getHealthIndicatorClass(36 - debtToIncomeRatio, 26, 16)"></div>
+                </div>
+                <div class="text-xl font-bold text-gray-900" x-text="debtToIncomeRatio + '%'">18%</div>
+                <div class="text-xs text-gray-500">Target: &lt;36%</div>
+            </div>
+            
+            <div class="metric-card rounded-lg p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-gray-600">Emergency Fund</span>
+                    <div class="health-indicator w-3 h-3" :class="getHealthIndicatorClass(emergencyFundMonths, 3, 2)"></div>
+                </div>
+                <div class="text-xl font-bold text-gray-900" x-text="emergencyFundMonths.toFixed(1) + 'mo'">3.2mo</div>
+                <div class="text-xs text-gray-500">Target: 3+ months</div>
+            </div>
+            
+            <div class="metric-card rounded-lg p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-gray-600">Credit Score</span>
+                    <div class="health-indicator w-3 h-3" :class="getHealthIndicatorClass(creditScore - 600, 150, 100)"></div>
+                </div>
+                <div class="text-xl font-bold text-gray-900" x-text="creditScore">742</div>
+                <div class="text-xs text-gray-500">Excellent range</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accounts Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <template x-for="account in accounts" :key="account.id">
+            <div class="account-card rounded-xl shadow-lg border border-gray-100 overflow-hidden"
+                 :class="getAccountCardClass(account.type)">
+                
+                <!-- Account Header -->
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center mr-3"
+                                 :style="{ backgroundColor: account.color + '20' }">
+                                <i class="fas text-xl" :class="account.icon" 
+                                   :style="{ color: account.primary ? 'white' : account.color }"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold" :class="account.primary ? 'text-white' : 'text-gray-900'"
+                                    x-text="account.name"></h3>
+                                <p class="text-sm opacity-70" x-text="account.type"></p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-right">
+                            <div class="text-sm opacity-70">Balance</div>
+                            <div class="text-xl font-bold" x-text="formatCurrency(account.balance)"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Balance Trend -->
+                    <div class="balance-trend rounded-lg p-3 mb-4"
+                         :class="account.trend > 0 ? 'trend-positive bg-green-50' : 'trend-negative bg-red-50'">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium"
+                                  :class="account.trend > 0 ? 'text-green-700' : 'text-red-700'">
+                                30-Day Change
+                            </span>
+                            <div class="flex items-center"
+                                 :class="account.trend > 0 ? 'text-green-700' : 'text-red-700'">
+                                <i class="fas mr-1" :class="account.trend > 0 ? 'fa-arrow-up' : 'fa-arrow-down'"></i>
+                                <span x-text="formatCurrency(Math.abs(account.trend))"></span>
+                                <span class="ml-1 text-xs" x-text="'(' + Math.abs((account.trend/account.balance)*100).toFixed(1) + '%)'"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Mini Sparkline -->
+                        <div class="mt-2">
+                            <canvas :id="'sparkline-' + account.id" class="sparkline"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Account Specific Metrics -->
+                    <div class="space-y-2 mb-4" x-show="account.metrics">
+                        <template x-for="metric in (account.metrics || [])" :key="metric.label">
+                            <div class="flex items-center justify-between text-sm">
+                                <span :class="account.primary ? 'text-white opacity-80' : 'text-gray-600'" x-text="metric.label"></span>
+                                <span :class="account.primary ? 'text-white' : 'text-gray-900'" x-text="metric.value"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                
+                <!-- Account Actions -->
+                <div class="px-6 pb-6">
+                    <div class="flex space-x-2">
+                        <button 
+                            @click="quickTransfer(account)"
+                            class="flex-1 py-2 px-4 text-sm font-medium rounded-lg transition-colors"
+                            :class="account.primary ? 'bg-white bg-opacity-20 text-white hover:bg-opacity-30' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+                        >
+                            <i class="fas fa-exchange-alt mr-1"></i>Transfer
+                        </button>
+                        
+                        <button 
+                            @click="viewDetails(account)"
+                            class="flex-1 py-2 px-4 text-sm font-medium rounded-lg transition-colors"
+                            :class="account.primary ? 'bg-white bg-opacity-20 text-white hover:bg-opacity-30' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+                        >
+                            <i class="fas fa-eye mr-1"></i>Details
+                        </button>
+                        
+                        <button 
+                            @click="accountSettings(account)"
+                            class="py-2 px-3 text-sm rounded-lg transition-colors"
+                            :class="account.primary ? 'bg-white bg-opacity-20 text-white hover:bg-opacity-30' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+                        >
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <!-- Quick Actions Panel -->
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-6 mb-8">
+        <h2 class="text-xl font-semibold text-gray-900 mb-6">
+            <i class="fas fa-bolt mr-2 text-yellow-500"></i>Quick Actions
+        </h2>
+        
+        <div class="quick-action-grid">
+            <button @click="showTransferModal = true" class="action-button text-white p-4 rounded-lg text-center hover:shadow-lg">
+                <i class="fas fa-exchange-alt text-2xl mb-2 block"></i>
+                <span class="font-medium">Transfer Money</span>
+            </button>
+            
+            <button @click="payBills()" class="action-button text-white p-4 rounded-lg text-center hover:shadow-lg">
+                <i class="fas fa-file-invoice-dollar text-2xl mb-2 block"></i>
+                <span class="font-medium">Pay Bills</span>
+            </button>
+            
+            <button @click="depositCheck()" class="action-button text-white p-4 rounded-lg text-center hover:shadow-lg">
+                <i class="fas fa-mobile-alt text-2xl mb-2 block"></i>
+                <span class="font-medium">Deposit Check</span>
+            </button>
+            
+            <button @click="showBudgetModal = true" class="action-button text-white p-4 rounded-lg text-center hover:shadow-lg">
+                <i class="fas fa-chart-pie text-2xl mb-2 block"></i>
+                <span class="font-medium">Budget Planner</span>
+            </button>
+            
+            <button @click="investmentAdvice()" class="action-button text-white p-4 rounded-lg text-center hover:shadow-lg">
+                <i class="fas fa-chart-line text-2xl mb-2 block"></i>
+                <span class="font-medium">Investment Tips</span>
+            </button>
+            
+            <button @click="financialGoals()" class="action-button text-white p-4 rounded-lg text-center hover:shadow-lg">
+                <i class="fas fa-target text-2xl mb-2 block"></i>
+                <span class="font-medium">Set Goals</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- AI Financial Insights -->
+    <div class="ai-insight-card rounded-xl shadow-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-6">
+            <i class="fas fa-robot mr-2"></i>AI Financial Insights
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h3 class="font-medium mb-3">💡 Smart Observations</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle mr-2 mt-1 text-green-300"></i>
+                        <span class="text-sm">Your savings rate increased by 5% this month - excellent progress!</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-lightbulb mr-2 mt-1 text-yellow-300"></i>
+                        <span class="text-sm">Consider moving $500 from checking to high-yield savings for better returns.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-info-circle mr-2 mt-1 text-blue-300"></i>
+                        <span class="text-sm">Your credit utilization is optimal at 12% - keep it under 30%.</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="font-medium mb-3">🎯 Recommended Actions</h3>
+                <div class="space-y-3">
+                    <button @click="optimizeSavings()" class="w-full text-left bg-white bg-opacity-20 rounded-lg p-3 hover:bg-opacity-30 transition-colors">
+                        <div class="font-medium">Optimize Savings Strategy</div>
+                        <div class="text-sm opacity-80">Potential extra $45/month</div>
+                    </button>
+                    
+                    <button @click="reviewSubscriptions()" class="w-full text-left bg-white bg-opacity-20 rounded-lg p-3 hover:bg-opacity-30 transition-colors">
+                        <div class="font-medium">Review Subscriptions</div>
+                        <div class="text-sm opacity-80">Save $23/month on unused services</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transfer Modal -->
+    <div x-show="showTransferModal" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50"
+         style="display: none;">
+        
+        <div class="relative top-20 mx-auto p-5 border w-96 max-w-md shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Quick Transfer</h3>
+                    <button @click="showTransferModal = false" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">From Account</label>
+                        <select x-model="transferFrom" class="w-full border border-gray-300 rounded-lg p-2">
+                            <template x-for="account in accounts" :key="account.id">
+                                <option :value="account.id" x-text="account.name + ' - ' + formatCurrency(account.balance)"></option>
+                            </template>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">To Account</label>
+                        <select x-model="transferTo" class="w-full border border-gray-300 rounded-lg p-2">
+                            <template x-for="account in accounts" :key="account.id">
+                                <option :value="account.id" x-text="account.name"></option>
+                            </template>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Amount</label>
+                        <input x-model="transferAmount" type="number" step="0.01" min="0" placeholder="0.00" 
+                               class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Note (Optional)</label>
+                        <input x-model="transferNote" type="text" placeholder="Transfer note..." 
+                               class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                </div>
+                
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button @click="showTransferModal = false" 
+                            class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200">
+                        Cancel
+                    </button>
+                    <button @click="executeTransfer()" 
+                            class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Transfer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    function accountOverviewApp() {
+        return {
+            // Data
+            isRefreshing: false,
+            showTransferModal: false,
+            showBudgetModal: false,
+            transferFrom: '',
+            transferTo: '',
+            transferAmount: '',
+            transferNote: '',
+            
+            // Financial Metrics
+            netWorth: 12847.32,
+            netWorthTrend: 3.2,
+            healthScore: 85,
+            savingsRate: 22,
+            debtToIncomeRatio: 18,
+            emergencyFundMonths: 3.2,
+            creditScore: 742,
+            
+            // Accounts Data
+            accounts: [
+                {
+                    id: 1,
+                    name: 'Main Checking',
+                    type: 'Checking Account',
+                    balance: 3247.83,
+                    trend: 245.50,
+                    color: '#3B82F6',
+                    icon: 'fa-credit-card',
+                    primary: true,
+                    metrics: [
+                        { label: 'Available Balance', value: '$3,247.83' },
+                        { label: 'Pending Transactions', value: '2 items' },
+                        { label: 'Last Activity', value: 'Today' }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: 'High-Yield Savings',
+                    type: 'Savings Account',
+                    balance: 8934.15,
+                    trend: 180.25,
+                    color: '#10B981',
+                    icon: 'fa-piggy-bank',
+                    primary: false,
+                    metrics: [
+                        { label: 'APY', value: '4.50%' },
+                        { label: 'Interest Earned (YTD)', value: '$312.45' },
+                        { label: 'Monthly Growth', value: '$180.25' }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: 'Travel Rewards Credit',
+                    type: 'Credit Card',
+                    balance: -1234.66,
+                    trend: -89.32,
+                    color: '#F59E0B',
+                    icon: 'fa-credit-card',
+                    primary: false,
+                    metrics: [
+                        { label: 'Credit Limit', value: '$5,000.00' },
+                        { label: 'Available Credit', value: '$3,765.34' },
+                        { label: 'Utilization', value: '24.7%' },
+                        { label: 'Next Payment', value: 'Jan 25' }
+                    ]
+                }
+            ],
+            
+            sparklineCharts: {},
+            
+            // Methods
+            formatCurrency(amount) {
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD'
+                }).format(Math.abs(amount));
+            },
+            
+            getAccountCardClass(type) {
+                if (type === 'Checking Account') return 'account-primary';
+                if (type === 'Savings Account') return 'account-savings';
+                if (type === 'Credit Card') return 'account-credit';
+                return '';
+            },
+            
+            getHealthScoreColor(score) {
+                if (score >= 80) return 'text-green-600';
+                if (score >= 60) return 'text-yellow-600';
+                return 'text-red-600';
+            },
+            
+            getHealthRating(score) {
+                if (score >= 90) return 'Excellent';
+                if (score >= 80) return 'Very Good';
+                if (score >= 70) return 'Good';
+                if (score >= 60) return 'Fair';
+                return 'Needs Improvement';
+            },
+            
+            getHealthIndicatorClass(value, excellent, good) {
+                if (value >= excellent) return 'health-excellent';
+                if (value >= good) return 'health-good';
+                return 'health-warning';
+            },
+            
+            refreshData() {
+                this.isRefreshing = true;
+                
+                setTimeout(() => {
+                    this.isRefreshing = false;
+                    // Simulate data refresh
+                    this.netWorth += (Math.random() - 0.5) * 100;
+                    this.healthScore = Math.min(100, this.healthScore + (Math.random() - 0.5) * 5);
+                    showToast('Account data refreshed', 'success');
+                }, 2000);
+            },
+            
+            quickTransfer(account) {
+                this.transferFrom = account.id;
+                this.showTransferModal = true;
+            },
+            
+            executeTransfer() {
+                if (!this.transferFrom || !this.transferTo || !this.transferAmount) {
+                    showToast('Please fill all required fields', 'error');
+                    return;
+                }
+                
+                if (this.transferFrom === this.transferTo) {
+                    showToast('Source and destination accounts cannot be the same', 'error');
+                    return;
+                }
+                
+                const amount = parseFloat(this.transferAmount);
+                if (amount <= 0) {
+                    showToast('Transfer amount must be greater than zero', 'error');
+                    return;
+                }
+                
+                // Simulate transfer
+                showToast(`Transfer of ${this.formatCurrency(amount)} initiated`, 'success');
+                this.showTransferModal = false;
+                this.transferAmount = '';
+                this.transferNote = '';
+            },
+            
+            viewDetails(account) {
+                showToast(`Viewing details for ${account.name}`, 'info');
+                // Navigate to detailed view
+            },
+            
+            accountSettings(account) {
+                showToast(`Opening settings for ${account.name}`, 'info');
+            },
+            
+            payBills() {
+                showToast('Redirecting to bill pay center', 'info');
+            },
+            
+            depositCheck() {
+                showToast('Opening mobile check deposit', 'info');
+            },
+            
+            investmentAdvice() {
+                showToast('AI investment advisor activated', 'success');
+            },
+            
+            financialGoals() {
+                showToast('Opening goal setting wizard', 'info');
+            },
+            
+            optimizeSavings() {
+                showToast('AI optimization started - check recommendations tab', 'success');
+            },
+            
+            reviewSubscriptions() {
+                showToast('Subscription analysis initiated', 'info');
+            },
+            
+            createSparklines() {
+                this.accounts.forEach(account => {
+                    const canvas = document.getElementById(`sparkline-${account.id}`);
+                    if (canvas) {
+                        const ctx = canvas.getContext('2d');
+                        
+                        // Generate sample data
+                        const data = [];
+                        const baseValue = account.balance;
+                        for (let i = 30; i >= 0; i--) {
+                            data.push(baseValue + (Math.random() - 0.5) * (baseValue * 0.05));
+                        }
+                        
+                        const chart = new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: Array.from({length: 31}, (_, i) => i),
+                                datasets: [{
+                                    data: data,
+                                    borderColor: account.trend > 0 ? '#10B981' : '#EF4444',
+                                    borderWidth: 2,
+                                    fill: false,
+                                    tension: 0.4,
+                                    pointRadius: 0
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: { legend: { display: false } },
+                                scales: {
+                                    x: { display: false },
+                                    y: { display: false }
+                                },
+                                interaction: { intersect: false },
+                                elements: { point: { radius: 0 } }
+                            }
+                        });
+                        
+                        this.sparklineCharts[account.id] = chart;
+                    }
+                });
+            }
+        }
+    }
+    
+    // Initialize sparklines after DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+        // Wait for Alpine.js to initialize
+        setTimeout(() => {
+            const app = Alpine.$data(document.querySelector('[x-data="accountOverviewApp()"]'));
+            if (app) {
+                app.createSparklines();
+            }
+        }, 500);
+    });
+</script>
+{% endblock %}
