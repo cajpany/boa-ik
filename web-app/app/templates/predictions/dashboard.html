@@ -81,6 +81,25 @@
             background: rgba(34, 197, 94, 0.15);
             color: #22c55e;
         }
+        
+        /* Strong text visibility overrides */
+        .force-dark-text {
+            color: #111827 !important;
+        }
+        
+        [data-theme="dark"] .force-light-text {
+            color: #f8fafc !important;
+        }
+        
+        .readable-text {
+            color: #1f2937 !important;
+            font-weight: 600 !important;
+        }
+        
+        [data-theme="dark"] .readable-text {
+            color: #f1f5f9 !important;
+            font-weight: 600 !important;
+        }
     </style>
 </head>
 <body class="h-full">
@@ -128,10 +147,10 @@
             <div class="mb-8">
                 <div class="md:flex md:items-center md:justify-between">
                     <div class="flex-1 min-w-0">
-                        <h2 class="text-2xl font-bold leading-7 text-gray-900 dark:text-white sm:text-3xl sm:truncate">
+                        <h2 class="text-3xl font-bold leading-7 readable-text sm:text-4xl">
                             AI-Powered Financial Predictions
                         </h2>
-                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                        <p class="mt-2 text-lg font-semibold readable-text">
                             Advanced forecasting and optimization recommendations powered by Gemini AI
                         </p>
                     </div>
@@ -216,7 +235,7 @@
                 <!-- Monthly Spending Forecasts -->
                 <div class="card-bg rounded-lg p-6">
                     <div class="flex items-center justify-between mb-6">
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Monthly Spending Forecasts</h3>
+                        <h3 class="text-2xl font-black readable-text">💰 Monthly Spending Forecasts</h3>
                         <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
                             <span class="material-icons text-blue-600 dark:text-blue-400">insights</span>
                         </div>
@@ -260,14 +279,14 @@
                             
                             <!-- Category Breakdown -->
                             <details class="group">
-                                <summary class="cursor-pointer text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">
-                                    View Category Breakdown
+                                <summary class="cursor-pointer text-base font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 p-2 bg-white dark:bg-gray-800 rounded-lg border">
+                                    💰 View Category Breakdown
                                 </summary>
-                                <div class="mt-2 space-y-1">
+                                <div class="mt-3 p-4 bg-white dark:bg-gray-800 rounded-lg border space-y-3">
                                     {% for category, amount in forecast.category_breakdown.items() %}
-                                    <div class="flex justify-between text-sm">
-                                        <span class="text-gray-600 dark:text-gray-400">{{ category }}</span>
-                                        <span class="font-medium">${{ "{:,}".format(amount) }}</span>
+                                    <div class="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                                        <span class="font-semibold text-gray-800 dark:text-gray-200">{{ category }}</span>
+                                        <span class="text-lg font-bold text-gray-900 dark:text-white">${{ "{:,}".format(amount) }}</span>
                                     </div>
                                     {% endfor %}
                                 </div>
@@ -280,7 +299,7 @@
                 <!-- Financial Health Score -->
                 <div class="card-bg rounded-lg p-6">
                     <div class="flex items-center justify-between mb-6">
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Financial Health Score</h3>
+                        <h3 class="text-2xl font-black readable-text">📊 Financial Health Score</h3>
                         <div class="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center">
                             <span class="material-icons text-green-600 dark:text-green-400">health_and_safety</span>
                         </div>
@@ -303,15 +322,15 @@
                     </div>
                     
                     <!-- Health Factors -->
-                    <div class="space-y-3 mb-6">
+                    <div class="space-y-4 mb-8">
                         {% for factor, score in predictions.financial_health.factors.items() %}
-                        <div class="flex justify-between items-center">
-                            <span class="text-sm text-gray-600 dark:text-gray-400 capitalize">{{ factor.replace('_', ' ') }}</span>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <span class="text-base font-semibold text-gray-800 dark:text-gray-200 capitalize">{{ factor.replace('_', ' ') }}</span>
                             <div class="flex items-center">
-                                <div class="w-20 bg-gray-200 dark:bg-gray-700 rounded-full h-2 mr-2">
-                                    <div class="h-2 rounded-full bg-blue-500" style="width: {{ score }}%"></div>
+                                <div class="w-24 bg-gray-200 dark:bg-gray-600 rounded-full h-3 mr-3">
+                                    <div class="h-3 rounded-full bg-blue-500" style="width: {{ score }}%"></div>
                                 </div>
-                                <span class="text-sm font-medium">{{ score }}</span>
+                                <span class="text-lg font-bold text-gray-900 dark:text-white min-w-[3rem]">{{ score }}</span>
                             </div>
                         </div>
                         {% endfor %}
@@ -319,15 +338,15 @@
                     
                     <!-- Recommendations -->
                     <div>
-                        <div class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Recommendations:</div>
-                        <ul class="space-y-1">
+                        <div class="text-lg font-bold text-gray-900 dark:text-white mb-4">📋 Recommendations:</div>
+                        <div class="space-y-3">
                             {% for recommendation in predictions.financial_health.recommendations %}
-                            <li class="flex items-start text-sm text-gray-600 dark:text-gray-400">
-                                <span class="material-icons text-xs text-green-500 mr-2 mt-0.5">check_circle</span>
-                                {{ recommendation }}
-                            </li>
+                            <div class="flex items-start p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+                                <span class="material-icons text-green-600 dark:text-green-400 mr-3 mt-0.5">check_circle</span>
+                                <span class="text-base font-medium text-gray-800 dark:text-gray-200">{{ recommendation }}</span>
+                            </div>
                             {% endfor %}
-                        </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -335,7 +354,7 @@
             <!-- Budget Optimizations -->
             <div class="card-bg rounded-lg p-6 mb-8">
                 <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Budget Optimization Suggestions</h3>
+                    <h3 class="text-2xl font-black readable-text">💵 Budget Optimization Suggestions</h3>
                     <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center">
                         <span class="material-icons text-orange-600 dark:text-orange-400">tune</span>
                     </div>
@@ -380,7 +399,7 @@
             <!-- Anomaly Detection Patterns -->
             <div class="card-bg rounded-lg p-6 mb-8">
                 <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Spending Anomaly Patterns</h3>
+                    <h3 class="text-2xl font-black readable-text">⚠️ Spending Anomaly Patterns</h3>
                     <div class="w-12 h-12 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center">
                         <span class="material-icons text-red-600 dark:text-red-400">warning</span>
                     </div>
@@ -388,26 +407,26 @@
                 
                 <div class="space-y-4">
                     {% for pattern in predictions.anomaly_patterns %}
-                    <div class="border border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-900/20 rounded-lg p-4">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-medium text-orange-900 dark:text-orange-100">{{ pattern.pattern_type }}</h4>
-                            <span class="text-sm text-orange-600 dark:text-orange-400">{{ pattern.threshold }}</span>
+                    <div class="border-2 border-orange-300 dark:border-orange-600 bg-orange-100 dark:bg-orange-900/30 rounded-xl p-5">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-lg font-bold text-orange-900 dark:text-orange-100">{{ pattern.pattern_type }}</h4>
+                            <span class="text-base font-bold text-orange-700 dark:text-orange-300 bg-orange-200 dark:bg-orange-800 px-2 py-1 rounded">{{ pattern.threshold }}</span>
                         </div>
                         
-                        <p class="text-sm text-orange-800 dark:text-orange-200 mb-3">{{ pattern.description }}</p>
+                        <p class="text-base font-medium text-orange-800 dark:text-orange-200 mb-4">{{ pattern.description }}</p>
                         
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                            <div>
-                                <span class="font-medium text-orange-900 dark:text-orange-100">Last Detected:</span>
-                                <div class="text-orange-700 dark:text-orange-300">{{ pattern.last_detected }}</div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-orange-200 dark:bg-orange-800 p-3 rounded-lg">
+                                <span class="text-sm font-bold text-orange-900 dark:text-orange-100">Last Detected:</span>
+                                <div class="text-base font-semibold text-orange-800 dark:text-orange-200">{{ pattern.last_detected }}</div>
                             </div>
-                            <div>
-                                <span class="font-medium text-orange-900 dark:text-orange-100">Frequency:</span>
-                                <div class="text-orange-700 dark:text-orange-300">{{ pattern.frequency }}</div>
+                            <div class="bg-orange-200 dark:bg-orange-800 p-3 rounded-lg">
+                                <span class="text-sm font-bold text-orange-900 dark:text-orange-100">Frequency:</span>
+                                <div class="text-base font-semibold text-orange-800 dark:text-orange-200">{{ pattern.frequency }}</div>
                             </div>
-                            <div>
-                                <span class="font-medium text-orange-900 dark:text-orange-100">Recommended Action:</span>
-                                <div class="text-orange-700 dark:text-orange-300">{{ pattern.action }}</div>
+                            <div class="bg-orange-200 dark:bg-orange-800 p-3 rounded-lg">
+                                <span class="text-sm font-bold text-orange-900 dark:text-orange-100">Recommended Action:</span>
+                                <div class="text-base font-semibold text-orange-800 dark:text-orange-200">{{ pattern.action }}</div>
                             </div>
                         </div>
                     </div>
@@ -418,7 +437,7 @@
             <!-- AI Insights -->
             <div class="card-bg rounded-lg p-6">
                 <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white">AI-Generated Insights</h3>
+                    <h3 class="text-2xl font-black readable-text">🤖 AI-Generated Insights</h3>
                     <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center">
                         <span class="material-icons text-purple-600 dark:text-purple-400">psychology</span>
                     </div>
