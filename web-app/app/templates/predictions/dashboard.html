@@ -100,6 +100,23 @@
             color: #f1f5f9 !important;
             font-weight: 600 !important;
         }
+        
+        /* Budget values dark mode */
+        [data-theme="dark"] .budget-value {
+            color: #f8fafc !important;
+        }
+        
+        [data-theme="dark"] .savings-value {
+            color: #10b981 !important;
+        }
+        
+        [data-theme="dark"] .insight-text {
+            color: #e0e7ff !important;
+        }
+        
+        [data-theme="dark"] .recommendation-text {
+            color: #dbeafe !important;
+        }
     </style>
 </head>
 <body class="h-full">
@@ -364,7 +381,7 @@
                     {% for optimization in predictions.budget_optimizations %}
                     <div class="bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 border border-orange-200 dark:border-orange-700 rounded-xl p-5">
                         <div class="flex justify-between items-start mb-3">
-                            <h4 class="text-lg font-bold text-gray-900 dark:text-white">{{ optimization.category }}</h4>
+                            <h4 class="text-xl font-black readable-text">{{ optimization.category }}</h4>
                             <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium 
                                 {% if optimization.difficulty == 'Easy' %}bg-green-100 text-green-800 dark:bg-green-800 dark:text-green-100
                                 {% elif optimization.difficulty == 'Medium' %}bg-yellow-100 text-yellow-800 dark:bg-yellow-800 dark:text-yellow-100
@@ -373,23 +390,23 @@
                             </span>
                         </div>
                         
-                        <div class="space-y-3 mb-4">
-                            <div class="flex justify-between items-center">
-                                <span class="font-medium text-gray-700 dark:text-gray-300">Current Budget:</span>
-                                <span class="text-lg font-bold text-gray-900 dark:text-white">${{ optimization.current_budget }}</span>
+                        <div class="space-y-4 mb-5">
+                            <div class="flex justify-between items-center p-2 bg-white dark:bg-gray-800 rounded-lg">
+                                <span class="text-base font-bold readable-text">Current Budget:</span>
+                                <span class="text-2xl font-black budget-value" style="color: #1f2937 !important;">${{ optimization.current_budget }}</span>
                             </div>
-                            <div class="flex justify-between items-center">
-                                <span class="font-medium text-gray-700 dark:text-gray-300">Predicted Need:</span>
-                                <span class="text-lg font-bold text-gray-900 dark:text-white">${{ optimization.predicted_need }}</span>
+                            <div class="flex justify-between items-center p-2 bg-white dark:bg-gray-800 rounded-lg">
+                                <span class="text-base font-bold readable-text">Predicted Need:</span>
+                                <span class="text-2xl font-black budget-value" style="color: #1f2937 !important;">${{ optimization.predicted_need }}</span>
                             </div>
-                            <div class="flex justify-between items-center">
-                                <span class="font-medium text-green-700 dark:text-green-300">Potential Savings:</span>
-                                <span class="text-xl font-bold text-green-600 dark:text-green-400">${{ optimization.potential_savings }}</span>
+                            <div class="flex justify-between items-center p-2 bg-green-100 dark:bg-green-900 rounded-lg">
+                                <span class="text-base font-bold" style="color: #065f46 !important;">Potential Savings:</span>
+                                <span class="text-2xl font-black savings-value" style="color: #059669 !important;">${{ optimization.potential_savings }}</span>
                             </div>
                         </div>
                         
-                        <div class="p-4 bg-blue-100 dark:bg-blue-900/40 rounded-lg border border-blue-200 dark:border-blue-700">
-                            <p class="text-sm font-medium text-blue-900 dark:text-blue-100">{{ optimization.optimization }}</p>
+                        <div class="p-4 bg-blue-200 dark:bg-blue-800 rounded-lg border-2 border-blue-400 dark:border-blue-600">
+                            <p class="text-base font-bold recommendation-text" style="color: #1e3a8a !important;">{{ optimization.optimization }}</p>
                         </div>
                     </div>
                     {% endfor %}
@@ -445,11 +462,11 @@
                 
                 <div class="space-y-4">
                     {% for insight in predictions.ai_insights %}
-                    <div class="flex items-start p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-800">
-                        <div class="flex-shrink-0 w-8 h-8 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center mr-3">
-                            <span class="material-icons text-blue-600 dark:text-blue-400 text-sm">lightbulb</span>
+                    <div class="flex items-start p-5 bg-blue-100 dark:bg-blue-800 rounded-lg border-2 border-blue-300 dark:border-blue-600">
+                        <div class="flex-shrink-0 w-10 h-10 bg-blue-200 dark:bg-blue-700 rounded-full flex items-center justify-center mr-4">
+                            <span class="material-icons text-blue-700 dark:text-blue-300">lightbulb</span>
                         </div>
-                        <p class="text-gray-800 dark:text-gray-200 font-medium">{{ insight }}</p>
+                        <p class="text-lg font-bold insight-text" style="color: #1e3a8a !important;">{{ insight }}</p>
                     </div>
                     {% endfor %}
                 </div>
