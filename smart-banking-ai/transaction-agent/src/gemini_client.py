@@ -398,3 +398,173 @@ Respond with ONLY the JSON array:
         except (json.JSONDecodeError, KeyError) as e:
             self.logger.error(f"Error parsing budget response: {e}")
             return []
+    
+    async def generate_financial_predictions(
+        self, 
+        spending_analysis: Dict[str, Any],
+        user_profile: Optional[Dict[str, Any]] = None,
+        months_ahead: int = 3
+    ) -> Dict[str, Any]:
+        """
+        Generate AI-powered financial predictions and forecasts
+        
+        Args:
+            spending_analysis: Historical spending data and patterns
+            user_profile: Optional user profile information
+            months_ahead: Number of months to forecast
+            
+        Returns:
+            Dictionary containing predictions, forecasts, and insights
+        """
+        try:
+            prompt = self._create_predictions_prompt(spending_analysis, user_profile, months_ahead)
+            
+            loop = asyncio.get_event_loop()
+            response = await loop.run_in_executor(
+                None,
+                lambda: self.model.generate_content(prompt)
+            )
+            
+            return self._parse_predictions_response(response.text)
+            
+        except Exception as e:
+            self.logger.error(f"Error generating financial predictions: {e}")
+            return {
+                "success": False,
+                "error": f"Could not generate predictions: {str(e)}",
+                "monthly_forecasts": [],
+                "category_forecasts": {},
+                "budget_optimizations": [],
+                "ai_insights": []
+            }
+    
+    def _create_predictions_prompt(
+        self, 
+        spending_analysis: Dict[str, Any], 
+        user_profile: Optional[Dict[str, Any]],
+        months_ahead: int
+    ) -> str:
+        """Create prompt for financial predictions"""
+        return f"""You are an AI financial forecasting expert creating predictive analytics for personal finance.
+
+HISTORICAL SPENDING DATA:
+{json.dumps(spending_analysis, indent=2)}
+
+USER PROFILE:
+{json.dumps(user_profile, indent=2) if user_profile else "No additional user information available"}
+
+TASK:
+Generate comprehensive financial predictions for the next {months_ahead} months, including:
+1. Monthly spending forecasts
+2. Category-based predictions
+3. Budget optimization recommendations
+4. AI-generated insights and alerts
+
+RESPONSE FORMAT (JSON):
+{{
+    "success": true,
+    "monthly_forecasts": [
+        {{
+            "month": "2024-01",
+            "predicted_total": 2850.00,
+            "confidence": 0.85,
+            "trend": "stable|increasing|decreasing",
+            "key_drivers": ["factor1", "factor2"]
+        }}
+    ],
+    "category_forecasts": {{
+        "Food & Dining": {{
+            "next_month": 450.00,
+            "three_month_avg": 425.00,
+            "trend": "stable",
+            "seasonality_factor": 1.05
+        }}
+    }},
+    "budget_optimizations": [
+        {{
+            "category": "Entertainment",
+            "current_spending": 300.00,
+            "optimized_budget": 250.00,
+            "potential_savings": 50.00,
+            "difficulty": "easy|medium|hard",
+            "impact": "high|medium|low",
+            "recommendations": ["specific action 1", "specific action 2"]
+        }}
+    ],
+    "ai_insights": [
+        {{
+            "type": "prediction|warning|opportunity|trend",
+            "title": "Insight Title",
+            "description": "Detailed insight description",
+            "confidence": 0.90,
+            "urgency": "high|medium|low",
+            "actionable": true,
+            "icon": "📊"
+        }}
+    ],
+    "risk_factors": [
+        {{
+            "factor": "Seasonal spending increase",
+            "probability": 0.75,
+            "impact": "medium",
+            "mitigation": "Set aside extra budget for holidays"
+        }}
+    ],
+    "financial_health_score": {{
+        "current_score": 75,
+        "predicted_score": 78,
+        "factors": {{
+            "spending_control": 80,
+            "budget_adherence": 70,
+            "savings_rate": 75
+        }}
+    }}
+}}
+
+GUIDELINES:
+- Base predictions on historical patterns and trends
+- Consider seasonal variations and typical spending cycles
+- Be realistic with forecasts (confidence 0.6-0.95)
+- Provide actionable insights and specific recommendations
+- Include both positive opportunities and potential risks
+- Use appropriate emojis for visual appeal
+- Consider economic factors and personal finance best practices
+
+Respond with ONLY the JSON object:
+"""
+    
+    def _parse_predictions_response(self, response_text: str) -> Dict[str, Any]:
+        """Parse Gemini's financial predictions response"""
+        try:
+            # Clean up response text
+            response_text = response_text.strip()
+            if response_text.startswith('```json'):
+                response_text = response_text.replace('```json', '').replace('```', '').strip()
+            
+            data = json.loads(response_text)
+            
+            # Ensure required fields exist
+            if not isinstance(data, dict):
+                raise ValueError("Response is not a dictionary")
+            
+            # Set defaults for missing fields
+            data.setdefault('success', True)
+            data.setdefault('monthly_forecasts', [])
+            data.setdefault('category_forecasts', {})
+            data.setdefault('budget_optimizations', [])
+            data.setdefault('ai_insights', [])
+            data.setdefault('risk_factors', [])
+            data.setdefault('financial_health_score', {'current_score': 75, 'predicted_score': 75})
+            
+            return data
+            
+        except (json.JSONDecodeError, KeyError, ValueError) as e:
+            self.logger.error(f"Error parsing predictions response: {e}")
+            return {
+                "success": False,
+                "error": f"Could not parse AI response: {str(e)}",
+                "monthly_forecasts": [],
+                "category_forecasts": {},
+                "budget_optimizations": [],
+                "ai_insights": []
+            }

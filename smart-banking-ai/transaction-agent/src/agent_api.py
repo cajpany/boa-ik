@@ -40,6 +40,12 @@ class FullAnalysisRequest(BaseModel):
     account_id: Optional[str] = None
 
 
+class PredictionsRequest(BaseModel):
+    username: str
+    account_id: Optional[str] = None
+    months_ahead: int = Field(default=3, ge=1, le=12)
+
+
 class CategorizationResponse(BaseModel):
     success: bool
     username: str
@@ -65,6 +71,13 @@ class BudgetResponse(BaseModel):
 class FullAnalysisResponse(BaseModel):
     success: bool
     analysis: Dict[str, Any]
+    processing_time: float
+
+
+class PredictionsResponse(BaseModel):
+    success: bool
+    username: str
+    predictions: Dict[str, Any]
     processing_time: float
 
 
@@ -287,6 +300,37 @@ async def perform_full_analysis(request: FullAnalysisRequest):
         raise HTTPException(status_code=500, detail=f"Analysis failed: {str(e)}")
 
 
+@app.post("/agent/predict", response_model=PredictionsResponse)
+async def generate_predictions(request: PredictionsRequest):
+    """Generate AI-powered financial predictions and forecasts"""
+    if not agent:
+        raise HTTPException(status_code=503, detail="Agent not initialized")
+    
+    start_time = asyncio.get_event_loop().time()
+    
+    try:
+        predictions = await agent.generate_financial_predictions(
+            username=request.username,
+            account_id=request.account_id,
+            months_ahead=request.months_ahead
+        )
+        
+        processing_time = asyncio.get_event_loop().time() - start_time
+        
+        return PredictionsResponse(
+            success=predictions.get('success', False),
+            username=request.username,
+            predictions=predictions,
+            processing_time=processing_time
+        )
+        
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        logging.error(f"Error in generate_predictions: {e}")
+        raise HTTPException(status_code=500, detail=f"Predictions failed: {str(e)}")
+
+
 @app.get("/agent/capabilities")
 async def get_capabilities():
     """Get agent capabilities"""
@@ -295,7 +339,8 @@ async def get_capabilities():
             "transaction_categorization",
             "spending_analysis", 
             "budget_recommendations",
-            "financial_insights"
+            "financial_insights",
+            "financial_predictions"
         ],
         "supported_categories": [
             "Food & Dining",
@@ -330,6 +375,7 @@ async def root():
             "categorize": "/agent/categorize",
             "analyze": "/agent/analyze", 
             "budget": "/agent/budget",
+            "predict": "/agent/predict",
             "full_analysis": "/agent/full-analysis",
             "capabilities": "/agent/capabilities"
         },

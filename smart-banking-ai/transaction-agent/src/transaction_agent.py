@@ -8,7 +8,6 @@ import yaml
 import os
 from typing import Dict, List, Optional, Any
 from dataclasses import dataclass, asdict
-import pandas as pd
 from datetime import datetime, timedelta
 
 from gemini_client import GeminiClient, TransactionCategory, SpendingInsight
@@ -293,6 +292,91 @@ class TransactionIntelligenceAgent:
         except Exception as e:
             self.logger.error(f"Error in generate_budget_recommendations: {e}")
             return []
+    
+    async def generate_financial_predictions(
+        self, 
+        username: str, 
+        account_id: Optional[str] = None,
+        months_ahead: int = 3
+    ) -> Dict[str, Any]:
+        """
+        Generate AI-powered financial predictions and forecasts
+        
+        Args:
+            username: Username to analyze
+            account_id: Optional specific account ID
+            months_ahead: Number of months to forecast
+            
+        Returns:
+            Dictionary containing predictions, forecasts, and insights
+        """
+        try:
+            self.logger.info(f"Generating financial predictions for user: {username}")
+            
+            # Get user profile for context
+            user_profile = await self.mcp_client.get_user_profile(username)
+            
+            # Get categorized transactions for analysis
+            categorized_transactions = await self.categorize_user_transactions(
+                username, account_id, limit=200  # Get more data for better predictions
+            )
+            
+            if not categorized_transactions:
+                return {
+                    "success": False,
+                    "error": "No transaction data available for predictions",
+                    "monthly_forecasts": [],
+                    "category_forecasts": {},
+                    "budget_optimizations": [],
+                    "ai_insights": []
+                }
+            
+            # Calculate spending analysis for predictions
+            category_spending = {}
+            total_spending = 0
+            for tx in categorized_transactions:
+                category = tx.get('category', 'Other')
+                amount = abs(float(tx.get('amount', 0)))
+                if amount > 0:  # Only count outgoing transactions
+                    category_spending[category] = category_spending.get(category, 0) + amount
+                    total_spending += amount
+            
+            # Get recent spending insights for context
+            spending_insights = await self.analyze_spending_patterns(username, account_id)
+            
+            # Prepare comprehensive analysis data
+            spending_analysis = {
+                'category_totals': category_spending,
+                'total_spending': total_spending,
+                'transaction_count': len(categorized_transactions),
+                'avg_transaction': total_spending / len(categorized_transactions) if categorized_transactions else 0,
+                'spending_insights': [asdict(insight) for insight in spending_insights],
+                'analysis_period': '90_days',
+                'most_frequent_categories': sorted(
+                    category_spending.items(), 
+                    key=lambda x: x[1], 
+                    reverse=True
+                )[:5]
+            }
+            
+            # Generate AI predictions
+            predictions = await self.gemini_client.generate_financial_predictions(
+                spending_analysis, user_profile, months_ahead
+            )
+            
+            self.logger.info(f"Generated financial predictions for {username}: {len(predictions.get('monthly_forecasts', []))} months")
+            return predictions
+            
+        except Exception as e:
+            self.logger.error(f"Error in generate_financial_predictions: {e}")
+            return {
+                "success": False,
+                "error": f"Could not generate predictions: {str(e)}",
+                "monthly_forecasts": [],
+                "category_forecasts": {},
+                "budget_optimizations": [],
+                "ai_insights": []
+            }
     
     async def perform_full_analysis(
         self, 
