@@ -393,9 +393,9 @@
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {% for optimization in predictions.budget_optimizations %}
-                    <div class="bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 border border-orange-200 dark:border-orange-700 rounded-xl p-5">
-                        <div class="flex justify-between items-start mb-3">
-                            <h4 class="text-xl font-black readable-text">{{ optimization.category }}</h4>
+                    <div class="bg-white dark:bg-gray-100 border-2 border-orange-400 dark:border-orange-600 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 style="color: #000000 !important; font-size: 1.5rem !important; font-weight: 900 !important;">{{ optimization.category }}</h4>
                             <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium 
                                 {% if optimization.difficulty == 'Easy' %}bg-green-100 text-green-800 dark:bg-green-800 dark:text-green-100
                                 {% elif optimization.difficulty == 'Medium' %}bg-yellow-100 text-yellow-800 dark:bg-yellow-800 dark:text-yellow-100
@@ -404,23 +404,23 @@
                             </span>
                         </div>
                         
-                        <div class="space-y-4 mb-5">
-                            <div class="flex justify-between items-center p-2 bg-white dark:bg-gray-800 rounded-lg">
-                                <span class="text-base font-bold readable-text">Current Budget:</span>
-                                <span class="text-2xl font-black budget-value" style="color: #1f2937 !important;">${{ optimization.current_budget }}</span>
+                        <div class="space-y-4 mb-6">
+                            <div style="background: #ffffff; padding: 1rem; border-radius: 0.5rem; border: 2px solid #000000; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #000000 !important; font-size: 1.125rem !important; font-weight: 700 !important;">Current Budget:</span>
+                                <span style="color: #000000 !important; font-size: 1.875rem !important; font-weight: 900 !important;">${{ optimization.current_budget }}</span>
                             </div>
-                            <div class="flex justify-between items-center p-2 bg-white dark:bg-gray-800 rounded-lg">
-                                <span class="text-base font-bold readable-text">Predicted Need:</span>
-                                <span class="text-2xl font-black budget-value" style="color: #1f2937 !important;">${{ optimization.predicted_need }}</span>
+                            <div style="background: #ffffff; padding: 1rem; border-radius: 0.5rem; border: 2px solid #000000; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #000000 !important; font-size: 1.125rem !important; font-weight: 700 !important;">Predicted Need:</span>
+                                <span style="color: #000000 !important; font-size: 1.875rem !important; font-weight: 900 !important;">${{ optimization.predicted_need }}</span>
                             </div>
-                            <div class="flex justify-between items-center p-2 bg-green-100 dark:bg-green-900 rounded-lg">
-                                <span class="text-base font-bold" style="color: #065f46 !important;">Potential Savings:</span>
-                                <span class="text-2xl font-black savings-value" style="color: #059669 !important;">${{ optimization.potential_savings }}</span>
+                            <div style="background: #dcfce7; padding: 1rem; border-radius: 0.5rem; border: 2px solid #16a34a; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: #15803d !important; font-size: 1.125rem !important; font-weight: 700 !important;">Potential Savings:</span>
+                                <span style="color: #15803d !important; font-size: 1.875rem !important; font-weight: 900 !important;">${{ optimization.potential_savings }}</span>
                             </div>
                         </div>
                         
-                        <div class="p-4 bg-blue-200 dark:bg-blue-800 rounded-lg border-2 border-blue-400 dark:border-blue-600">
-                            <p class="text-base font-bold recommendation-text" style="color: #1e3a8a !important;">{{ optimization.optimization }}</p>
+                        <div style="background: #ffffff; padding: 1.5rem; border-radius: 0.5rem; border: 2px solid #3b82f6;">
+                            <p style="color: #000000 !important; font-size: 1.125rem !important; font-weight: 700 !important; line-height: 1.5 !important; margin: 0 !important;">💡 {{ optimization.optimization }}</p>
                         </div>
                     </div>
                     {% endfor %}
