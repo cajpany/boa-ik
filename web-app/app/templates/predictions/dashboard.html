@@ -117,6 +117,20 @@
         [data-theme="dark"] .recommendation-text {
             color: #dbeafe !important;
         }
+        
+        /* Super strong AI insights visibility */
+        .ai-insight-text {
+            color: #000000 !important;
+            font-weight: 900 !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+        }
+        
+        [data-theme="dark"] .ai-insight-text {
+            color: #000000 !important;
+            font-weight: 900 !important;
+            opacity: 1 !important;
+        }
     </style>
 </head>
 <body class="h-full">
@@ -462,11 +476,13 @@
                 
                 <div class="space-y-4">
                     {% for insight in predictions.ai_insights %}
-                    <div class="flex items-start p-5 bg-blue-100 dark:bg-blue-800 rounded-lg border-2 border-blue-300 dark:border-blue-600">
-                        <div class="flex-shrink-0 w-10 h-10 bg-blue-200 dark:bg-blue-700 rounded-full flex items-center justify-center mr-4">
-                            <span class="material-icons text-blue-700 dark:text-blue-300">lightbulb</span>
+                    <div class="flex items-start p-5 bg-white dark:bg-gray-200 rounded-lg border-2 border-gray-400 dark:border-gray-600">
+                        <div class="flex-shrink-0 w-10 h-10 bg-yellow-400 dark:bg-yellow-500 rounded-full flex items-center justify-center mr-4">
+                            <span class="material-icons text-gray-800 dark:text-gray-900">lightbulb</span>
                         </div>
-                        <p class="text-lg font-bold insight-text" style="color: #1e3a8a !important;">{{ insight }}</p>
+                        <div style="background: #ffffff; padding: 1rem; border-radius: 0.5rem; border: 2px solid #000000;">
+                            <p style="color: #000000 !important; font-size: 1.25rem !important; font-weight: 900 !important; text-shadow: none !important; opacity: 1 !important; margin: 0 !important;">{{ insight }}</p>
+                        </div>
                     </div>
                     {% endfor %}
                 </div>
