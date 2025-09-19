@@ -11,6 +11,7 @@ alembic==1.12.1
 
 # HTTP client for external services
 httpx==0.25.2
+aiohttp==3.9.1
 
 # Configuration
 pydantic==2.4.2
@@ -34,3 +35,6 @@ pytest-cov==4.1.0
 
 # Logging and monitoring
 structlog==23.2.0
+
+# AI/ML Libraries
+google-generativeai==0.3.2

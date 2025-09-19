@@ -40,6 +40,12 @@ class Settings(BaseSettings):
     MCP_TIMEOUT: int = 30
     AI_TIMEOUT: int = 60
     
+    # AI Configuration
+    GEMINI_API_KEY: str = ""  # Set via environment variable
+    AI_MODEL_NAME: str = "gemini-1.5-flash"
+    AI_TEMPERATURE: float = 0.3
+    AI_MAX_TOKENS: int = 8192
+    
     # Background Jobs
     REDIS_URL: str = "redis://localhost:6379"  # For background tasks
     

@@ -21,7 +21,7 @@ from app.schemas.mcp_schemas import (
     MCPErrorResponse,
     MCPTimeoutResponse
 )
-from app.config import get_settings
+from app.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -39,9 +39,9 @@ class MCPClient:
     """
     
     def __init__(self):
-        self.settings = get_settings()
-        self.base_url = self.settings.mcp_server_url
-        self.timeout = aiohttp.ClientTimeout(total=30)
+        self.settings = settings
+        self.base_url = self.settings.MCP_SERVER_URL
+        self.timeout = aiohttp.ClientTimeout(total=self.settings.MCP_TIMEOUT)
         self.session: Optional[aiohttp.ClientSession] = None
         
     async def __aenter__(self):

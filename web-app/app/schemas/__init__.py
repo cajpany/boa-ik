@@ -18,6 +18,23 @@ from .auth_schemas import (
     ProfileUpdate
 )
 
+from .ai_schemas import (
+    SpendingAnalysisResponse,
+    TransactionCategorizationResponse,
+    TrendAnalysisResponse,
+    RecommendationsResponse,
+    AIHealthResponse,
+    AIErrorResponse,
+    AnalysisType,
+    ConfidenceLevel,
+    TransactionCategory,
+    SpendingPattern,
+    BudgetRecommendation,
+    FinancialInsight,
+    RiskAssessment,
+    PersonalizedRecommendation
+)
+
 __all__ = [
     # MCP schemas
     "MCPHealthResponse",
@@ -32,5 +49,21 @@ __all__ = [
     # Auth schemas
     "LoginRequest",
     "SessionStatus",
-    "ProfileUpdate"
+    "ProfileUpdate",
+    
+    # AI schemas
+    "SpendingAnalysisResponse",
+    "TransactionCategorizationResponse",
+    "TrendAnalysisResponse",
+    "RecommendationsResponse",
+    "AIHealthResponse",
+    "AIErrorResponse",
+    "AnalysisType",
+    "ConfidenceLevel",
+    "TransactionCategory",
+    "SpendingPattern",
+    "BudgetRecommendation",
+    "FinancialInsight",
+    "RiskAssessment",
+    "PersonalizedRecommendation"
 ]
