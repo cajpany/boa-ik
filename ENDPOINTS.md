@@ -13,8 +13,8 @@
 - **Type**: LoadBalancer (External)
 - **Port**: 80 → 8000
 - **Status**: ✅ LIVE
-- **Purpose**: Complete AI-powered banking interface with real-time analysis
-- **Features**: Live dashboard, AI predictions, analytics, chat assistant
+- **Purpose**: Complete AI-powered banking interface with unified AI agents dashboard
+- **Features**: Fraud Detection Agent, Financial Coaching Agent, Smart Analytics Agent, Interactive Chat
 
 #### **Health & Status Endpoints**
 - **Health Check**: http://34.63.229.205/health
@@ -91,6 +91,10 @@ curl -s http://34.63.229.205/api/status | jq .
 
 # Test main application
 curl -I http://34.63.229.205/
+
+# Test AI Agents Frontend (requires authentication)
+curl -I http://34.63.229.205/ai-agents
+curl -s http://34.63.229.205/api/ai-agents/status  # Returns auth error (expected)
 
 # Check Kubernetes deployment
 kubectl get pods -l app=ai-banking-web-app

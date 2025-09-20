@@ -349,8 +349,19 @@
             // Scroll to bottom
             messages.scrollTop = messages.scrollHeight;
             
-            // Send to AI (placeholder - implement in Phase 2.5)
-            setTimeout(() => {
+            // Send to AI chat API
+            fetch('/api/ai-agents/chat-demo', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: message,
+                    agent: 'coach'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
                 document.getElementById('typing-indicator').remove();
                 
                 const aiMsg = document.createElement('div');
@@ -358,12 +369,26 @@
                 aiMsg.innerHTML = `
                     <div class="bg-gray-100 text-gray-800 px-3 py-2 rounded-lg inline-block max-w-xs text-sm">
                         <i class="fas fa-robot text-blue-600 mr-1"></i>
-                        Thanks for your question! AI support will be available in the next phase.
+                        ${data.response || 'I\'m here to help with your banking questions!'}
                     </div>
                 `;
                 messages.appendChild(aiMsg);
                 messages.scrollTop = messages.scrollHeight;
-            }, 2000);
+            })
+            .catch(error => {
+                document.getElementById('typing-indicator').remove();
+                
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'mb-3';
+                aiMsg.innerHTML = `
+                    <div class="bg-gray-100 text-gray-800 px-3 py-2 rounded-lg inline-block max-w-xs text-sm">
+                        <i class="fas fa-robot text-blue-600 mr-1"></i>
+                        I'm your AI banking assistant! Please login to access full AI features.
+                    </div>
+                `;
+                messages.appendChild(aiMsg);
+                messages.scrollTop = messages.scrollHeight;
+            });
         }
         
         // Toast notifications

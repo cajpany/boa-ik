@@ -14,6 +14,7 @@ from contextlib import asynccontextmanager
 
 # Import route modules
 from .routes import auth, dashboard, accounts, transactions, payments, insights, support, api
+from .routes.ai_agents_routes import router as ai_agents_router
 from .database import engine, Base
 from .config import settings
 from .middleware import CSRFMiddleware, SecurityHeadersMiddleware, RateLimitMiddleware
@@ -112,6 +113,7 @@ app.include_router(payments.router, prefix="/payments", tags=["Payments"])
 app.include_router(insights.router, prefix="/insights", tags=["Insights"])
 app.include_router(support.router, prefix="/support", tags=["Support"])
 app.include_router(api.router, prefix="/api", tags=["API"])
+app.include_router(ai_agents_router, prefix="", tags=["AI Agents"])
 
 @app.get("/")
 async def root(request: Request):

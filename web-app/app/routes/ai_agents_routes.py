@@ -1,41 +1,49 @@
 """
 AI Agents Frontend Routes
-Flask routes for the unified AI agents interface
+FastAPI routes for the unified AI agents interface
 """
 
 import logging
-from flask import Blueprint, render_template, session, request, jsonify
-from app.clients.ai_client import AIClient
-from app.clients.bank_client import BankClient
+import random
+from datetime import datetime
+from fastapi import APIRouter, Request, Depends, HTTPException
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel
+from typing import Dict, Any
+
+from ..clients.ai_client import AIClient
+from ..clients.mcp_client import MCPClient
+from ..models.user import User
+from ..dependencies import get_mcp_client_dependency, get_ai_client_dependency
+from .auth import get_current_user
+from ..middleware.csrf import get_csrf_token
 
 logger = logging.getLogger(__name__)
 
-# Create blueprint
-ai_agents_bp = Blueprint('ai_agents', __name__)
+# Create router
+router = APIRouter()
+templates = Jinja2Templates(directory="app/templates")
 
 
-@ai_agents_bp.route('/ai-agents')
-def ai_agents_dashboard():
+@router.get("/ai-agents", response_class=HTMLResponse)
+async def ai_agents_dashboard(
+    request: Request,
+    user: User = Depends(get_current_user),
+    mcp_client: MCPClient = Depends(get_mcp_client_dependency)
+):
     """
     Render the unified AI agents dashboard
     Displays fraud detection, financial coaching, and analytics agents
     """
     try:
-        # Get user context (placeholder - implement proper session management)
-        user_id = session.get('user_id', 'demo_user')
-        
-        # Initialize clients
-        ai_client = AIClient()
-        bank_client = BankClient()
-        
         # Get basic user financial data for context
         try:
-            # Get account balance and recent transactions
-            accounts = bank_client.get_accounts(user_id)
-            total_balance = sum(account.get('balance', 0) for account in accounts)
-            
-            # Get recent transactions for context
-            recent_transactions = bank_client.get_transactions(user_id, limit=10)
+            # Get user dashboard data from MCP
+            user_data = await mcp_client.get_user_dashboard_data(user.username)
+            accounts = user_data.accounts
+            total_balance = float(user_data.total_balance)
+            recent_transactions = user_data.recent_transactions[:10]
             
         except Exception as e:
             logger.error(f"Error fetching financial data: {str(e)}")
@@ -45,11 +53,9 @@ def ai_agents_dashboard():
         
         # Prepare template context
         context = {
-            'user': {
-                'id': user_id,
-                'username': session.get('username', 'Demo User'),
-                'full_name': session.get('full_name', 'Demo User')
-            },
+            'request': request,
+            'user': user,
+            'csrf_token': get_csrf_token(request),
             'financial_summary': {
                 'total_balance': total_balance,
                 'account_count': len(accounts),
@@ -62,22 +68,27 @@ def ai_agents_dashboard():
             }
         }
         
-        return render_template('ai_agents.html', **context)
+        return templates.TemplateResponse('ai_agents.html', context)
         
     except Exception as e:
         logger.error(f"Error loading AI agents dashboard: {str(e)}")
-        return render_template('ai_agents.html', error=str(e))
+        return templates.TemplateResponse('ai_agents.html', {
+            'request': request,
+            'user': user,
+            'error': str(e),
+            'csrf_token': get_csrf_token(request)
+        })
 
 
-@ai_agents_bp.route('/api/ai-agents/status')
-def get_ai_agents_status():
+@router.get("/api/ai-agents/status")
+async def get_ai_agents_status(
+    user: User = Depends(get_current_user)
+):
     """
     Get status of all AI agents
     Returns real-time status and metrics
     """
     try:
-        user_id = session.get('user_id', 'demo_user')
-        
         # Mock data for demonstration (replace with actual service calls)
         status = {
             'fraud_detection': {
@@ -105,33 +116,39 @@ def get_ai_agents_status():
             'timestamp': '2024-01-20T10:30:00Z'
         }
         
-        return jsonify(status)
+        return status
         
     except Exception as e:
         logger.error(f"Error getting AI agents status: {str(e)}")
-        return jsonify({
-            'error': str(e),
-            'overall_status': 'error',
-            'timestamp': '2024-01-20T10:30:00Z'
-        }), 500
+        raise HTTPException(
+            status_code=500,
+            detail={
+                'error': str(e),
+                'overall_status': 'error',
+                'timestamp': '2024-01-20T10:30:00Z'
+            }
+        )
 
 
-@ai_agents_bp.route('/api/ai-agents/quick-analysis', methods=['POST'])
-def run_quick_analysis():
+class QuickAnalysisRequest(BaseModel):
+    analysis_type: str = 'general_analysis'
+
+@router.post("/api/ai-agents/quick-analysis")
+async def run_quick_analysis(
+    analysis_request: QuickAnalysisRequest,
+    user: User = Depends(get_current_user),
+    ai_client: AIClient = Depends(get_ai_client_dependency),
+    mcp_client: MCPClient = Depends(get_mcp_client_dependency)
+):
     """
     Run quick AI analysis across all agents
     Provides immediate insights from fraud, coaching, and analytics
     """
     try:
-        user_id = session.get('user_id', 'demo_user')
-        analysis_type = request.json.get('type', 'general')
+        analysis_type = analysis_request.analysis_type
         
-        # Initialize clients
-        ai_client = AIClient()
-        bank_client = BankClient()
-        
-        # Get user's recent transactions for analysis
-        recent_transactions = bank_client.get_transactions(user_id, limit=50)
+        # Get user's recent transactions for analysis (mock data for now)
+        recent_transactions = []
         
         if analysis_type == 'security_scan':
             # Quick fraud detection scan
@@ -226,26 +243,36 @@ def run_quick_analysis():
                 ]
             }
         
-        return jsonify(analysis_result)
+        return analysis_result
         
     except Exception as e:
         logger.error(f"Error running quick analysis: {str(e)}")
-        return jsonify({
-            'type': analysis_type,
-            'status': 'error',
-            'error': str(e)
-        }), 500
+        raise HTTPException(
+            status_code=500,
+            detail={
+                'type': analysis_type,
+                'status': 'error',
+                'error': str(e)
+            }
+        )
 
 
-@ai_agents_bp.route('/api/ai-agents/chat-demo', methods=['POST'])
-def demo_chat():
+class DemoChatRequest(BaseModel):
+    message: str
+    agent: str = 'coach'  # fraud, coach, analytics
+
+@router.post("/api/ai-agents/chat-demo")
+async def demo_chat(
+    chat_request: DemoChatRequest,
+    user: User = Depends(get_current_user)
+):
     """
     Demo chat endpoint for testing AI agent interactions
     Simulates responses from different AI agents
     """
     try:
-        user_message = request.json.get('message', '')
-        agent_type = request.json.get('agent', 'coach')  # fraud, coach, analytics
+        user_message = chat_request.message
+        agent_type = chat_request.agent
         
         # Simulate AI responses based on agent type and message content
         if agent_type == 'fraud':
@@ -271,17 +298,20 @@ def demo_chat():
         else:
             response = "I'm your AI banking assistant. I can help with fraud detection, financial coaching, and spending analytics. What would you like to know?"
         
-        return jsonify({
+        return {
             'response': response,
             'agent': agent_type,
             'confidence': 0.85,
-            'timestamp': '2024-01-20T10:30:00Z'
-        })
+            'timestamp': datetime.now().isoformat() + 'Z'
+        }
         
     except Exception as e:
         logger.error(f"Error in demo chat: {str(e)}")
-        return jsonify({
-            'error': str(e),
-            'response': 'I apologize, but I encountered an error. Please try again.',
-            'agent': agent_type
-        }), 500
+        raise HTTPException(
+            status_code=500,
+            detail={
+                'error': str(e),
+                'response': 'I apologize, but I encountered an error. Please try again.',
+                'agent': agent_type
+            }
+        )

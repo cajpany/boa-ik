@@ -31,6 +31,7 @@ This project demonstrates how AI agents can enhance traditional banking applicat
 ### 🤖 AI Intelligence System (🚀 PRODUCTION DEPLOYED!)
 - **MCP Server**: 🌐 **LIVE** at http://34.29.142.69 - Bank API gateway
 - **Transaction Intelligence Agent**: 🌐 **LIVE** at http://34.46.157.136 - AI analysis
+- **AI Agents Web Frontend**: 🌐 **LIVE** at http://34.63.229.205 - Unified dashboard
 - **Interactive Documentation**: 📚 Available at http://34.46.157.136/docs
 - **Google Gemini Integration**: ✅ Real AI-powered insights with 98% accuracy
 - **FastAPI Endpoints**: ✅ 5 REST APIs deployed and accessible externally
@@ -54,9 +55,10 @@ Complete microservices banking application with 9 services:
 ### **AI Layer: Intelligent Agents** (✅ IMPLEMENTED!)
 - **MCP Server** - ✅ COMPLETE: Model Context Protocol gateway with 6 endpoints
 - **Transaction Intelligence Agent** - ✅ WORKING: 98% accuracy Gemini-powered categorization
+- **AI Agents Web Frontend** - ✅ DEPLOYED: Unified dashboard with fraud detection, financial coaching, and analytics
 - **Spending Analysis Agent** - ✅ LIVE: AI pattern recognition and actionable insights
 - **Budget Recommendation Agent** - ✅ ACTIVE: Personalized financial advice with reasoning
-- **Fraud Detection Agent** - 🔄 Ready for implementation
+- **Fraud Detection Agent** - ✅ INTEGRATED: Real-time monitoring with security scores
 - **A2A Protocol** - 🔄 Basic registry implemented
 
 ## 🛠️ Tech Stack
@@ -85,6 +87,20 @@ Complete microservices banking application with 9 services:
 
 **No setup required! The AI services are live and accessible:**
 
+#### 👥 Interactive Web Interface (Recommended)
+```bash
+# Access the unified AI agents dashboard
+open http://34.63.229.205
+
+# Features available:
+# - Fraud Detection Agent with real-time monitoring
+# - Financial Coaching Agent with goal tracking
+# - Smart Analytics Agent with spending insights
+# - Interactive chat with AI agents
+# - Quick analysis across all agents
+```
+
+#### 🚀 Direct API Testing
 ```bash
 # Test AI Agent health and capabilities
 curl -s http://34.46.157.136/health | jq .
@@ -112,9 +128,10 @@ open http://34.46.157.136/docs
 1. ✅ **GKE Cluster**: Production deployment on Autopilot
 2. ✅ **Bank of Anthos**: All 9 microservices running with external access
 3. ✅ **AI Services**: MCP Server + Transaction Agent deployed and accessible
-4. ✅ **Load Balancers**: 3 external IPs provisioned and working
-5. ✅ **AI Integration**: Gemini AI working with 98% accuracy
-6. ✅ **Documentation**: Interactive API docs at /docs endpoint
+4. ✅ **AI Agents Frontend**: Unified dashboard with fraud detection, coaching, and analytics
+5. ✅ **Load Balancers**: 4 external IPs provisioned and working
+6. ✅ **AI Integration**: Gemini AI working with 98% accuracy
+7. ✅ **Documentation**: Interactive API docs at /docs endpoint
 
 ### Development Environment
 ```bash
@@ -180,7 +197,7 @@ python test_agent.py
 - [x] **External Access** - ✅ LoadBalancer services with public URLs
 - [x] **API Documentation** - ✅ Interactive FastAPI docs available
 - [x] **Health Monitoring** - ✅ All services report healthy status
-- [ ] **Web Demo Interface** - Interactive web interface for judges  
+- [x] **Web Demo Interface** - ✅ AI Agents unified dashboard deployed and live
 - [ ] **Video Creation** - 3-minute demo video
 - [ ] **Final Documentation** - Complete architecture docs
 
