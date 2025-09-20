@@ -1,0 +1,940 @@
+{% extends "base.html" %}
+
+{% block title %}External Payment - AI Banking Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .payment-type-selector {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .payment-type-card {
+        border: 2px solid #E5E7EB;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+    
+    .payment-type-card:hover {
+        border-color: #3B82F6;
+        background-color: #F8FAFC;
+    }
+    
+    .payment-type-card.selected {
+        border-color: #3B82F6;
+        background-color: #EBF8FF;
+    }
+    
+    .payment-type-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.25rem;
+    }
+    
+    .payment-type-utilities {
+        background-color: #FBBF24;
+        color: white;
+    }
+    
+    .payment-type-credit-card {
+        background-color: #EF4444;
+        color: white;
+    }
+    
+    .payment-type-mortgage {
+        background-color: #10B981;
+        color: white;
+    }
+    
+    .payment-type-insurance {
+        background-color: #8B5CF6;
+        color: white;
+    }
+    
+    .payment-type-other {
+        background-color: #6B7280;
+        color: white;
+    }
+    
+    .merchant-search-container {
+        position: relative;
+    }
+    
+    .merchant-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid #E5E7EB;
+        border-top: none;
+        border-radius: 0 0 0.5rem 0.5rem;
+        max-height: 300px;
+        overflow-y: auto;
+        z-index: 10;
+        display: none;
+    }
+    
+    .merchant-dropdown.show {
+        display: block;
+    }
+    
+    .merchant-item {
+        padding: 1rem;
+        cursor: pointer;
+        border-bottom: 1px solid #F3F4F6;
+        transition: background-color 0.15s ease;
+    }
+    
+    .merchant-item:hover {
+        background-color: #F3F4F6;
+    }
+    
+    .merchant-item:last-child {
+        border-bottom: none;
+    }
+    
+    .selected-merchant {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .amount-input-large {
+        font-size: 2.5rem;
+        font-weight: 600;
+        text-align: center;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #1F2937;
+        width: 100%;
+    }
+    
+    .amount-section {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        border-radius: 1rem;
+        color: white;
+        padding: 2rem;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .form-section {
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .recurring-section {
+        background-color: #F0FDF4;
+        border: 1px solid #BBF7D0;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .frequency-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
+    
+    .frequency-option {
+        border: 2px solid #E5E7EB;
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+    
+    .frequency-option:hover {
+        border-color: #3B82F6;
+        background-color: #F8FAFC;
+    }
+    
+    .frequency-option.selected {
+        border-color: #3B82F6;
+        background-color: #EBF8FF;
+        color: #1E40AF;
+    }
+    
+    .confirmation-summary {
+        background: #F9FAFB;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #E5E7EB;
+    }
+    
+    .summary-row:last-child {
+        border-bottom: none;
+        font-weight: 600;
+        font-size: 1.125rem;
+    }
+    
+    .payment-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+    }
+    
+    .success-animation {
+        animation: successBounce 1.5s ease-in-out;
+    }
+    
+    @keyframes successBounce {
+        0%, 20%, 60%, 100% {
+            transform: translateY(0);
+        }
+        40% {
+            transform: translateY(-30px);
+        }
+        80% {
+            transform: translateY(-15px);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+    <!-- Page Header -->
+    <div class="bg-white shadow">
+        <div class="form-container py-6 px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 flex items-center">
+                        <i class="fas fa-file-invoice-dollar text-blue-600 mr-3"></i>
+                        External Payment
+                    </h1>
+                    <p class="mt-1 text-sm text-gray-600">
+                        Pay bills, credit cards, and other external merchants
+                    </p>
+                </div>
+                <a href="/payments" class="text-blue-600 hover:text-blue-800 flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Payments
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-container py-6 px-4 sm:px-6 lg:px-8">
+        <form id="externalPaymentForm" method="POST" action="/api/payments/external">
+            
+            <!-- Step 1: Payment Type Selection -->
+            <div class="form-section">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">
+                    <i class="fas fa-tags text-blue-600 mr-2"></i>
+                    Select Payment Type
+                </h2>
+                
+                <div class="payment-type-selector">
+                    <div class="payment-type-card" onclick="selectPaymentType('utilities')">
+                        <div class="payment-type-icon payment-type-utilities">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 class="font-medium text-gray-900">Utilities</h3>
+                        <p class="text-sm text-gray-600 mt-1">Electric, Gas, Water, Internet</p>
+                    </div>
+                    
+                    <div class="payment-type-card" onclick="selectPaymentType('credit-card')">
+                        <div class="payment-type-icon payment-type-credit-card">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3 class="font-medium text-gray-900">Credit Card</h3>
+                        <p class="text-sm text-gray-600 mt-1">Pay credit card bills</p>
+                    </div>
+                    
+                    <div class="payment-type-card" onclick="selectPaymentType('mortgage')">
+                        <div class="payment-type-icon payment-type-mortgage">
+                            <i class="fas fa-house-user"></i>
+                        </div>
+                        <h3 class="font-medium text-gray-900">Mortgage/Rent</h3>
+                        <p class="text-sm text-gray-600 mt-1">Housing payments</p>
+                    </div>
+                    
+                    <div class="payment-type-card" onclick="selectPaymentType('insurance')">
+                        <div class="payment-type-icon payment-type-insurance">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="font-medium text-gray-900">Insurance</h3>
+                        <p class="text-sm text-gray-600 mt-1">Auto, Health, Life insurance</p>
+                    </div>
+                    
+                    <div class="payment-type-card" onclick="selectPaymentType('other')">
+                        <div class="payment-type-icon payment-type-other">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </div>
+                        <h3 class="font-medium text-gray-900">Other</h3>
+                        <p class="text-sm text-gray-600 mt-1">Custom merchants</p>
+                    </div>
+                </div>
+                
+                <input type="hidden" name="payment_type" id="selected-payment-type">
+            </div>
+
+            <!-- Step 2: Merchant/Payee Selection -->
+            <div class="form-section" id="merchant-section" style="display: none;">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">
+                    <i class="fas fa-building text-blue-600 mr-2"></i>
+                    Select Payee
+                </h2>
+                
+                <!-- Selected Merchant Display (hidden initially) -->
+                <div class="selected-merchant" id="selected-merchant-display" style="display: none;">
+                    <div class="flex items-center">
+                        <div class="payment-icon bg-white/20" id="selected-merchant-icon">
+                            <i class="fas fa-building text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold" id="selected-merchant-name">Selected Merchant</h3>
+                            <p class="text-white/80 text-sm" id="selected-merchant-category"></p>
+                            <p class="text-white/60 text-xs" id="selected-merchant-details"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Merchant Search -->
+                <div class="merchant-search-container">
+                    <label for="merchant-search" class="block text-sm font-medium text-gray-700 mb-2">
+                        Search for payee or enter manually
+                    </label>
+                    <input 
+                        type="text" 
+                        id="merchant-search" 
+                        name="payee_name"
+                        placeholder="Start typing merchant name..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        oninput="searchMerchants(this.value)"
+                        required
+                    >
+                    <div class="merchant-dropdown" id="merchant-dropdown">
+                        <!-- Dynamic search results will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Manual Payee Entry -->
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="payee-account" class="block text-sm font-medium text-gray-700 mb-2">
+                            Account Number (Optional)
+                        </label>
+                        <input 
+                            type="text" 
+                            name="payee_account_number"
+                            id="payee-account"
+                            placeholder="Enter account number"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        >
+                    </div>
+                    
+                    <div>
+                        <label for="payee-routing" class="block text-sm font-medium text-gray-700 mb-2">
+                            Routing Number (Optional)
+                        </label>
+                        <input 
+                            type="text" 
+                            name="payee_routing_number"
+                            id="payee-routing"
+                            placeholder="Enter routing number"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            pattern="[0-9]{9}"
+                            title="Routing number must be 9 digits"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Payment Amount and Details -->
+            <div class="form-section" id="amount-section" style="display: none;">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">
+                    <i class="fas fa-dollar-sign text-blue-600 mr-2"></i>
+                    Payment Amount & Details
+                </h2>
+                
+                <!-- Amount Input -->
+                <div class="amount-section">
+                    <div class="text-white/80 text-sm font-medium mb-2">Payment Amount</div>
+                    <div class="flex items-center justify-center">
+                        <span class="text-4xl font-bold mr-2">$</span>
+                        <input 
+                            type="number" 
+                            name="amount"
+                            id="payment-amount" 
+                            min="0.01" 
+                            step="0.01" 
+                            placeholder="0.00"
+                            class="amount-input-large"
+                            oninput="validatePaymentAmount()"
+                            required
+                        >
+                    </div>
+                    <div class="text-white/60 text-xs mt-2" id="amount-words-display"></div>
+                </div>
+
+                <!-- Quick Amount Buttons -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium" onclick="setPaymentAmount(50)">$50</button>
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium" onclick="setPaymentAmount(100)">$100</button>
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium" onclick="setPaymentAmount(200)">$200</button>
+                    <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium" onclick="setPaymentAmount(500)">$500</button>
+                </div>
+
+                <!-- Payment Details -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="payment-memo" class="block text-sm font-medium text-gray-700 mb-2">
+                            Payment Memo
+                        </label>
+                        <input 
+                            type="text" 
+                            name="memo"
+                            id="payment-memo" 
+                            placeholder="What is this payment for?"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="payment-date" class="block text-sm font-medium text-gray-700 mb-2">
+                            Payment Date
+                        </label>
+                        <input 
+                            type="date" 
+                            name="payment_date"
+                            id="payment-date"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            min="{{ min_date }}"
+                            required
+                        >
+                        <p class="text-xs text-gray-500 mt-1">Select today for immediate payment</p>
+                    </div>
+                </div>
+
+                <!-- Recurring Payment Option -->
+                <div class="mt-6">
+                    <div class="flex items-center mb-4">
+                        <input 
+                            type="checkbox" 
+                            id="recurring-payment" 
+                            name="is_recurring"
+                            class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                            onchange="toggleRecurringOptions()"
+                        >
+                        <label for="recurring-payment" class="ml-2 text-sm font-medium text-gray-900">
+                            Make this a recurring payment
+                        </label>
+                    </div>
+                    
+                    <div class="recurring-section" id="recurring-options" style="display: none;">
+                        <h4 class="font-medium text-gray-900 mb-3">Recurring Payment Settings</h4>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Payment Frequency</label>
+                            <div class="frequency-options">
+                                <div class="frequency-option" onclick="selectFrequency('weekly')">Weekly</div>
+                                <div class="frequency-option" onclick="selectFrequency('monthly')">Monthly</div>
+                                <div class="frequency-option" onclick="selectFrequency('quarterly')">Quarterly</div>
+                                <div class="frequency-option" onclick="selectFrequency('annually')">Annually</div>
+                            </div>
+                            <input type="hidden" name="frequency" id="selected-frequency">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="recurring-start" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Start Date
+                                </label>
+                                <input 
+                                    type="date" 
+                                    name="recurring_start_date"
+                                    id="recurring-start"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                    min="{{ min_date }}"
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="recurring-end" class="block text-sm font-medium text-gray-700 mb-2">
+                                    End Date (Optional)
+                                </label>
+                                <input 
+                                    type="date" 
+                                    name="recurring_end_date"
+                                    id="recurring-end"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                    min="{{ min_date }}"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Payment Confirmation -->
+            <div class="form-section" id="confirmation-section" style="display: none;">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">
+                    <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                    Confirm Payment
+                </h2>
+
+                <!-- Security Warning -->
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                    <div class="flex">
+                        <i class="fas fa-exclamation-triangle text-yellow-600 mr-3 mt-1"></i>
+                        <div>
+                            <h3 class="text-sm font-medium text-yellow-800">Please Review Carefully</h3>
+                            <p class="text-sm text-yellow-700 mt-1">
+                                Verify all payment details before confirming. External payments cannot be easily reversed.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="confirmation-summary">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Payment Summary</h3>
+                    
+                    <div class="summary-row">
+                        <span class="text-gray-600">Payment Type:</span>
+                        <span class="font-medium text-gray-900" id="confirm-payment-type"></span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="text-gray-600">Payee:</span>
+                        <span class="font-medium text-gray-900" id="confirm-payee-name"></span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="text-gray-600">Amount:</span>
+                        <span class="text-2xl font-bold text-green-600" id="confirm-payment-amount">$0.00</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="text-gray-600">Processing Fee:</span>
+                        <span class="font-medium text-gray-900">$0.00</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="text-gray-600">Payment Date:</span>
+                        <span class="font-medium text-gray-900" id="confirm-payment-date"></span>
+                    </div>
+                    
+                    <div class="summary-row" id="confirm-memo-row" style="display: none;">
+                        <span class="text-gray-600">Memo:</span>
+                        <span class="font-medium text-gray-900" id="confirm-memo"></span>
+                    </div>
+                    
+                    <div class="summary-row" id="confirm-recurring-row" style="display: none;">
+                        <span class="text-gray-600">Recurring:</span>
+                        <span class="font-medium text-gray-900" id="confirm-recurring-details"></span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="text-gray-700 font-semibold">Total Amount:</span>
+                        <span class="text-xl font-bold text-gray-900" id="confirm-total-amount">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-between pt-6">
+                    <button 
+                        type="button" 
+                        onclick="goBackToAmount()"
+                        class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-500 transition-colors"
+                    >
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Edit
+                    </button>
+                    
+                    <button 
+                        type="submit"
+                        class="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 font-semibold transition-colors"
+                    >
+                        <i class="fas fa-credit-card mr-2"></i>
+                        Confirm Payment
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+let selectedPaymentType = null;
+let selectedMerchant = null;
+let searchTimeout = null;
+
+// Payment type selection
+function selectPaymentType(type) {
+    selectedPaymentType = type;
+    
+    // Update UI
+    document.querySelectorAll('.payment-type-card').forEach(card => {
+        card.classList.remove('selected');
+    });
+    event.currentTarget.classList.add('selected');
+    
+    // Update hidden field
+    document.getElementById('selected-payment-type').value = type;
+    
+    // Show next section
+    document.getElementById('merchant-section').style.display = 'block';
+    
+    // Update search placeholder based on type
+    updateSearchPlaceholder(type);
+}
+
+function updateSearchPlaceholder(type) {
+    const searchInput = document.getElementById('merchant-search');
+    const placeholders = {
+        'utilities': 'e.g., PG&E, AT&T, Comcast...',
+        'credit-card': 'e.g., Chase, Bank of America, Capital One...',
+        'mortgage': 'e.g., Wells Fargo, Quicken Loans...',
+        'insurance': 'e.g., State Farm, Geico, Blue Cross...',
+        'other': 'Enter merchant or payee name...'
+    };
+    
+    searchInput.placeholder = placeholders[type] || 'Enter merchant name...';
+}
+
+// Merchant search functionality
+function searchMerchants(query) {
+    const dropdown = document.getElementById('merchant-dropdown');
+    
+    if (searchTimeout) {
+        clearTimeout(searchTimeout);
+    }
+    
+    if (query.length < 2) {
+        dropdown.classList.remove('show');
+        return;
+    }
+    
+    searchTimeout = setTimeout(() => {
+        // Mock merchant data - in production, this would call an API
+        const mockMerchants = getMockMerchants(selectedPaymentType);
+        const filteredMerchants = mockMerchants.filter(merchant => 
+            merchant.name.toLowerCase().includes(query.toLowerCase())
+        );
+        
+        displayMerchantResults(filteredMerchants);
+    }, 300);
+}
+
+function getMockMerchants(type) {
+    const merchants = {
+        'utilities': [
+            { id: 'pge', name: 'Pacific Gas & Electric (PG&E)', category: 'Utilities - Gas & Electric', icon: 'fas fa-bolt' },
+            { id: 'att', name: 'AT&T', category: 'Utilities - Internet/Phone', icon: 'fas fa-wifi' },
+            { id: 'comcast', name: 'Comcast Xfinity', category: 'Utilities - Internet/Cable', icon: 'fas fa-tv' },
+            { id: 'ebmud', name: 'East Bay Municipal Utility', category: 'Utilities - Water', icon: 'fas fa-tint' }
+        ],
+        'credit-card': [
+            { id: 'chase', name: 'Chase Credit Card', category: 'Credit Card', icon: 'fas fa-credit-card' },
+            { id: 'bofa', name: 'Bank of America Credit Card', category: 'Credit Card', icon: 'fas fa-credit-card' },
+            { id: 'amex', name: 'American Express', category: 'Credit Card', icon: 'fas fa-credit-card' }
+        ],
+        'mortgage': [
+            { id: 'wells', name: 'Wells Fargo Mortgage', category: 'Mortgage', icon: 'fas fa-home' },
+            { id: 'quicken', name: 'Quicken Loans', category: 'Mortgage', icon: 'fas fa-home' }
+        ],
+        'insurance': [
+            { id: 'statefarm', name: 'State Farm Insurance', category: 'Auto Insurance', icon: 'fas fa-car' },
+            { id: 'geico', name: 'GEICO', category: 'Auto Insurance', icon: 'fas fa-shield-alt' }
+        ],
+        'other': [
+            { id: 'custom', name: 'Custom Payee', category: 'Other', icon: 'fas fa-building' }
+        ]
+    };
+    
+    return merchants[type] || merchants['other'];
+}
+
+function displayMerchantResults(merchants) {
+    const dropdown = document.getElementById('merchant-dropdown');
+    
+    if (merchants.length === 0) {
+        dropdown.innerHTML = '<div class="merchant-item text-gray-500">No merchants found. Continue typing to add custom payee.</div>';
+    } else {
+        dropdown.innerHTML = merchants.map(merchant => `
+            <div class="merchant-item" onclick="selectMerchant('${merchant.id}', '${merchant.name}', '${merchant.category}', '${merchant.icon}')">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                        <i class="${merchant.icon} text-blue-600"></i>
+                    </div>
+                    <div>
+                        <div class="font-medium text-gray-900">${merchant.name}</div>
+                        <div class="text-sm text-gray-600">${merchant.category}</div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    dropdown.classList.add('show');
+}
+
+function selectMerchant(id, name, category, icon) {
+    selectedMerchant = { id, name, category, icon };
+    
+    // Update UI
+    document.getElementById('merchant-search').value = name;
+    document.getElementById('merchant-dropdown').classList.remove('show');
+    
+    // Show selected merchant
+    const display = document.getElementById('selected-merchant-display');
+    document.getElementById('selected-merchant-name').textContent = name;
+    document.getElementById('selected-merchant-category').textContent = category;
+    document.getElementById('selected-merchant-icon').innerHTML = `<i class="${icon} text-white"></i>`;
+    display.style.display = 'block';
+    
+    // Show amount section
+    document.getElementById('amount-section').style.display = 'block';
+}
+
+// Amount validation
+function validatePaymentAmount() {
+    const amount = parseFloat(document.getElementById('payment-amount').value);
+    
+    if (amount && amount > 0) {
+        updateAmountWords(amount);
+        showConfirmationIfReady();
+    } else {
+        document.getElementById('amount-words-display').textContent = '';
+        document.getElementById('confirmation-section').style.display = 'none';
+    }
+}
+
+function setPaymentAmount(amount) {
+    document.getElementById('payment-amount').value = amount.toFixed(2);
+    validatePaymentAmount();
+}
+
+function updateAmountWords(amount) {
+    const dollars = Math.floor(amount);
+    const cents = Math.round((amount - dollars) * 100);
+    
+    let words = '';
+    if (dollars === 0) {
+        words = `${cents} cents`;
+    } else if (cents === 0) {
+        words = `${dollars} dollar${dollars !== 1 ? 's' : ''}`;
+    } else {
+        words = `${dollars} dollar${dollars !== 1 ? 's' : ''} and ${cents} cents`;
+    }
+    
+    document.getElementById('amount-words-display').textContent = words;
+}
+
+// Recurring payment options
+function toggleRecurringOptions() {
+    const checkbox = document.getElementById('recurring-payment');
+    const options = document.getElementById('recurring-options');
+    
+    if (checkbox.checked) {
+        options.style.display = 'block';
+    } else {
+        options.style.display = 'none';
+        // Reset frequency selection
+        document.querySelectorAll('.frequency-option').forEach(option => {
+            option.classList.remove('selected');
+        });
+        document.getElementById('selected-frequency').value = '';
+    }
+}
+
+function selectFrequency(frequency) {
+    // Update UI
+    document.querySelectorAll('.frequency-option').forEach(option => {
+        option.classList.remove('selected');
+    });
+    event.currentTarget.classList.add('selected');
+    
+    // Update hidden field
+    document.getElementById('selected-frequency').value = frequency;
+}
+
+// Show confirmation section when ready
+function showConfirmationIfReady() {
+    const amount = parseFloat(document.getElementById('payment-amount').value);
+    const payeeName = document.getElementById('merchant-search').value;
+    const paymentDate = document.getElementById('payment-date').value;
+    
+    if (amount > 0 && payeeName && paymentDate) {
+        updateConfirmationSummary();
+        document.getElementById('confirmation-section').style.display = 'block';
+    }
+}
+
+function updateConfirmationSummary() {
+    const amount = parseFloat(document.getElementById('payment-amount').value);
+    const payeeName = document.getElementById('merchant-search').value;
+    const paymentDate = document.getElementById('payment-date').value;
+    const memo = document.getElementById('payment-memo').value;
+    const isRecurring = document.getElementById('recurring-payment').checked;
+    
+    // Update summary fields
+    document.getElementById('confirm-payment-type').textContent = 
+        selectedPaymentType.charAt(0).toUpperCase() + selectedPaymentType.slice(1).replace('-', ' ');
+    document.getElementById('confirm-payee-name').textContent = payeeName;
+    document.getElementById('confirm-payment-amount').textContent = `$${amount.toFixed(2)}`;
+    document.getElementById('confirm-total-amount').textContent = `$${amount.toFixed(2)}`;
+    
+    const date = new Date(paymentDate);
+    document.getElementById('confirm-payment-date').textContent = date.toLocaleDateString();
+    
+    // Handle memo
+    if (memo) {
+        document.getElementById('confirm-memo').textContent = memo;
+        document.getElementById('confirm-memo-row').style.display = 'flex';
+    } else {
+        document.getElementById('confirm-memo-row').style.display = 'none';
+    }
+    
+    // Handle recurring details
+    if (isRecurring) {
+        const frequency = document.getElementById('selected-frequency').value;
+        if (frequency) {
+            document.getElementById('confirm-recurring-details').textContent = 
+                `${frequency.charAt(0).toUpperCase() + frequency.slice(1)} payments`;
+            document.getElementById('confirm-recurring-row').style.display = 'flex';
+        }
+    } else {
+        document.getElementById('confirm-recurring-row').style.display = 'none';
+    }
+}
+
+function goBackToAmount() {
+    document.getElementById('confirmation-section').style.display = 'none';
+    document.getElementById('payment-amount').focus();
+}
+
+// Form submission
+document.getElementById('externalPaymentForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Show loading state
+    const submitButton = e.target.querySelector('button[type="submit"]');
+    const originalText = submitButton.innerHTML;
+    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing Payment...';
+    submitButton.disabled = true;
+    
+    // Submit form data
+    const formData = new FormData(e.target);
+    
+    fetch('/api/payments/external', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showSuccessMessage(data.payment_id, data.processing_time);
+        } else {
+            throw new Error(data.error || 'Payment failed');
+        }
+    })
+    .catch(error => {
+        alert('Payment failed: ' + error.message);
+        submitButton.innerHTML = originalText;
+        submitButton.disabled = false;
+    });
+});
+
+function showSuccessMessage(paymentId, processingTime) {
+    // Replace form with success message
+    document.querySelector('.form-container').innerHTML = `
+        <div class="text-center py-12">
+            <div class="success-animation">
+                <i class="fas fa-check-circle text-6xl text-green-500 mb-4"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Payment Scheduled Successfully!</h2>
+            <p class="text-gray-600 mb-4">Your payment has been scheduled and will be processed ${processingTime}.</p>
+            <div class="bg-gray-50 rounded-lg p-4 mb-6 max-w-md mx-auto">
+                <p class="text-sm text-gray-600">Payment Reference</p>
+                <p class="font-mono font-medium text-gray-900">${paymentId}</p>
+            </div>
+            <div class="space-x-4">
+                <a href="/payments" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Payments
+                </a>
+                <a href="/payments/history" class="inline-flex items-center px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-history mr-2"></i>
+                    View All Payments
+                </a>
+            </div>
+        </div>
+    `;
+}
+
+// Hide dropdown when clicking outside
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.merchant-search-container')) {
+        document.getElementById('merchant-dropdown').classList.remove('show');
+    }
+});
+
+// Set default payment date to today
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('payment-date').value = today;
+    document.getElementById('payment-date').min = today;
+    
+    // Set minimum date for recurring payments
+    if (document.getElementById('recurring-start')) {
+        document.getElementById('recurring-start').min = today;
+        document.getElementById('recurring-end').min = today;
+    }
+});
+
+// Auto-show confirmation when all required fields are filled
+document.addEventListener('input', function(e) {
+    if (['payment-amount', 'merchant-search', 'payment-date'].includes(e.target.id)) {
+        setTimeout(showConfirmationIfReady, 100);
+    }
+});
+</script>
+{% endblock %}

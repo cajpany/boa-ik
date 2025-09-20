@@ -1,0 +1,778 @@
+{% extends "base.html" %}
+
+{% block title %}Internal Transfer - AI Banking Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .step-indicator {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+    
+    .step {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 14px;
+        position: relative;
+    }
+    
+    .step.active {
+        background-color: #3B82F6;
+        color: white;
+    }
+    
+    .step.completed {
+        background-color: #10B981;
+        color: white;
+    }
+    
+    .step.inactive {
+        background-color: #E5E7EB;
+        color: #6B7280;
+    }
+    
+    .step-line {
+        width: 80px;
+        height: 2px;
+        background-color: #E5E7EB;
+        margin: 0 1rem;
+    }
+    
+    .step-line.completed {
+        background-color: #10B981;
+    }
+    
+    .form-step {
+        display: none;
+    }
+    
+    .form-step.active {
+        display: block;
+    }
+    
+    .recipient-card {
+        border: 2px solid #E5E7EB;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .recipient-card:hover {
+        border-color: #3B82F6;
+        background-color: #F8FAFC;
+    }
+    
+    .recipient-card.selected {
+        border-color: #3B82F6;
+        background-color: #EBF8FF;
+    }
+    
+    .amount-input {
+        font-size: 2rem;
+        font-weight: 600;
+        text-align: center;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #1F2937;
+    }
+    
+    .amount-display {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 1rem;
+        color: white;
+        padding: 2rem;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .confirmation-item {
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid #E5E7EB;
+    }
+    
+    .confirmation-item:last-child {
+        border-bottom: none;
+    }
+    
+    .success-animation {
+        animation: successPulse 2s infinite;
+    }
+    
+    @keyframes successPulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    
+    .form-section {
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .contact-search {
+        position: relative;
+    }
+    
+    .contact-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid #E5E7EB;
+        border-top: none;
+        border-radius: 0 0 0.5rem 0.5rem;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 10;
+        display: none;
+    }
+    
+    .contact-dropdown.show {
+        display: block;
+    }
+    
+    .contact-item {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+    }
+    
+    .contact-item:hover {
+        background-color: #F3F4F6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+    <!-- Page Header -->
+    <div class="bg-white shadow">
+        <div class="form-container py-6 px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 flex items-center">
+                        <i class="fas fa-exchange-alt text-blue-600 mr-3"></i>
+                        Internal Transfer
+                    </h1>
+                    <p class="mt-1 text-sm text-gray-600">
+                        Transfer money between your accounts or to other users
+                    </p>
+                </div>
+                <a href="/payments" class="text-blue-600 hover:text-blue-800 flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Payments
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-container py-6 px-4 sm:px-6 lg:px-8">
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step active" id="step-1">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="step-line" id="line-1"></div>
+            <div class="step inactive" id="step-2">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="step-line" id="line-2"></div>
+            <div class="step inactive" id="step-3">
+                <i class="fas fa-check"></i>
+            </div>
+        </div>
+
+        <form id="transferForm" method="POST" action="/api/payments/transfer">
+            <!-- Step 1: Select Recipient -->
+            <div class="form-step active" id="form-step-1">
+                <div class="form-section">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">
+                        <i class="fas fa-user-friends text-blue-600 mr-2"></i>
+                        Select Recipient
+                    </h2>
+                    
+                    <!-- Search Box -->
+                    <div class="contact-search mb-6">
+                        <label for="recipient-search" class="block text-sm font-medium text-gray-700 mb-2">
+                            Search by name, email, or account number
+                        </label>
+                        <input 
+                            type="text" 
+                            id="recipient-search" 
+                            placeholder="Start typing to search..."
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            oninput="searchContacts(this.value)"
+                        >
+                        <div class="contact-dropdown" id="contact-dropdown">
+                            <!-- Dynamic search results will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Recipients -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-medium text-gray-900 mb-3">Recent Recipients</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {% if recent_recipients %}
+                                {% for recipient in recent_recipients %}
+                                <div class="recipient-card" onclick="selectRecipient('{{ recipient.id }}', '{{ recipient.name }}', '{{ recipient.account_number }}')">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                            <i class="fas fa-user text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-900">{{ recipient.name }}</h4>
+                                            <p class="text-sm text-gray-600">{{ recipient.account_number }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="col-span-2 text-center py-8">
+                                    <i class="fas fa-address-book text-4xl text-gray-300 mb-4"></i>
+                                    <p class="text-gray-500">No recent recipients</p>
+                                    <p class="text-sm text-gray-400">Search above to find contacts</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Your Own Accounts -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-medium text-gray-900 mb-3">Your Accounts</h3>
+                        <div class="space-y-3">
+                            {% if user_accounts %}
+                                {% for account in user_accounts %}
+                                <div class="recipient-card" onclick="selectRecipient('{{ account.id }}', 'Your {{ account.account_type }}', '{{ account.account_number }}')">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                                <i class="fas fa-university text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-medium text-gray-900">{{ account.account_type }}</h4>
+                                                <p class="text-sm text-gray-600">{{ account.account_number }}</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-semibold text-gray-900">${{ "{:,.2f}".format(account.balance) }}</p>
+                                            <p class="text-xs text-gray-500">Available</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button 
+                            type="button" 
+                            onclick="nextStep(1)"
+                            id="next-step-1"
+                            disabled
+                            class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+                        >
+                            Continue
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Enter Amount -->
+            <div class="form-step" id="form-step-2">
+                <div class="form-section">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">
+                        <i class="fas fa-dollar-sign text-blue-600 mr-2"></i>
+                        Enter Amount
+                    </h2>
+                    
+                    <!-- Selected Recipient Display -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6" id="selected-recipient-display">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-900" id="recipient-name-display">Select a recipient</h3>
+                                <p class="text-sm text-gray-600" id="recipient-account-display"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Amount Input -->
+                    <div class="amount-display">
+                        <div class="text-white/80 text-sm font-medium mb-2">Transfer Amount</div>
+                        <div class="flex items-center justify-center">
+                            <span class="text-4xl font-bold mr-2">$</span>
+                            <input 
+                                type="number" 
+                                name="amount"
+                                id="transfer-amount" 
+                                min="0.01" 
+                                step="0.01" 
+                                placeholder="0.00"
+                                class="amount-input w-48"
+                                oninput="validateAmount()"
+                                required
+                            >
+                        </div>
+                        <div class="text-white/60 text-xs mt-2" id="amount-words"></div>
+                    </div>
+
+                    <!-- Quick Amount Buttons -->
+                    <div class="grid grid-cols-4 gap-3 mb-6">
+                        <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium" onclick="setAmount(50)">$50</button>
+                        <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium" onclick="setAmount(100)">$100</button>
+                        <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium" onclick="setAmount(250)">$250</button>
+                        <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium" onclick="setAmount(500)">$500</button>
+                    </div>
+
+                    <!-- Transfer Details -->
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label for="memo" class="block text-sm font-medium text-gray-700 mb-2">
+                                Memo (Optional)
+                            </label>
+                            <input 
+                                type="text" 
+                                name="memo"
+                                id="memo" 
+                                placeholder="What's this transfer for?"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                maxlength="200"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="scheduled-date" class="block text-sm font-medium text-gray-700 mb-2">
+                                Schedule Transfer (Optional)
+                            </label>
+                            <input 
+                                type="datetime-local" 
+                                name="scheduled_date"
+                                id="scheduled-date"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                min="{{ min_date }}"
+                            >
+                            <p class="text-xs text-gray-500 mt-1">Leave empty to transfer immediately</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button 
+                            type="button" 
+                            onclick="prevStep(2)"
+                            class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-500 transition-colors"
+                        >
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Back
+                        </button>
+                        <button 
+                            type="button" 
+                            onclick="nextStep(2)"
+                            id="next-step-2"
+                            disabled
+                            class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+                        >
+                            Review Transfer
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Confirm Transfer -->
+            <div class="form-step" id="form-step-3">
+                <div class="form-section">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">
+                        <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                        Confirm Transfer
+                    </h2>
+
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                        <div class="flex">
+                            <i class="fas fa-exclamation-triangle text-yellow-600 mr-3 mt-1"></i>
+                            <div>
+                                <h3 class="text-sm font-medium text-yellow-800">Please Review Carefully</h3>
+                                <p class="text-sm text-yellow-700 mt-1">
+                                    Double-check all details before confirming. This transfer cannot be undone.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transfer Summary -->
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Transfer Summary</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="confirmation-item">
+                                <span class="text-gray-600">From:</span>
+                                <span class="font-medium text-gray-900" id="confirm-from-account">Your Primary Account</span>
+                            </div>
+                            
+                            <div class="confirmation-item">
+                                <span class="text-gray-600">To:</span>
+                                <div class="text-right">
+                                    <div class="font-medium text-gray-900" id="confirm-recipient-name"></div>
+                                    <div class="text-sm text-gray-600" id="confirm-recipient-account"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="confirmation-item">
+                                <span class="text-gray-600">Amount:</span>
+                                <span class="text-2xl font-bold text-green-600" id="confirm-amount">$0.00</span>
+                            </div>
+                            
+                            <div class="confirmation-item">
+                                <span class="text-gray-600">Fee:</span>
+                                <span class="font-medium text-gray-900">$0.00</span>
+                            </div>
+                            
+                            <div class="confirmation-item">
+                                <span class="text-gray-600">Total:</span>
+                                <span class="text-xl font-bold text-gray-900" id="confirm-total">$0.00</span>
+                            </div>
+                            
+                            <div class="confirmation-item">
+                                <span class="text-gray-600">When:</span>
+                                <span class="font-medium text-gray-900" id="confirm-when">Immediately</span>
+                            </div>
+                            
+                            <div class="confirmation-item" id="confirm-memo-section" style="display: none;">
+                                <span class="text-gray-600">Memo:</span>
+                                <span class="font-medium text-gray-900" id="confirm-memo"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hidden form fields -->
+                    <input type="hidden" name="recipient_id" id="hidden-recipient-id">
+                    <input type="hidden" name="recipient_name" id="hidden-recipient-name">
+                    <input type="hidden" name="recipient_account" id="hidden-recipient-account">
+
+                    <div class="flex justify-between">
+                        <button 
+                            type="button" 
+                            onclick="prevStep(3)"
+                            class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-500 transition-colors"
+                        >
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Back
+                        </button>
+                        <button 
+                            type="submit"
+                            class="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 font-semibold transition-colors"
+                        >
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Confirm Transfer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+let currentStep = 1;
+let selectedRecipient = null;
+let searchTimeout = null;
+
+// Step navigation
+function nextStep(step) {
+    if (step === 1 && !selectedRecipient) {
+        alert('Please select a recipient first.');
+        return;
+    }
+    
+    if (step === 2) {
+        const amount = parseFloat(document.getElementById('transfer-amount').value);
+        if (!amount || amount <= 0) {
+            alert('Please enter a valid amount.');
+            return;
+        }
+        updateConfirmationStep();
+    }
+    
+    document.getElementById(`form-step-${step}`).classList.remove('active');
+    document.getElementById(`form-step-${step + 1}`).classList.add('active');
+    
+    updateStepIndicator(step + 1);
+    currentStep = step + 1;
+}
+
+function prevStep(step) {
+    document.getElementById(`form-step-${step}`).classList.remove('active');
+    document.getElementById(`form-step-${step - 1}`).classList.add('active');
+    
+    updateStepIndicator(step - 1);
+    currentStep = step - 1;
+}
+
+function updateStepIndicator(activeStep) {
+    for (let i = 1; i <= 3; i++) {
+        const stepEl = document.getElementById(`step-${i}`);
+        const lineEl = document.getElementById(`line-${i}`);
+        
+        if (i < activeStep) {
+            stepEl.className = 'step completed';
+            if (lineEl) lineEl.className = 'step-line completed';
+        } else if (i === activeStep) {
+            stepEl.className = 'step active';
+        } else {
+            stepEl.className = 'step inactive';
+            if (lineEl) lineEl.className = 'step-line';
+        }
+    }
+}
+
+// Recipient selection
+function selectRecipient(id, name, accountNumber) {
+    selectedRecipient = { id, name, accountNumber };
+    
+    // Remove previous selections
+    document.querySelectorAll('.recipient-card').forEach(card => {
+        card.classList.remove('selected');
+    });
+    
+    // Highlight selected card
+    event.currentTarget.classList.add('selected');
+    
+    // Update displays
+    document.getElementById('recipient-name-display').textContent = name;
+    document.getElementById('recipient-account-display').textContent = accountNumber;
+    
+    // Enable next button
+    document.getElementById('next-step-1').disabled = false;
+}
+
+// Contact search
+function searchContacts(query) {
+    const dropdown = document.getElementById('contact-dropdown');
+    
+    if (searchTimeout) {
+        clearTimeout(searchTimeout);
+    }
+    
+    if (query.length < 2) {
+        dropdown.classList.remove('show');
+        return;
+    }
+    
+    searchTimeout = setTimeout(() => {
+        // Mock search - in real implementation, this would call the API
+        const mockResults = [
+            { id: 'user1', name: 'John Doe', account: '****1234', email: 'john@example.com' },
+            { id: 'user2', name: 'Jane Smith', account: '****5678', email: 'jane@example.com' },
+        ];
+        
+        const filteredResults = mockResults.filter(contact => 
+            contact.name.toLowerCase().includes(query.toLowerCase()) ||
+            contact.email.toLowerCase().includes(query.toLowerCase())
+        );
+        
+        displaySearchResults(filteredResults);
+    }, 300);
+}
+
+function displaySearchResults(results) {
+    const dropdown = document.getElementById('contact-dropdown');
+    
+    if (results.length === 0) {
+        dropdown.innerHTML = '<div class="contact-item text-gray-500">No contacts found</div>';
+    } else {
+        dropdown.innerHTML = results.map(contact => `
+            <div class="contact-item" onclick="selectRecipientFromSearch('${contact.id}', '${contact.name}', '${contact.account}')">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-user text-gray-600 text-xs"></i>
+                    </div>
+                    <div>
+                        <div class="font-medium text-gray-900">${contact.name}</div>
+                        <div class="text-sm text-gray-600">${contact.email} • ${contact.account}</div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    dropdown.classList.add('show');
+}
+
+function selectRecipientFromSearch(id, name, account) {
+    selectRecipient(id, name, account);
+    document.getElementById('recipient-search').value = name;
+    document.getElementById('contact-dropdown').classList.remove('show');
+}
+
+// Amount handling
+function validateAmount() {
+    const amount = parseFloat(document.getElementById('transfer-amount').value);
+    const nextButton = document.getElementById('next-step-2');
+    
+    if (amount && amount > 0) {
+        nextButton.disabled = false;
+        updateAmountWords(amount);
+    } else {
+        nextButton.disabled = true;
+        document.getElementById('amount-words').textContent = '';
+    }
+}
+
+function setAmount(amount) {
+    document.getElementById('transfer-amount').value = amount.toFixed(2);
+    validateAmount();
+}
+
+function updateAmountWords(amount) {
+    // Simple number to words conversion for small amounts
+    const words = numberToWords(amount);
+    document.getElementById('amount-words').textContent = words;
+}
+
+function numberToWords(amount) {
+    // Simplified implementation - in production, use a proper library
+    const dollars = Math.floor(amount);
+    const cents = Math.round((amount - dollars) * 100);
+    
+    if (dollars === 0) return `${cents} cents`;
+    if (cents === 0) return `${dollars} dollar${dollars !== 1 ? 's' : ''}`;
+    return `${dollars} dollar${dollars !== 1 ? 's' : ''} and ${cents} cents`;
+}
+
+// Confirmation step
+function updateConfirmationStep() {
+    const amount = parseFloat(document.getElementById('transfer-amount').value);
+    const memo = document.getElementById('memo').value;
+    const scheduledDate = document.getElementById('scheduled-date').value;
+    
+    // Update confirmation displays
+    document.getElementById('confirm-recipient-name').textContent = selectedRecipient.name;
+    document.getElementById('confirm-recipient-account').textContent = selectedRecipient.accountNumber;
+    document.getElementById('confirm-amount').textContent = `$${amount.toFixed(2)}`;
+    document.getElementById('confirm-total').textContent = `$${amount.toFixed(2)}`;
+    
+    // Update hidden form fields
+    document.getElementById('hidden-recipient-id').value = selectedRecipient.id;
+    document.getElementById('hidden-recipient-name').value = selectedRecipient.name;
+    document.getElementById('hidden-recipient-account').value = selectedRecipient.accountNumber;
+    
+    // Handle memo
+    if (memo) {
+        document.getElementById('confirm-memo').textContent = memo;
+        document.getElementById('confirm-memo-section').style.display = 'flex';
+    } else {
+        document.getElementById('confirm-memo-section').style.display = 'none';
+    }
+    
+    // Handle scheduled date
+    if (scheduledDate) {
+        const date = new Date(scheduledDate);
+        document.getElementById('confirm-when').textContent = date.toLocaleString();
+    } else {
+        document.getElementById('confirm-when').textContent = 'Immediately';
+    }
+}
+
+// Form submission
+document.getElementById('transferForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Show loading state
+    const submitButton = e.target.querySelector('button[type="submit"]');
+    const originalText = submitButton.innerHTML;
+    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
+    submitButton.disabled = true;
+    
+    // Submit form data
+    const formData = new FormData(e.target);
+    
+    fetch('/api/payments/transfer', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success message
+            showSuccessMessage(data.transaction_id);
+        } else {
+            throw new Error(data.error || 'Transfer failed');
+        }
+    })
+    .catch(error => {
+        alert('Transfer failed: ' + error.message);
+        submitButton.innerHTML = originalText;
+        submitButton.disabled = false;
+    });
+});
+
+function showSuccessMessage(transactionId) {
+    // Replace form with success message
+    document.querySelector('.form-container').innerHTML = `
+        <div class="text-center py-12">
+            <div class="success-animation">
+                <i class="fas fa-check-circle text-6xl text-green-500 mb-4"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Transfer Successful!</h2>
+            <p class="text-gray-600 mb-4">Your transfer has been processed successfully.</p>
+            <div class="bg-gray-50 rounded-lg p-4 mb-6 max-w-md mx-auto">
+                <p class="text-sm text-gray-600">Transaction ID</p>
+                <p class="font-mono font-medium text-gray-900">${transactionId}</p>
+            </div>
+            <div class="space-x-4">
+                <a href="/payments" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Payments
+                </a>
+                <a href="/payments/history" class="inline-flex items-center px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-history mr-2"></i>
+                    View History
+                </a>
+            </div>
+        </div>
+    `;
+}
+
+// Hide dropdown when clicking outside
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.contact-search')) {
+        document.getElementById('contact-dropdown').classList.remove('show');
+    }
+});
+
+// Set minimum date for scheduling
+document.addEventListener('DOMContentLoaded', function() {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() + 30); // Minimum 30 minutes in future
+    document.getElementById('scheduled-date').min = now.toISOString().slice(0, 16);
+});
+</script>
+{% endblock %}
