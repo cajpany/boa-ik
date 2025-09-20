@@ -5,6 +5,7 @@ Handles communication with MCP server and Bank of Anthos services
 import asyncio
 import logging
 import aiohttp
+import uuid
 from typing import Optional, Dict, Any, List
 from datetime import datetime, timedelta
 import json
@@ -20,6 +21,13 @@ from app.schemas.mcp_schemas import (
     ContactInfo,
     MCPErrorResponse,
     MCPTimeoutResponse
+)
+from app.schemas.payment_schemas import (
+    BankTransactionRequest,
+    BankTransactionResponse,
+    PaymentMethodResponse,
+    InternalTransferRequest,
+    ExternalPaymentRequest
 )
 from app.config import settings
 
@@ -310,8 +318,206 @@ class MCPClient:
             logger.error(f"Failed to request AI categorization: {str(e)}")
             return {'error': str(e), 'categorized': []}
     
-    # Account Operations
+    # Payment Operations
     
+    async def create_internal_transfer(
+        self, 
+        transfer_request: InternalTransferRequest,
+        from_method: PaymentMethodResponse,
+        to_method: PaymentMethodResponse
+    ) -> BankTransactionResponse:
+        """Create internal money transfer via Bank of Anthos ledgerwriter"""
+        try:
+            # Convert to Bank of Anthos transaction format
+            bank_request = BankTransactionRequest.from_payment_request(
+                transfer_request, from_method, to_method
+            )
+            
+            # Make request to MCP server payment endpoint
+            response_data = await self._make_request(
+                'POST', 
+                '/mcp/payments/internal-transfer',
+                data=bank_request.dict()
+            )
+            
+            return BankTransactionResponse(
+                success=response_data.get('success', False),
+                transaction_id=response_data.get('transaction_id'),
+                status_code=response_data.get('status_code', 200),
+                message=response_data.get('message', 'Transfer processed'),
+                timestamp=datetime.now()
+            )
+            
+        except Exception as e:
+            logger.error(f"Failed to create internal transfer: {str(e)}")
+            return BankTransactionResponse(
+                success=False,
+                transaction_id=None,
+                status_code=500,
+                message=f'Transfer failed: {str(e)}',
+                timestamp=datetime.now()
+            )
+    
+    async def create_external_payment(
+        self,
+        payment_request: ExternalPaymentRequest,
+        from_method: PaymentMethodResponse
+    ) -> BankTransactionResponse:
+        """Create external payment via Bank of Anthos ledgerwriter"""
+        try:
+            # Convert to Bank of Anthos transaction format
+            bank_request = BankTransactionRequest.from_payment_request(
+                payment_request, from_method
+            )
+            
+            # Make request to MCP server payment endpoint
+            response_data = await self._make_request(
+                'POST',
+                '/mcp/payments/external-payment', 
+                data=bank_request.dict()
+            )
+            
+            return BankTransactionResponse(
+                success=response_data.get('success', False),
+                transaction_id=response_data.get('transaction_id'),
+                status_code=response_data.get('status_code', 200),
+                message=response_data.get('message', 'Payment processed'),
+                timestamp=datetime.now()
+            )
+            
+        except Exception as e:
+            logger.error(f"Failed to create external payment: {str(e)}")
+            return BankTransactionResponse(
+                success=False,
+                transaction_id=None,
+                status_code=500,
+                message=f'Payment failed: {str(e)}',
+                timestamp=datetime.now()
+            )
+    
+    async def validate_account_balance(
+        self,
+        account_number: str,
+        routing_number: str,
+        required_amount: float
+    ) -> Dict[str, Any]:
+        """Validate if account has sufficient balance for transaction"""
+        try:
+            data = {
+                'account_number': account_number,
+                'routing_number': routing_number,
+                'required_amount': required_amount
+            }
+            
+            response = await self._make_request(
+                'POST',
+                '/mcp/payments/validate-balance',
+                data=data
+            )
+            
+            return {
+                'sufficient_balance': response.get('sufficient_balance', False),
+                'current_balance': response.get('current_balance', 0),
+                'required_amount': required_amount,
+                'available_balance': response.get('available_balance', 0)
+            }
+            
+        except Exception as e:
+            logger.error(f"Failed to validate account balance: {str(e)}")
+            return {
+                'sufficient_balance': False,
+                'error': str(e)
+            }
+    
+    async def get_payment_history(
+        self,
+        username: str,
+        account_id: Optional[str] = None,
+        limit: int = 50,
+        start_date: Optional[datetime] = None,
+        end_date: Optional[datetime] = None
+    ) -> List[Transaction]:
+        """Get payment history for user with optional filtering"""
+        try:
+            data = {
+                'username': username,
+                'limit': limit
+            }
+            
+            if account_id:
+                data['account_id'] = account_id
+            if start_date:
+                data['start_date'] = start_date.isoformat()
+            if end_date:
+                data['end_date'] = end_date.isoformat()
+            
+            response = await self._make_request(
+                'POST',
+                '/mcp/payments/history',
+                data=data
+            )
+            
+            if response.get('success'):
+                transactions_data = response.get('data', {}).get('transactions', [])
+                return [Transaction(**txn) for txn in transactions_data]
+            
+            return []
+            
+        except Exception as e:
+            logger.error(f"Failed to get payment history: {str(e)}")
+            return []
+    
+    async def get_merchant_suggestions(
+        self,
+        query: str,
+        limit: int = 10
+    ) -> List[Dict[str, Any]]:
+        """Get merchant suggestions for payments"""
+        try:
+            params = {
+                'query': query,
+                'limit': limit
+            }
+            
+            response = await self._make_request(
+                'GET',
+                '/mcp/payments/merchant-suggestions',
+                params=params
+            )
+            
+            return response.get('merchants', [])
+            
+        except Exception as e:
+            logger.error(f"Failed to get merchant suggestions: {str(e)}")
+            return []
+    
+    async def check_transaction_status(
+        self,
+        transaction_uuid: str
+    ) -> Dict[str, Any]:
+        """Check the status of a transaction by UUID"""
+        try:
+            response = await self._make_request(
+                'GET',
+                f'/mcp/payments/status/{transaction_uuid}'
+            )
+            
+            return {
+                'transaction_uuid': transaction_uuid,
+                'status': response.get('status', 'unknown'),
+                'completed_at': response.get('completed_at'),
+                'error_message': response.get('error_message')
+            }
+            
+        except Exception as e:
+            logger.error(f"Failed to check transaction status: {str(e)}")
+            return {
+                'transaction_uuid': transaction_uuid,
+                'status': 'error',
+                'error_message': str(e)
+            }
+    
+    # Legacy payment method for backwards compatibility
     async def create_payment(
         self, 
         from_username: str, 
@@ -319,7 +525,8 @@ class MCPClient:
         amount: float, 
         description: str
     ) -> Dict[str, Any]:
-        """Create a payment transaction"""
+        """Create a payment transaction (legacy method)"""
+        logger.warning("Using legacy create_payment method. Consider using create_internal_transfer or create_external_payment.")
         try:
             data = {
                 'from_username': from_username,
