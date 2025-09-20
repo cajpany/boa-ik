@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-banking-web-app
+  namespace: default
+  labels:
+    app: ai-banking-web-app
+    component: web-frontend
+    tier: frontend
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: ai-banking-web-app
+  template:
+    metadata:
+      labels:
+        app: ai-banking-web-app
+        component: web-frontend
+        tier: frontend
+    spec:
+      containers:
+      - name: web-app
+        image: us-central1-docker.pkg.dev/gke-hackathon-boa/gke-hackathon-repo/ai-banking-web-app:latest
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: ENVIRONMENT
+          value: "production"
+        - name: MCP_SERVER_URL
+          valueFrom:
+            configMapKeyRef:
+              name: web-app-config
+              key: mcp-server-url
+        - name: AI_AGENT_URL
+          valueFrom:
+            configMapKeyRef:
+              name: web-app-config
+              key: ai-agent-url
+        - name: BANK_FRONTEND_URL
+          valueFrom:
+            configMapKeyRef:
+              name: web-app-config
+              key: bank-frontend-url
+        - name: SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: web-app-secrets
+              key: secret-key
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: web-app-secrets
+              key: database-url
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp-volume
+          mountPath: /tmp
+        - name: app-tmp
+          mountPath: /app/tmp
+      volumes:
+      - name: tmp-volume
+        emptyDir: {}
+      - name: app-tmp
+        emptyDir: {}
+      securityContext:
+        fsGroup: 1000
+      restartPolicy: Always

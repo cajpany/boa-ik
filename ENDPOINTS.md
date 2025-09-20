@@ -1,10 +1,25 @@
 # 🌐 Service Endpoints Reference
 
-**Last Updated**: September 19, 2025  
+**Last Updated**: September 20, 2025  
 **Cluster**: gke-hackathon-cluster (us-central1)
-**Status**: 🚀 **AI SERVICES DEPLOYED AND LIVE!**
+**Status**: 🎆 **FULL STACK DEPLOYED AND LIVE!**
 
 ## 🎯 **Public Access**
+
+### **🏦 AI Banking Web Application - LIVE PRODUCTION**
+
+#### **AI Banking Platform**
+- **URL**: http://34.63.229.205
+- **Type**: LoadBalancer (External)
+- **Port**: 80 → 8000
+- **Status**: ✅ LIVE
+- **Purpose**: Complete AI-powered banking interface with real-time analysis
+- **Features**: Live dashboard, AI predictions, analytics, chat assistant
+
+#### **Health & Status Endpoints**
+- **Health Check**: http://34.63.229.205/health
+- **API Status**: http://34.63.229.205/api/status
+- **Login**: Any username/password combination for demo
 
 ### **🤖 AI Services - LIVE DEMO URLS**
 
@@ -30,6 +45,16 @@
 - **Status**: ✅ LIVE
 
 **🌐 Manual Browser Access:**
+
+**🏦 AI Banking Platform (Recommended):**
+```
+1. Open your web browser
+2. Go to: http://34.63.229.205
+3. Login with ANY username/password (demo mode)
+4. Explore AI-powered banking features!
+```
+
+**🏦 Original Bank of Anthos:**
 ```
 1. Open your web browser
 2. Go to: http://34.44.90.53
@@ -56,7 +81,21 @@
 | **accounts-db** | 34.118.225.56 | 5432 | PostgreSQL - User accounts |
 | **ledger-db** | 34.118.235.151 | 5432 | PostgreSQL - Transaction ledger |
 
-## 🧪 **AI Services Testing**
+## 🧠 **AI Services Testing**
+
+### **🏦 Web App Production Testing**
+```bash
+# Test AI Banking Platform health
+curl -s http://34.63.229.205/health | jq .
+curl -s http://34.63.229.205/api/status | jq .
+
+# Test main application
+curl -I http://34.63.229.205/
+
+# Check Kubernetes deployment
+kubectl get pods -l app=ai-banking-web-app
+kubectl get service ai-banking-web-app-lb
+```
 
 ### **🚀 Quick AI Demo Commands**
 ```bash
@@ -187,4 +226,11 @@ curl http://localhost:8081/api/balance?user_id=testuser
 
 ---
 
-**🎆 HACKATHON READY!** AI services are live and demonstrating intelligent Bank of Anthos integration!
+**🎆 HACKATHON READY!** Full AI Banking Platform is live with:
+- 🏦 Complete banking web application with AI-powered insights
+- 🤖 Real-time AI transaction analysis and predictions
+- 📊 Advanced analytics and predictive features
+- 💬 Interactive AI chat assistant
+- 🌐 Production-ready deployment on GKE
+
+**🎉 DEMO**: Visit http://34.63.229.205 for the full AI banking experience!

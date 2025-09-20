@@ -4,6 +4,7 @@ Live AI Banking Web Application
 Integrates with live MCP server and AI agent services
 """
 import asyncio
+import os
 from fastapi import FastAPI, Request, Form, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -21,12 +22,10 @@ from typing import Dict, Any, Optional, List
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Live service endpoints (from ENDPOINTS.md)
-MCP_SERVER_URL = "http://34.29.142.69"
-# Use production AI agent
-AI_AGENT_URL = "http://34.46.157.136"  # Production
-# AI_AGENT_URL = "http://localhost:8001"  # Local testing
-BANK_FRONTEND_URL = "http://34.44.90.53"
+# Live service endpoints - support both environment variables and defaults
+MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://34.29.142.69")
+AI_AGENT_URL = os.getenv("AI_AGENT_URL", "http://34.46.157.136")
+BANK_FRONTEND_URL = os.getenv("BANK_FRONTEND_URL", "http://34.44.90.53")
 
 app = FastAPI(title="Live AI Banking Platform", version="2.0.0")
 

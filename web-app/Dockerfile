@@ -19,6 +19,9 @@ FROM python:3.11-slim
 # Set working directory
 WORKDIR /app
 
+# Install curl for health checks
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
 # Create non-root user for security
 RUN useradd --create-home --shell /bin/bash banking-app
 
@@ -28,6 +31,7 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 
 # Copy application code
 COPY app/ ./app/
+COPY live_banking_app.py .
 COPY requirements.txt .
 
 # Set ownership and permissions
@@ -47,4 +51,4 @@ HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
     CMD curl -f http://localhost:8000/health || exit 1
 
 # Start the application
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+CMD ["uvicorn", "live_banking_app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
