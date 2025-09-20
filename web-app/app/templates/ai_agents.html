@@ -1,0 +1,693 @@
+{% extends "base.html" %}
+
+{% block title %}AI Agents - AI Banking Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8" x-data="aiAgentsApp()">
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex justify-between items-start">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">AI Banking Agents</h1>
+                <p class="text-gray-600 mt-2">Intelligent assistants for fraud detection, financial coaching, and insights</p>
+            </div>
+            <div class="flex space-x-3">
+                <div class="text-sm">
+                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        <span class="w-2 h-2 bg-green-600 rounded-full mr-1"></span>
+                        All Systems Operational
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Agents Overview Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Fraud Detection Agent -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-lg card-hover border-l-4 border-red-500">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-shield-alt text-3xl text-red-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Fraud Detection</h3>
+                            <p class="text-sm text-gray-600">Real-time transaction monitoring</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-red-600" x-text="fraudStats.riskScore">95%</div>
+                        <div class="text-xs text-gray-500">Protection Score</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <div class="text-gray-500">Transactions Scanned</div>
+                        <div class="font-semibold" x-text="fraudStats.scanned">1,247</div>
+                    </div>
+                    <div>
+                        <div class="text-gray-500">Alerts Today</div>
+                        <div class="font-semibold text-orange-600" x-text="fraudStats.alerts">3</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button @click="activeAgent = 'fraud'" class="w-full bg-red-50 text-red-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-red-100 transition-colors">
+                        <i class="fas fa-search mr-2"></i>View Fraud Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Coach Agent -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-lg card-hover border-l-4 border-blue-500">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-user-tie text-3xl text-blue-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Financial Coach</h3>
+                            <p class="text-sm text-gray-600">AI-powered financial guidance</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-blue-600" x-text="coachStats.goalProgress">78%</div>
+                        <div class="text-xs text-gray-500">Goal Progress</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <div class="text-gray-500">Active Goals</div>
+                        <div class="font-semibold" x-text="coachStats.activeGoals">4</div>
+                    </div>
+                    <div>
+                        <div class="text-gray-500">Sessions</div>
+                        <div class="font-semibold text-green-600" x-text="coachStats.sessions">12</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button @click="activeAgent = 'coach'" class="w-full bg-blue-50 text-blue-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-100 transition-colors">
+                        <i class="fas fa-comments mr-2"></i>Start Coaching Chat
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Analytics Agent -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-lg card-hover border-l-4 border-purple-500">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-chart-line text-3xl text-purple-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Smart Analytics</h3>
+                            <p class="text-sm text-gray-600">Transaction insights & patterns</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-purple-600" x-text="analyticsStats.insights">23</div>
+                        <div class="text-xs text-gray-500">New Insights</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <div class="text-gray-500">Categories</div>
+                        <div class="font-semibold" x-text="analyticsStats.categories">8</div>
+                    </div>
+                    <div>
+                        <div class="text-gray-500">Savings Found</div>
+                        <div class="font-semibold text-green-600">$<span x-text="analyticsStats.savings">240</span></div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button @click="activeAgent = 'analytics'" class="w-full bg-purple-50 text-purple-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-purple-100 transition-colors">
+                        <i class="fas fa-brain mr-2"></i>View Analytics
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Agent Interface -->
+    <div class="bg-white shadow-xl rounded-lg overflow-hidden" x-show="activeAgent" x-transition>
+        <!-- Agent Tabs -->
+        <div class="border-b border-gray-200">
+            <nav class="flex -mb-px">
+                <button @click="activeAgent = 'fraud'" 
+                        :class="activeAgent === 'fraud' ? 'border-red-500 text-red-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
+                        class="w-1/3 py-4 px-1 border-b-2 font-medium text-sm text-center">
+                    <i class="fas fa-shield-alt mr-2"></i>Fraud Detection
+                </button>
+                <button @click="activeAgent = 'coach'" 
+                        :class="activeAgent === 'coach' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
+                        class="w-1/3 py-4 px-1 border-b-2 font-medium text-sm text-center">
+                    <i class="fas fa-user-tie mr-2"></i>Financial Coach
+                </button>
+                <button @click="activeAgent = 'analytics'" 
+                        :class="activeAgent === 'analytics' ? 'border-purple-500 text-purple-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
+                        class="w-1/3 py-4 px-1 border-b-2 font-medium text-sm text-center">
+                    <i class="fas fa-chart-line mr-2"></i>Smart Analytics
+                </button>
+            </nav>
+        </div>
+
+        <!-- Fraud Detection Interface -->
+        <div x-show="activeAgent === 'fraud'" class="p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Real-time Monitoring -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-lg font-semibold mb-4 text-red-800">
+                        <i class="fas fa-eye mr-2"></i>Real-time Transaction Monitoring
+                    </h3>
+                    
+                    <div class="space-y-4" id="fraud-alerts">
+                        <!-- Sample fraud alerts -->
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <i class="fas fa-exclamation-triangle text-red-600 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-red-800">High-Risk Transaction Detected</h4>
+                                        <p class="text-sm text-red-600">$2,500 payment to unusual merchant</p>
+                                        <p class="text-xs text-gray-500">2 minutes ago • Risk Score: 85%</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700">Block</button>
+                                    <button class="bg-gray-200 text-gray-800 px-3 py-1 rounded text-sm hover:bg-gray-300">Review</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <i class="fas fa-info-circle text-yellow-600 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-yellow-800">Unusual Spending Pattern</h4>
+                                        <p class="text-sm text-yellow-600">5 transactions in different states today</p>
+                                        <p class="text-xs text-gray-500">15 minutes ago • Risk Score: 65%</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-yellow-600 text-white px-3 py-1 rounded text-sm hover:bg-yellow-700">Flag</button>
+                                    <button class="bg-gray-200 text-gray-800 px-3 py-1 rounded text-sm hover:bg-gray-300">Ignore</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-green-800">Transaction Approved</h4>
+                                    <p class="text-sm text-green-600">$45.99 grocery store purchase</p>
+                                    <p class="text-xs text-gray-500">1 hour ago • Risk Score: 12%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fraud Statistics -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-red-800">
+                        <i class="fas fa-chart-bar mr-2"></i>Fraud Statistics
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="text-sm text-gray-600 mb-1">Protection Rate</div>
+                            <div class="text-2xl font-bold text-red-600">99.8%</div>
+                            <div class="text-xs text-green-600">↑ 0.1% from last month</div>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="text-sm text-gray-600 mb-1">False Positives</div>
+                            <div class="text-2xl font-bold text-orange-600">2.1%</div>
+                            <div class="text-xs text-red-600">↓ 0.3% from last month</div>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="text-sm text-gray-600 mb-1">Response Time</div>
+                            <div class="text-2xl font-bold text-blue-600">0.3s</div>
+                            <div class="text-xs text-green-600">↓ 0.1s improvement</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Coach Interface -->
+        <div x-show="activeAgent === 'coach'" class="h-96 flex">
+            <!-- Chat History -->
+            <div class="w-1/3 border-r border-gray-200 p-4">
+                <h3 class="font-semibold mb-4 text-blue-800">
+                    <i class="fas fa-history mr-2"></i>Coaching Sessions
+                </h3>
+                <div class="space-y-2">
+                    <div class="p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100" @click="loadCoachingSession('emergency-fund')">
+                        <div class="font-semibold text-sm">Emergency Fund Goal</div>
+                        <div class="text-xs text-gray-600">Progress: 65% • 2 days ago</div>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" @click="loadCoachingSession('debt-payoff')">
+                        <div class="font-semibold text-sm">Debt Payoff Strategy</div>
+                        <div class="text-xs text-gray-600">Last: 1 week ago</div>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" @click="loadCoachingSession('budget-review')">
+                        <div class="font-semibold text-sm">Budget Review</div>
+                        <div class="text-xs text-gray-600">Last: 3 days ago</div>
+                    </div>
+                </div>
+                <button @click="startNewCoachingSession()" class="w-full mt-4 bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700">
+                    <i class="fas fa-plus mr-2"></i>New Session
+                </button>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="flex-1 flex flex-col">
+                <!-- Chat Header -->
+                <div class="p-4 border-b border-gray-200 bg-blue-50">
+                    <div class="flex items-center">
+                        <i class="fas fa-robot text-blue-600 mr-3 text-xl"></i>
+                        <div>
+                            <h3 class="font-semibold text-blue-800" x-text="currentSession.title">AI Financial Coach</h3>
+                            <p class="text-sm text-blue-600" x-text="currentSession.style">Supportive Coach</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="flex-1 overflow-y-auto p-4 space-y-4" id="coach-messages">
+                    <!-- Sample messages -->
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-robot text-blue-600 text-sm"></i>
+                        </div>
+                        <div class="bg-gray-100 rounded-lg px-4 py-2 max-w-xs">
+                            <p class="text-sm">Hi! I'm your AI financial coach. I've been analyzing your spending patterns and I have some great insights to share. How are you feeling about your emergency fund progress?</p>
+                            <p class="text-xs text-gray-500 mt-1">2:34 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3 justify-end">
+                        <div class="bg-blue-600 text-white rounded-lg px-4 py-2 max-w-xs">
+                            <p class="text-sm">I'm doing well! I just added another $200 to my emergency fund this week.</p>
+                            <p class="text-xs text-blue-200 mt-1">2:35 PM</p>
+                        </div>
+                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                            <span class="text-sm font-semibold">U</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-robot text-blue-600 text-sm"></i>
+                        </div>
+                        <div class="bg-gray-100 rounded-lg px-4 py-2 max-w-xs">
+                            <p class="text-sm">🎉 That's fantastic! You're now at 65% of your goal. At this pace, you'll reach your full emergency fund in about 6 weeks. Would you like me to suggest some ways to accelerate this even further?</p>
+                            <p class="text-xs text-gray-500 mt-1">2:36 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="p-4 border-t border-gray-200">
+                    <div class="flex space-x-2">
+                        <input 
+                            type="text" 
+                            x-model="coachMessage"
+                            @keydown.enter="sendCoachMessage()"
+                            placeholder="Type your message..."
+                            class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                        <button @click="sendCoachMessage()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goals Panel -->
+            <div class="w-1/3 border-l border-gray-200 p-4">
+                <h3 class="font-semibold mb-4 text-blue-800">
+                    <i class="fas fa-target mr-2"></i>Financial Goals
+                </h3>
+                <div class="space-y-4">
+                    <div class="bg-green-50 p-3 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-sm">Emergency Fund</span>
+                            <span class="text-xs text-green-600">65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full" style="width: 65%"></div>
+                        </div>
+                        <div class="text-xs text-gray-600 mt-1">$3,250 / $5,000</div>
+                    </div>
+
+                    <div class="bg-yellow-50 p-3 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-sm">Debt Payoff</span>
+                            <span class="text-xs text-yellow-600">42%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-yellow-600 h-2 rounded-full" style="width: 42%"></div>
+                        </div>
+                        <div class="text-xs text-gray-600 mt-1">$4,200 / $10,000</div>
+                    </div>
+
+                    <div class="bg-blue-50 p-3 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-sm">Vacation Fund</span>
+                            <span class="text-xs text-blue-600">23%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 23%"></div>
+                        </div>
+                        <div class="text-xs text-gray-600 mt-1">$690 / $3,000</div>
+                    </div>
+                </div>
+
+                <button class="w-full mt-4 bg-blue-100 text-blue-700 px-4 py-2 rounded-md text-sm hover:bg-blue-200">
+                    <i class="fas fa-plus mr-2"></i>Add New Goal
+                </button>
+            </div>
+        </div>
+
+        <!-- Smart Analytics Interface -->
+        <div x-show="activeAgent === 'analytics'" class="p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Spending Categories -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-purple-800">
+                        <i class="fas fa-chart-pie mr-2"></i>Smart Category Analysis
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-shopping-cart text-purple-600 mr-3"></i>
+                                <span class="font-semibold">Groceries</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-bold text-purple-600">$452</div>
+                                <div class="text-xs text-green-600">↓ 8% vs last month</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-car text-red-600 mr-3"></i>
+                                <span class="font-semibold">Transportation</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-bold text-red-600">$328</div>
+                                <div class="text-xs text-red-600">↑ 15% vs last month</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-utensils text-blue-600 mr-3"></i>
+                                <span class="font-semibold">Dining Out</span>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-bold text-blue-600">$245</div>
+                                <div class="text-xs text-orange-600">↑ 22% vs last month</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-purple-800">
+                        <i class="fas fa-lightbulb mr-2"></i>AI-Generated Insights
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg border-l-4 border-purple-500">
+                            <h4 class="font-semibold text-purple-800 mb-2">
+                                <i class="fas fa-magic mr-2"></i>Savings Opportunity
+                            </h4>
+                            <p class="text-sm text-gray-700 mb-2">You could save $73/month by reducing dining out by just 30%. That's $876 per year toward your emergency fund!</p>
+                            <button class="text-purple-600 hover:text-purple-800 text-sm font-medium">
+                                <i class="fas fa-arrow-right mr-1"></i>View Details
+                            </button>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-4 rounded-lg border-l-4 border-blue-500">
+                            <h4 class="font-semibold text-blue-800 mb-2">
+                                <i class="fas fa-chart-line mr-2"></i>Spending Pattern
+                            </h4>
+                            <p class="text-sm text-gray-700 mb-2">Your weekend spending is 40% higher than weekdays. Setting a weekend budget could help control impulse purchases.</p>
+                            <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                <i class="fas fa-arrow-right mr-1"></i>Set Weekend Budget
+                            </button>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border-l-4 border-green-500">
+                            <h4 class="font-semibold text-green-800 mb-2">
+                                <i class="fas fa-thumbs-up mr-2"></i>Great Progress
+                            </h4>
+                            <p class="text-sm text-gray-700 mb-2">You've reduced grocery spending by 8% while maintaining the same shopping frequency. Excellent budget optimization!</p>
+                            <button class="text-green-600 hover:text-green-800 text-sm font-medium">
+                                <i class="fas fa-share mr-1"></i>Share Achievement
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Bar -->
+    <div x-show="!activeAgent" class="mt-8">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-6 text-white">
+            <h2 class="text-xl font-bold mb-4">Quick AI Actions</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <button @click="analyzeTransactions()" class="bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg p-4 text-center transition-colors">
+                    <i class="fas fa-search text-2xl mb-2"></i>
+                    <div class="font-semibold">Analyze Transactions</div>
+                </button>
+                <button @click="checkFraudRisk()" class="bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg p-4 text-center transition-colors">
+                    <i class="fas fa-shield-alt text-2xl mb-2"></i>
+                    <div class="font-semibold">Security Scan</div>
+                </button>
+                <button @click="getFinancialAdvice()" class="bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg p-4 text-center transition-colors">
+                    <i class="fas fa-comments text-2xl mb-2"></i>
+                    <div class="font-semibold">Get Advice</div>
+                </button>
+                <button @click="reviewBudget()" class="bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg p-4 text-center transition-colors">
+                    <i class="fas fa-chart-pie text-2xl mb-2"></i>
+                    <div class="font-semibold">Budget Review</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function aiAgentsApp() {
+    return {
+        activeAgent: null,
+        coachMessage: '',
+        currentSession: {
+            title: 'AI Financial Coach',
+            style: 'Supportive Coach'
+        },
+        fraudStats: {
+            riskScore: '95%',
+            scanned: '1,247',
+            alerts: '3'
+        },
+        coachStats: {
+            goalProgress: '78%',
+            activeGoals: '4',
+            sessions: '12'
+        },
+        analyticsStats: {
+            insights: '23',
+            categories: '8',
+            savings: '240'
+        },
+
+        init() {
+            // Initialize WebSocket connections for real-time updates
+            this.connectWebSockets();
+            // Load initial data
+            this.loadDashboardData();
+        },
+
+        connectWebSockets() {
+            // Fraud detection WebSocket
+            if (window.location.protocol === 'https:') {
+                const wsProtocol = 'wss:';
+            } else {
+                const wsProtocol = 'ws:';
+            }
+            
+            // Placeholder for WebSocket connections
+            console.log('WebSocket connections would be established here');
+        },
+
+        loadDashboardData() {
+            // Load fraud statistics
+            fetch('/api/v1/fraud/statistics')
+                .then(response => response.json())
+                .then(data => {
+                    this.fraudStats = {
+                        ...this.fraudStats,
+                        ...data
+                    };
+                })
+                .catch(console.error);
+
+            // Load coaching dashboard
+            fetch('/api/v1/coach/dashboard')
+                .then(response => response.json())
+                .then(data => {
+                    this.coachStats = {
+                        goalProgress: data.goal_metrics?.average_progress + '%' || '0%',
+                        activeGoals: data.goal_metrics?.total_goals || '0',
+                        sessions: data.active_sessions?.length || '0'
+                    };
+                })
+                .catch(console.error);
+        },
+
+        sendCoachMessage() {
+            if (!this.coachMessage.trim()) return;
+
+            const message = this.coachMessage;
+            this.coachMessage = '';
+
+            // Add user message to chat
+            this.addMessageToChat('user', message);
+
+            // Send to AI coach API
+            fetch('/api/v1/coach/sessions/default/messages', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + this.getAuthToken()
+                },
+                body: JSON.stringify({
+                    message: message,
+                    message_type: 'TEXT'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.coach_response) {
+                    this.addMessageToChat('coach', data.coach_response.message);
+                }
+            })
+            .catch(console.error);
+        },
+
+        addMessageToChat(role, message) {
+            const messagesContainer = document.getElementById('coach-messages');
+            const messageDiv = document.createElement('div');
+            
+            if (role === 'user') {
+                messageDiv.className = 'flex items-start space-x-3 justify-end';
+                messageDiv.innerHTML = `
+                    <div class="bg-blue-600 text-white rounded-lg px-4 py-2 max-w-xs">
+                        <p class="text-sm">${message}</p>
+                        <p class="text-xs text-blue-200 mt-1">${new Date().toLocaleTimeString()}</p>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-semibold">U</span>
+                    </div>
+                `;
+            } else {
+                messageDiv.className = 'flex items-start space-x-3';
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-robot text-blue-600 text-sm"></i>
+                    </div>
+                    <div class="bg-gray-100 rounded-lg px-4 py-2 max-w-xs">
+                        <p class="text-sm">${message}</p>
+                        <p class="text-xs text-gray-500 mt-1">${new Date().toLocaleTimeString()}</p>
+                    </div>
+                `;
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        },
+
+        loadCoachingSession(sessionId) {
+            // Load specific coaching session
+            fetch(`/api/v1/coach/sessions/${sessionId}/history`)
+                .then(response => response.json())
+                .then(data => {
+                    // Update chat with session history
+                    console.log('Loaded session:', data);
+                })
+                .catch(console.error);
+        },
+
+        startNewCoachingSession() {
+            // Start new coaching session
+            fetch('/api/v1/coach/sessions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + this.getAuthToken()
+                },
+                body: JSON.stringify({
+                    title: 'New Financial Coaching Session',
+                    coaching_style: 'SUPPORTIVE',
+                    coaching_focus: ['budgeting', 'savings']
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.welcome_message) {
+                    this.addMessageToChat('coach', data.welcome_message);
+                }
+            })
+            .catch(console.error);
+        },
+
+        analyzeTransactions() {
+            showToast('Analyzing your transactions with AI...', 'info');
+            this.activeAgent = 'analytics';
+        },
+
+        checkFraudRisk() {
+            showToast('Running security scan...', 'info');
+            this.activeAgent = 'fraud';
+        },
+
+        getFinancialAdvice() {
+            showToast('Connecting to your AI financial coach...', 'info');
+            this.activeAgent = 'coach';
+        },
+
+        reviewBudget() {
+            showToast('Generating budget analysis...', 'info');
+            this.activeAgent = 'analytics';
+        },
+
+        getAuthToken() {
+            // Get auth token (placeholder)
+            return 'demo-token';
+        }
+    }
+}
+</script>
+{% endblock %}
