@@ -1,0 +1,912 @@
+{% extends "base.html" %}
+
+{% block title %}Payment History - AI Banking Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .history-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .filter-card {
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .payment-item {
+        background: white;
+        border: 1px solid #E5E7EB;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .payment-item:hover {
+        border-color: #3B82F6;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+    
+    .payment-type-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin-right: 1rem;
+    }
+    
+    .payment-internal {
+        background-color: #DBEAFE;
+        color: #1E40AF;
+    }
+    
+    .payment-external {
+        background-color: #FEF3C7;
+        color: #92400E;
+    }
+    
+    .payment-bill {
+        background-color: #DCFCE7;
+        color: #166534;
+    }
+    
+    .status-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    
+    .status-completed {
+        background-color: #DCFCE7;
+        color: #166534;
+    }
+    
+    .status-processing {
+        background-color: #FEF3C7;
+        color: #92400E;
+    }
+    
+    .status-pending {
+        background-color: #DBEAFE;
+        color: #1E40AF;
+    }
+    
+    .status-failed {
+        background-color: #FEE2E2;
+        color: #DC2626;
+    }
+    
+    .status-scheduled {
+        background-color: #F3E8FF;
+        color: #7C3AED;
+    }
+    
+    .ai-category-tag {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        margin-left: 0.5rem;
+    }
+    
+    .ai-confidence {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 0.25rem;
+        padding: 0.125rem 0.25rem;
+        font-size: 0.625rem;
+        margin-left: 0.5rem;
+    }
+    
+    .filter-chip {
+        background: #F3F4F6;
+        border: 1px solid #D1D5DB;
+        border-radius: 9999px;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .filter-chip:hover {
+        background: #E5E7EB;
+        border-color: #9CA3AF;
+    }
+    
+    .filter-chip.active {
+        background: #3B82F6;
+        border-color: #3B82F6;
+        color: white;
+    }
+    
+    .analytics-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .analytics-card {
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .analytics-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.25rem;
+    }
+    
+    .analytics-total {
+        background-color: #EBF8FF;
+        color: #1E40AF;
+    }
+    
+    .analytics-monthly {
+        background-color: #F0FDF4;
+        color: #166534;
+    }
+    
+    .analytics-pending {
+        background-color: #FEF3C7;
+        color: #92400E;
+    }
+    
+    .analytics-recurring {
+        background-color: #F3E8FF;
+        color: #7C3AED;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #6B7280;
+    }
+    
+    .search-box {
+        position: relative;
+    }
+    
+    .search-results-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid #E5E7EB;
+        border-top: none;
+        border-radius: 0 0 0.5rem 0.5rem;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 10;
+        display: none;
+    }
+    
+    .search-results-dropdown.show {
+        display: block;
+    }
+    
+    .search-result-item {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        border-bottom: 1px solid #F3F4F6;
+        transition: background-color 0.15s ease;
+    }
+    
+    .search-result-item:hover {
+        background-color: #F3F4F6;
+    }
+    
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 2rem;
+        gap: 0.5rem;
+    }
+    
+    .pagination-btn {
+        padding: 0.5rem 1rem;
+        border: 1px solid #D1D5DB;
+        border-radius: 0.375rem;
+        background: white;
+        color: #374151;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .pagination-btn:hover {
+        background: #F3F4F6;
+        border-color: #9CA3AF;
+    }
+    
+    .pagination-btn.active {
+        background: #3B82F6;
+        border-color: #3B82F6;
+        color: white;
+    }
+    
+    .pagination-btn:disabled {
+        background: #F3F4F6;
+        color: #9CA3AF;
+        cursor: not-allowed;
+    }
+    
+    .export-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .export-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: white;
+        border: 1px solid #E5E7EB;
+        border-radius: 0.5rem;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        min-width: 180px;
+        z-index: 20;
+        display: none;
+    }
+    
+    .export-menu.show {
+        display: block;
+    }
+    
+    .export-option {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        display: flex;
+        align-items: center;
+    }
+    
+    .export-option:hover {
+        background-color: #F3F4F6;
+    }
+    
+    .export-option i {
+        margin-right: 0.5rem;
+        width: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+    <!-- Page Header -->
+    <div class="bg-white shadow">
+        <div class="history-container py-6 px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 flex items-center">
+                        <i class="fas fa-history text-blue-600 mr-3"></i>
+                        Payment History
+                    </h1>
+                    <p class="mt-1 text-sm text-gray-600">
+                        View and analyze your payment transactions with AI-powered insights
+                    </p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <!-- Export Dropdown -->
+                    <div class="export-dropdown">
+                        <button 
+                            onclick="toggleExportMenu()"
+                            class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
+                        >
+                            <i class="fas fa-download mr-2"></i>
+                            Export
+                            <i class="fas fa-chevron-down ml-2"></i>
+                        </button>
+                        <div class="export-menu" id="export-menu">
+                            <div class="export-option" onclick="exportData('csv')">
+                                <i class="fas fa-file-csv"></i>
+                                Export as CSV
+                            </div>
+                            <div class="export-option" onclick="exportData('pdf')">
+                                <i class="fas fa-file-pdf"></i>
+                                Export as PDF
+                            </div>
+                            <div class="export-option" onclick="exportData('excel')">
+                                <i class="fas fa-file-excel"></i>
+                                Export as Excel
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="/payments" class="text-blue-600 hover:text-blue-800 flex items-center">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Payments
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="history-container py-6 px-4 sm:px-6 lg:px-8">
+        <!-- Analytics Summary -->
+        {% if analytics_summary %}
+        <div class="analytics-summary">
+            <div class="analytics-card">
+                <div class="analytics-icon analytics-total">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="text-2xl font-bold text-gray-900">${{ "{:,.2f}".format(analytics_summary.total_payments) }}</div>
+                <div class="text-sm text-gray-600">Total Payments</div>
+                <div class="text-xs text-gray-500 mt-1">All time</div>
+            </div>
+            
+            <div class="analytics-card">
+                <div class="analytics-icon analytics-monthly">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="text-2xl font-bold text-gray-900">${{ "{:,.2f}".format(analytics_summary.monthly_total) }}</div>
+                <div class="text-sm text-gray-600">This Month</div>
+                <div class="text-xs text-gray-500 mt-1">{{ analytics_summary.monthly_count }} payments</div>
+            </div>
+            
+            <div class="analytics-card">
+                <div class="analytics-icon analytics-pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="text-2xl font-bold text-gray-900">{{ analytics_summary.pending_count }}</div>
+                <div class="text-sm text-gray-600">Pending</div>
+                <div class="text-xs text-gray-500 mt-1">${{ "{:,.2f}".format(analytics_summary.pending_amount) }}</div>
+            </div>
+            
+            <div class="analytics-card">
+                <div class="analytics-icon analytics-recurring">
+                    <i class="fas fa-repeat"></i>
+                </div>
+                <div class="text-2xl font-bold text-gray-900">{{ analytics_summary.recurring_count }}</div>
+                <div class="text-sm text-gray-600">Recurring</div>
+                <div class="text-xs text-gray-500 mt-1">Active payments</div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Filters and Search -->
+        <div class="filter-card">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Search Box -->
+                <div class="search-box flex-1 max-w-md">
+                    <label for="payment-search" class="sr-only">Search payments</label>
+                    <input 
+                        type="text" 
+                        id="payment-search" 
+                        placeholder="Search by payee, amount, or memo..."
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        oninput="searchPayments(this.value)"
+                    >
+                    <div class="search-results-dropdown" id="search-dropdown">
+                        <!-- Search results populated dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Date Range -->
+                <div class="flex items-center space-x-2">
+                    <input 
+                        type="date" 
+                        id="date-from"
+                        class="px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        onchange="applyFilters()"
+                    >
+                    <span class="text-gray-500">to</span>
+                    <input 
+                        type="date" 
+                        id="date-to"
+                        class="px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        onchange="applyFilters()"
+                    >
+                </div>
+                
+                <!-- Amount Range -->
+                <div class="flex items-center space-x-2">
+                    <select id="amount-filter" class="px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" onchange="applyFilters()">
+                        <option value="">Any Amount</option>
+                        <option value="0-50">$0 - $50</option>
+                        <option value="50-100">$50 - $100</option>
+                        <option value="100-500">$100 - $500</option>
+                        <option value="500+">$500+</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Filter Chips -->
+            <div class="mt-4">
+                <div class="flex flex-wrap items-center">
+                    <span class="text-sm font-medium text-gray-700 mr-3">Filter by:</span>
+                    
+                    <!-- Payment Type Filters -->
+                    <div class="filter-chip active" onclick="toggleFilter(this, 'type', 'all')">
+                        <i class="fas fa-th-list mr-1"></i>
+                        All Types
+                    </div>
+                    <div class="filter-chip" onclick="toggleFilter(this, 'type', 'internal_transfer')">
+                        <i class="fas fa-exchange-alt mr-1"></i>
+                        Transfers
+                    </div>
+                    <div class="filter-chip" onclick="toggleFilter(this, 'type', 'external_payment')">
+                        <i class="fas fa-money-bill mr-1"></i>
+                        External
+                    </div>
+                    <div class="filter-chip" onclick="toggleFilter(this, 'type', 'bill_payment')">
+                        <i class="fas fa-file-invoice mr-1"></i>
+                        Bills
+                    </div>
+                    
+                    <!-- Status Filters -->
+                    <div class="filter-chip active" onclick="toggleFilter(this, 'status', 'all')">
+                        <i class="fas fa-circle mr-1"></i>
+                        All Status
+                    </div>
+                    <div class="filter-chip" onclick="toggleFilter(this, 'status', 'completed')">
+                        <i class="fas fa-check-circle mr-1"></i>
+                        Completed
+                    </div>
+                    <div class="filter-chip" onclick="toggleFilter(this, 'status', 'pending')">
+                        <i class="fas fa-clock mr-1"></i>
+                        Pending
+                    </div>
+                    <div class="filter-chip" onclick="toggleFilter(this, 'status', 'scheduled')">
+                        <i class="fas fa-calendar mr-1"></i>
+                        Scheduled
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment History List -->
+        <div id="payment-list">
+            {% if payments %}
+                {% for payment in payments %}
+                <div class="payment-item" data-payment-id="{{ payment.id }}">
+                    <div class="flex items-center justify-between">
+                        <!-- Payment Info -->
+                        <div class="flex items-center flex-1">
+                            <!-- Payment Type Icon -->
+                            {% if payment.payment_type == 'internal_transfer' %}
+                                <div class="payment-type-icon payment-internal">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                            {% elif payment.payment_type == 'bill_payment' %}
+                                <div class="payment-type-icon payment-bill">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                            {% else %}
+                                <div class="payment-type-icon payment-external">
+                                    <i class="fas fa-money-bill"></i>
+                                </div>
+                            {% endif %}
+                            
+                            <!-- Payment Details -->
+                            <div class="flex-1">
+                                <div class="flex items-center">
+                                    <h3 class="text-lg font-semibold text-gray-900">
+                                        {{ payment.recipient_name or payment.payee_name }}
+                                    </h3>
+                                    
+                                    <!-- AI Category Tag -->
+                                    {% if payment.ai_category %}
+                                    <span class="ai-category-tag">
+                                        <i class="fas fa-robot mr-1"></i>
+                                        {{ payment.ai_category }}
+                                        {% if payment.ai_confidence %}
+                                            <span class="ai-confidence">{{ payment.ai_confidence }}%</span>
+                                        {% endif %}
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="flex items-center mt-1 text-sm text-gray-600">
+                                    <span>{{ payment.created_at.strftime('%Y-%m-%d %I:%M %p') }}</span>
+                                    {% if payment.memo %}
+                                        <span class="mx-2">•</span>
+                                        <span class="italic">{{ payment.memo }}</span>
+                                    {% endif %}
+                                    {% if payment.is_recurring %}
+                                        <span class="mx-2">•</span>
+                                        <span class="text-purple-600 font-medium">
+                                            <i class="fas fa-repeat mr-1"></i>
+                                            Recurring
+                                        </span>
+                                    {% endif %}
+                                </div>
+                                
+                                <!-- AI Insights -->
+                                {% if payment.ai_insights %}
+                                <div class="mt-2 text-xs text-gray-500">
+                                    <i class="fas fa-lightbulb mr-1"></i>
+                                    {{ payment.ai_insights }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Amount and Status -->
+                        <div class="text-right ml-4">
+                            <div class="text-xl font-bold text-gray-900">
+                                ${{ "{:,.2f}".format(payment.amount) }}
+                            </div>
+                            <div class="mt-1">
+                                <span class="status-badge status-{{ payment.status }}">
+                                    {{ payment.status.title() }}
+                                </span>
+                            </div>
+                            {% if payment.scheduled_date and payment.status == 'scheduled' %}
+                                <div class="text-xs text-gray-500 mt-1">
+                                    Due: {{ payment.scheduled_date.strftime('%m/%d/%Y') }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Expandable Details -->
+                    <div class="mt-4 pt-4 border-t border-gray-100" style="display: none;" id="details-{{ payment.id }}">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                            <div>
+                                <span class="font-medium text-gray-700">Transaction ID:</span>
+                                <span class="font-mono text-gray-600">{{ payment.transaction_id }}</span>
+                            </div>
+                            <div>
+                                <span class="font-medium text-gray-700">Payment Method:</span>
+                                <span class="text-gray-600">{{ payment.payment_method or 'Primary Account' }}</span>
+                            </div>
+                            <div>
+                                <span class="font-medium text-gray-700">Processing Time:</span>
+                                <span class="text-gray-600">{{ payment.processing_time or 'Instant' }}</span>
+                            </div>
+                        </div>
+                        
+                        {% if payment.ai_analysis %}
+                        <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+                            <h4 class="font-medium text-blue-900 flex items-center">
+                                <i class="fas fa-chart-pie mr-2"></i>
+                                AI Analysis
+                            </h4>
+                            <div class="mt-2 text-sm text-blue-800">
+                                <p><strong>Spending Pattern:</strong> {{ payment.ai_analysis.spending_pattern }}</p>
+                                {% if payment.ai_analysis.similar_payments %}
+                                    <p><strong>Similar Payments:</strong> {{ payment.ai_analysis.similar_payments }} in the last 6 months</p>
+                                {% endif %}
+                                {% if payment.ai_analysis.budget_impact %}
+                                    <p><strong>Budget Impact:</strong> {{ payment.ai_analysis.budget_impact }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Action Buttons -->
+                        <div class="mt-4 flex items-center space-x-3">
+                            {% if payment.status in ['completed', 'processing'] %}
+                                <button 
+                                    onclick="repeatPayment('{{ payment.id }}')"
+                                    class="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                                >
+                                    <i class="fas fa-redo mr-1"></i>
+                                    Repeat Payment
+                                </button>
+                            {% endif %}
+                            
+                            {% if payment.status == 'scheduled' %}
+                                <button 
+                                    onclick="editScheduledPayment('{{ payment.id }}')"
+                                    class="text-green-600 hover:text-green-800 text-sm font-medium"
+                                >
+                                    <i class="fas fa-edit mr-1"></i>
+                                    Edit
+                                </button>
+                                <button 
+                                    onclick="cancelScheduledPayment('{{ payment.id }}')"
+                                    class="text-red-600 hover:text-red-800 text-sm font-medium"
+                                >
+                                    <i class="fas fa-times mr-1"></i>
+                                    Cancel
+                                </button>
+                            {% endif %}
+                            
+                            <button 
+                                onclick="downloadReceipt('{{ payment.id }}')"
+                                class="text-gray-600 hover:text-gray-800 text-sm font-medium"
+                            >
+                                <i class="fas fa-download mr-1"></i>
+                                Receipt
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Toggle Details Button -->
+                    <button 
+                        onclick="togglePaymentDetails('{{ payment.id }}')"
+                        class="w-full mt-3 text-center text-sm text-blue-600 hover:text-blue-800 font-medium border-t border-gray-100 pt-3"
+                    >
+                        <span id="toggle-text-{{ payment.id }}">Show Details</span>
+                        <i class="fas fa-chevron-down ml-1" id="toggle-icon-{{ payment.id }}"></i>
+                    </button>
+                </div>
+                {% endfor %}
+                
+                <!-- Pagination -->
+                {% if pagination %}
+                <div class="pagination">
+                    <button 
+                        class="pagination-btn" 
+                        onclick="loadPage({{ pagination.current_page - 1 }})"
+                        {% if not pagination.has_prev %}disabled{% endif %}
+                    >
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    {% for page_num in pagination.page_numbers %}
+                        <button 
+                            class="pagination-btn {% if page_num == pagination.current_page %}active{% endif %}"
+                            onclick="loadPage({{ page_num }})"
+                        >
+                            {{ page_num }}
+                        </button>
+                    {% endfor %}
+                    
+                    <button 
+                        class="pagination-btn" 
+                        onclick="loadPage({{ pagination.current_page + 1 }})"
+                        {% if not pagination.has_next %}disabled{% endif %}
+                    >
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                {% endif %}
+                
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-receipt text-6xl text-gray-300 mb-4"></i>
+                    <h3 class="text-xl font-medium text-gray-900 mb-2">No Payment History</h3>
+                    <p class="text-gray-600 mb-6">You haven't made any payments yet. Get started by making your first payment!</p>
+                    <a 
+                        href="/payments" 
+                        class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                        <i class="fas fa-plus mr-2"></i>
+                        Make a Payment
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+// Global variables
+let currentFilters = {
+    type: 'all',
+    status: 'all',
+    dateFrom: '',
+    dateTo: '',
+    amount: '',
+    search: ''
+};
+
+// Toggle payment details
+function togglePaymentDetails(paymentId) {
+    const details = document.getElementById(`details-${paymentId}`);
+    const toggleText = document.getElementById(`toggle-text-${paymentId}`);
+    const toggleIcon = document.getElementById(`toggle-icon-${paymentId}`);
+    
+    if (details.style.display === 'none' || details.style.display === '') {
+        details.style.display = 'block';
+        toggleText.textContent = 'Hide Details';
+        toggleIcon.className = 'fas fa-chevron-up ml-1';
+    } else {
+        details.style.display = 'none';
+        toggleText.textContent = 'Show Details';
+        toggleIcon.className = 'fas fa-chevron-down ml-1';
+    }
+}
+
+// Filter functionality
+function toggleFilter(element, filterType, filterValue) {
+    // Remove active class from siblings
+    const siblings = element.parentElement.querySelectorAll('.filter-chip');
+    siblings.forEach(chip => chip.classList.remove('active'));
+    
+    // Add active class to clicked element
+    element.classList.add('active');
+    
+    // Update current filters
+    currentFilters[filterType] = filterValue;
+    
+    // Apply filters
+    applyFilters();
+}
+
+function applyFilters() {
+    // Get filter values
+    currentFilters.dateFrom = document.getElementById('date-from').value;
+    currentFilters.dateTo = document.getElementById('date-to').value;
+    currentFilters.amount = document.getElementById('amount-filter').value;
+    
+    // Call API to fetch filtered results
+    fetchFilteredPayments();
+}
+
+function fetchFilteredPayments() {
+    const params = new URLSearchParams();
+    
+    Object.keys(currentFilters).forEach(key => {
+        if (currentFilters[key] && currentFilters[key] !== 'all' && currentFilters[key] !== '') {
+            params.append(key, currentFilters[key]);
+        }
+    });
+    
+    // Show loading state
+    document.getElementById('payment-list').innerHTML = `
+        <div class="text-center py-12">
+            <i class="fas fa-spinner fa-spin text-4xl text-gray-400 mb-4"></i>
+            <p class="text-gray-600">Loading payments...</p>
+        </div>
+    `;
+    
+    // Fetch filtered data
+    fetch(`/api/payments/history?${params}`)
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('payment-list').innerHTML = html;
+        })
+        .catch(error => {
+            console.error('Error fetching payments:', error);
+            document.getElementById('payment-list').innerHTML = `
+                <div class="text-center py-12">
+                    <i class="fas fa-exclamation-triangle text-4xl text-red-400 mb-4"></i>
+                    <p class="text-red-600">Error loading payments. Please try again.</p>
+                </div>
+            `;
+        });
+}
+
+// Search functionality
+let searchTimeout;
+function searchPayments(query) {
+    clearTimeout(searchTimeout);
+    
+    currentFilters.search = query;
+    
+    if (query.length < 2) {
+        document.getElementById('search-dropdown').classList.remove('show');
+        if (query.length === 0) {
+            applyFilters();
+        }
+        return;
+    }
+    
+    searchTimeout = setTimeout(() => {
+        applyFilters();
+    }, 300);
+}
+
+// Export functionality
+function toggleExportMenu() {
+    const menu = document.getElementById('export-menu');
+    menu.classList.toggle('show');
+}
+
+function exportData(format) {
+    const params = new URLSearchParams();
+    
+    // Add current filters to export
+    Object.keys(currentFilters).forEach(key => {
+        if (currentFilters[key] && currentFilters[key] !== 'all' && currentFilters[key] !== '') {
+            params.append(key, currentFilters[key]);
+        }
+    });
+    
+    // Add format
+    params.append('format', format);
+    
+    // Download export
+    window.location.href = `/api/payments/export?${params}`;
+    
+    // Close menu
+    document.getElementById('export-menu').classList.remove('show');
+}
+
+// Payment actions
+function repeatPayment(paymentId) {
+    // Redirect to payment form with pre-filled data
+    window.location.href = `/payments/repeat/${paymentId}`;
+}
+
+function editScheduledPayment(paymentId) {
+    // Redirect to edit form
+    window.location.href = `/payments/edit/${paymentId}`;
+}
+
+function cancelScheduledPayment(paymentId) {
+    if (confirm('Are you sure you want to cancel this scheduled payment?')) {
+        fetch(`/api/payments/${paymentId}/cancel`, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Refresh the payment list
+                applyFilters();
+            } else {
+                alert('Error canceling payment: ' + data.error);
+            }
+        })
+        .catch(error => {
+            alert('Error canceling payment: ' + error.message);
+        });
+    }
+}
+
+function downloadReceipt(paymentId) {
+    window.open(`/api/payments/${paymentId}/receipt`, '_blank');
+}
+
+function loadPage(pageNum) {
+    currentFilters.page = pageNum;
+    applyFilters();
+}
+
+// Initialize date filters
+document.addEventListener('DOMContentLoaded', function() {
+    // Set default date range (last 30 days)
+    const today = new Date();
+    const thirtyDaysAgo = new Date(today.getTime() - (30 * 24 * 60 * 60 * 1000));
+    
+    document.getElementById('date-to').value = today.toISOString().split('T')[0];
+    document.getElementById('date-from').value = thirtyDaysAgo.toISOString().split('T')[0];
+});
+
+// Close dropdowns when clicking outside
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.export-dropdown')) {
+        document.getElementById('export-menu').classList.remove('show');
+    }
+    
+    if (!e.target.closest('.search-box')) {
+        document.getElementById('search-dropdown').classList.remove('show');
+    }
+});
+
+// Auto-refresh every 30 seconds for pending payments
+setInterval(function() {
+    const hasPendingPayments = document.querySelector('.status-pending') || 
+                               document.querySelector('.status-processing');
+    
+    if (hasPendingPayments) {
+        applyFilters();
+    }
+}, 30000);
+</script>
+{% endblock %}
