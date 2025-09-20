@@ -1354,6 +1354,331 @@ async def generate_fallback_predictions(username: str) -> Dict[str, Any]:
         "ai_powered": False
     }
 
+# =============================================================================
+# PAYMENT SYSTEM ROUTES - Phase 4.1
+# =============================================================================
+
+@app.get("/payments", response_class=HTMLResponse)
+async def payments_dashboard(request: Request):
+    """Payment management dashboard"""
+    user = request.session.get("user")
+    if not user:
+        return RedirectResponse(url="/login", status_code=302)
+    
+    username = user["username"]
+    
+    try:
+        # Get user data and payment history in parallel
+        health_task = banking_client.health_check()
+        user_data_task = banking_client.get_user_data(username)
+        
+        health_status, user_data = await asyncio.gather(
+            health_task, user_data_task
+        )
+        
+        # Mock payment methods for now (will be replaced with database queries)
+        payment_methods = [
+            {
+                "id": 1,
+                "account_name": "Main Checking",
+                "account_number": "****7890",
+                "routing_number": "123456789",
+                "is_primary": True,
+                "balance": user_data.get("data", {}).get("balance", 0)
+            }
+        ]
+        
+        # Mock recent payments (will be replaced with database queries)
+        recent_payments = [
+            {
+                "id": 1,
+                "recipient_name": "Electric Company",
+                "amount": 150.50,
+                "status": "completed",
+                "created_at": "2025-09-19T10:30:00",
+                "payment_type": "bill_payment"
+            },
+            {
+                "id": 2,
+                "recipient_name": "John Doe",
+                "amount": 250.00,
+                "status": "completed",
+                "created_at": "2025-09-18T15:45:00",
+                "payment_type": "internal_transfer"
+            }
+        ]
+        
+        return templates.TemplateResponse("payments/dashboard.html", {
+            "request": request,
+            "user": user,
+            "username": username,
+            "payment_methods": payment_methods,
+            "recent_payments": recent_payments,
+            "health_status": health_status,
+            "total_balance": sum(pm["balance"] for pm in payment_methods),
+            "last_updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        })
+        
+    except Exception as e:
+        logger.error(f"Payment dashboard error for {username}: {e}")
+        
+        # Fallback dashboard
+        return templates.TemplateResponse("payments/dashboard.html", {
+            "request": request,
+            "user": user,
+            "username": username,
+            "payment_methods": [],
+            "recent_payments": [],
+            "error": f"Unable to load payment data: {str(e)}",
+            "total_balance": 0,
+            "last_updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        })
+
+@app.post("/api/payments/internal-transfer")
+async def create_internal_transfer(
+    request: Request,
+    to_account_id: int = Form(...),
+    amount: float = Form(...),
+    description: str = Form(None)
+):
+    """Create internal money transfer"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        # Validate input
+        if amount <= 0:
+            raise HTTPException(status_code=400, detail="Amount must be greater than 0")
+        if amount > 10000:
+            raise HTTPException(status_code=400, detail="Amount cannot exceed $10,000")
+        
+        # For now, create a mock transfer response
+        # This will be replaced with actual MCP client calls
+        transfer_id = f"TXN-{datetime.now().strftime('%Y%m%d%H%M%S')}-{random.randint(1000, 9999)}"
+        
+        # Simulate processing time
+        await asyncio.sleep(0.5)
+        
+        # Mock successful response
+        response = {
+            "success": True,
+            "transfer_id": transfer_id,
+            "amount": amount,
+            "description": description or f"Transfer to account {to_account_id}",
+            "status": "completed",
+            "timestamp": datetime.now().isoformat(),
+            "from_account": "Main Checking",
+            "to_account_id": to_account_id
+        }
+        
+        logger.info(f"Mock internal transfer created: {transfer_id} for {username}")
+        return response
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Internal transfer error for {username}: {e}")
+        raise HTTPException(status_code=500, detail=f"Transfer failed: {str(e)}")
+
+@app.post("/api/payments/external-payment")
+async def create_external_payment(
+    request: Request,
+    recipient_name: str = Form(...),
+    recipient_account: str = Form(...),
+    recipient_routing: str = Form(...),
+    amount: float = Form(...),
+    description: str = Form(None),
+    merchant_name: str = Form(None)
+):
+    """Create external payment"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        # Validate input
+        if amount <= 0:
+            raise HTTPException(status_code=400, detail="Amount must be greater than 0")
+        if amount > 50000:
+            raise HTTPException(status_code=400, detail="External payment amount cannot exceed $50,000")
+        if len(recipient_routing) != 9 or not recipient_routing.isdigit():
+            raise HTTPException(status_code=400, detail="Routing number must be 9 digits")
+        
+        # For now, create a mock payment response
+        # This will be replaced with actual MCP client calls
+        payment_id = f"PAY-{datetime.now().strftime('%Y%m%d%H%M%S')}-{random.randint(1000, 9999)}"
+        
+        # Simulate processing time
+        await asyncio.sleep(1.0)
+        
+        # Mock successful response
+        response = {
+            "success": True,
+            "payment_id": payment_id,
+            "recipient_name": recipient_name,
+            "recipient_account": recipient_account[-4:],  # Only show last 4 digits
+            "amount": amount,
+            "description": description or f"Payment to {recipient_name}",
+            "merchant_name": merchant_name,
+            "status": "processing",
+            "timestamp": datetime.now().isoformat(),
+            "estimated_completion": (datetime.now()).isoformat()
+        }
+        
+        logger.info(f"Mock external payment created: {payment_id} for {username}")
+        return response
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"External payment error for {username}: {e}")
+        raise HTTPException(status_code=500, detail=f"Payment failed: {str(e)}")
+
+@app.get("/api/payments/history")
+async def get_payment_history(
+    request: Request,
+    limit: int = 50,
+    offset: int = 0
+):
+    """Get payment history for user"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        # For now, return mock payment history
+        # This will be replaced with actual database queries
+        mock_payments = []
+        
+        # Generate some mock payment history
+        payment_types = ["internal_transfer", "external_payment", "bill_payment"]
+        recipients = ["John Doe", "Electric Company", "Gas Company", "Jane Smith", "Grocery Store"]
+        
+        for i in range(min(limit, 20)):  # Generate up to 20 mock payments
+            payment = {
+                "id": i + 1,
+                "payment_uuid": f"PAY-{datetime.now().strftime('%Y%m%d')}-{random.randint(1000, 9999)}",
+                "recipient_name": random.choice(recipients),
+                "amount": round(random.uniform(25.00, 500.00), 2),
+                "payment_type": random.choice(payment_types),
+                "status": random.choice(["completed", "completed", "completed", "processing"]),  # Mostly completed
+                "description": f"Payment {i + 1}",
+                "created_at": (datetime.now() - timedelta(days=random.randint(1, 30))).isoformat(),
+                "ai_category": random.choice(["Utilities", "Food & Dining", "Transportation", "Shopping"])
+            }
+            mock_payments.append(payment)
+        
+        # Sort by created_at descending
+        mock_payments.sort(key=lambda x: x["created_at"], reverse=True)
+        
+        # Apply offset
+        paginated_payments = mock_payments[offset:offset + limit]
+        
+        return {
+            "success": True,
+            "payments": paginated_payments,
+            "total_count": len(mock_payments),
+            "limit": limit,
+            "offset": offset,
+            "has_more": offset + limit < len(mock_payments)
+        }
+        
+    except Exception as e:
+        logger.error(f"Payment history error for {username}: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to get payment history: {str(e)}")
+
+@app.get("/api/payments/balance/{account_id}")
+async def get_account_balance(
+    request: Request,
+    account_id: int
+):
+    """Get account balance for payments"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        # Get user data from MCP server
+        user_data = await banking_client.get_user_data(username)
+        
+        if user_data.get("success"):
+            balance = user_data.get("data", {}).get("balance", 0)
+            
+            return {
+                "success": True,
+                "account_id": account_id,
+                "balance": float(balance),
+                "currency": "USD",
+                "last_updated": datetime.now().isoformat()
+            }
+        else:
+            # Return mock balance if MCP fails
+            return {
+                "success": True,
+                "account_id": account_id,
+                "balance": 2500.00,  # Mock balance
+                "currency": "USD",
+                "last_updated": datetime.now().isoformat(),
+                "note": "Using mock balance - MCP server unavailable"
+            }
+        
+    except Exception as e:
+        logger.error(f"Balance check error for {username}: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to get balance: {str(e)}")
+
+@app.get("/api/payments/merchants/search")
+async def search_merchants(
+    request: Request,
+    query: str,
+    limit: int = 10
+):
+    """Search merchants for payments"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    try:
+        # Mock merchant directory for now
+        # This will be replaced with actual database queries
+        mock_merchants = [
+            {"name": "Electric Company", "category": "Utilities", "account": "1234567890", "routing": "123456789"},
+            {"name": "Gas Company", "category": "Utilities", "account": "0987654321", "routing": "987654321"},
+            {"name": "Cable & Internet", "category": "Utilities", "account": "5555555555", "routing": "555555555"},
+            {"name": "City Water Department", "category": "Utilities", "account": "1111111111", "routing": "111111111"},
+            {"name": "Grocery Store", "category": "Shopping", "account": "2222222222", "routing": "222222222"},
+            {"name": "Department Store", "category": "Shopping", "account": "3333333333", "routing": "333333333"},
+        ]
+        
+        # Filter merchants based on query
+        query_lower = query.lower()
+        matching_merchants = [
+            merchant for merchant in mock_merchants
+            if query_lower in merchant["name"].lower() or query_lower in merchant["category"].lower()
+        ]
+        
+        # Limit results
+        limited_merchants = matching_merchants[:limit]
+        
+        return {
+            "success": True,
+            "merchants": limited_merchants,
+            "query": query,
+            "total_matches": len(matching_merchants)
+        }
+        
+    except Exception as e:
+        logger.error(f"Merchant search error: {e}")
+        raise HTTPException(status_code=500, detail=f"Search failed: {str(e)}")
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(
