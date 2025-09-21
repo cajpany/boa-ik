@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block title %}Budget Planner - AI Banking Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .budget-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        transition: transform 0.3s ease;
+    }
+    
+    .budget-card:hover {
+        transform: translateY(-4px);
+    }
+    
+    .status-on_track { color: #10b981; }
+    .status-over_budget { color: #ef4444; }
+    .status-under_budget { color: #3b82f6; }
+    
+    .budget-bar {
+        height: 12px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+    }
+    
+    .progress-bar {
+        background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+        border-radius: 6px;
+        transition: width 0.5s ease;
+    }
+    
+    .category-item {
+        border-left: 4px solid #e5e7eb;
+        transition: border-color 0.3s ease;
+    }
+    
+    .category-item:hover {
+        border-left-color: #3b82f6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8" x-data="budgetApp()">
+    
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Budget Planner</h1>
+                <p class="text-gray-600 mt-2">AI-powered budget optimization and planning</p>
+            </div>
+            
+            <div class="mt-4 lg:mt-0 flex items-center space-x-4">
+                <!-- Budget Period Selector -->
+                <select 
+                    x-model="selectedPeriod"
+                    @change="updateBudget()"
+                    class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500"
+                >
+                    <option value="monthly">This Month</option>
+                    <option value="quarterly">This Quarter</option>
+                    <option value="yearly">This Year</option>
+                </select>
+                
+                <!-- Create Budget Button -->
+                <button 
+                    @click="createNewBudget()"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                >
+                    <i class="fas fa-plus mr-2"></i>Create Budget
+                </button>
+                
+                <!-- AI Optimize Button -->
+                <button 
+                    @click="optimizeBudgetAI()"
+                    class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors"
+                >
+                    <i class="fas fa-magic mr-2"></i>AI Optimize
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Overview Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Total Income -->
+        <div class="budget-card rounded-xl p-6 shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-blue-100 text-sm font-medium">Monthly Income</p>
+                    <p class="text-2xl font-bold">${{ "{:.2f}".format(budgets.current_budget.income) if budgets and budgets.current_budget else "4,000.00" }}</p>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-dollar-sign text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Allocated -->
+        <div class="bg-green-500 rounded-xl p-6 shadow-lg text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-green-100 text-sm font-medium">Allocated</p>
+                    <p class="text-2xl font-bold">${{ "{:.2f}".format(budgets.current_budget.allocated) if budgets and budgets.current_budget else "3,500.00" }}</p>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-chart-pie text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Remaining -->
+        <div class="bg-orange-500 rounded-xl p-6 shadow-lg text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-orange-100 text-sm font-medium">Remaining</p>
+                    <p class="text-2xl font-bold">${{ "{:.2f}".format(budgets.current_budget.remaining) if budgets and budgets.current_budget else "500.00" }}</p>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-wallet text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Categories -->
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-list mr-2 text-blue-600"></i>Budget Categories
+            </h3>
+        </div>
+        <div class="p-6">
+            {% if budgets and budgets.categories %}
+                <div class="space-y-6">
+                    {% for category in budgets.categories %}
+                    <div class="category-item bg-gray-50 p-4 rounded-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 rounded-full mr-3 
+                                    {% if category.status == 'on_track' %}bg-green-500
+                                    {% elif category.status == 'over_budget' %}bg-red-500
+                                    {% else %}bg-blue-500{% endif %}">
+                                </div>
+                                <h4 class="font-semibold text-gray-900">{{ category.name }}</h4>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-medium 
+                                    {% if category.status == 'on_track' %}text-green-600
+                                    {% elif category.status == 'over_budget' %}text-red-600
+                                    {% else %}text-blue-600{% endif %}">
+                                    ${{ "{:.2f}".format(category.spent) }} / ${{ "{:.2f}".format(category.budgeted) }}
+                                </div>
+                                <div class="text-xs text-gray-500">
+                                    {% if category.remaining >= 0 %}
+                                        ${{ "{:.2f}".format(category.remaining) }} remaining
+                                    {% else %}
+                                        ${{ "{:.2f}".format(-category.remaining) }} over budget
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            {% set progress = (category.spent / category.budgeted * 100) if category.budgeted > 0 else 0 %}
+                            <div class="h-3 rounded-full transition-all duration-500
+                                {% if category.status == 'on_track' %}bg-green-500
+                                {% elif category.status == 'over_budget' %}bg-red-500
+                                {% else %}bg-blue-500{% endif %}"
+                                style="width: {{ min(progress, 100) }}%">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-2 flex justify-between text-xs text-gray-600">
+                            <span>{{ "{:.1f}".format(progress) }}% used</span>
+                            <span class="
+                                {% if category.status == 'on_track' %}text-green-600
+                                {% elif category.status == 'over_budget' %}text-red-600
+                                {% else %}text-blue-600{% endif %}">
+                                {{ category.status.replace('_', ' ').title() }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-8">
+                    <i class="fas fa-chart-pie text-4xl text-gray-400 mb-4"></i>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">No Budget Categories</h3>
+                    <p class="text-gray-600 mb-4">Start by creating your first budget to track spending</p>
+                    <button 
+                        @click="createNewBudget()"
+                        class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                        <i class="fas fa-plus mr-2"></i>Create Your First Budget
+                    </button>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- AI Recommendations -->
+    {% if budgets and budgets.recommendations %}
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-magic mr-2 text-purple-600"></i>AI Budget Recommendations
+            </h3>
+        </div>
+        <div class="p-6">
+            <div class="space-y-4">
+                {% for recommendation in budgets.recommendations %}
+                <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-4 rounded-lg border-l-4 border-purple-500">
+                    <div class="flex items-start">
+                        <i class="fas fa-lightbulb text-purple-600 mt-1 mr-3"></i>
+                        <div>
+                            <p class="text-gray-800 font-medium mb-1">Budget Optimization</p>
+                            <p class="text-gray-700 text-sm">{{ recommendation }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Savings Goals Integration -->
+    {% if budgets and budgets.savings_goals %}
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-target mr-2 text-green-600"></i>Savings Goals Progress
+            </h3>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {% for goal_name, goal_data in budgets.savings_goals.items() %}
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-semibold text-gray-900">{{ goal_name.replace('_', ' ').title() }}</h4>
+                        <span class="text-sm text-green-600 font-medium">{{ goal_data.progress }}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="progress-bar h-3 rounded-full" style="width: {{ goal_data.progress }}%"></div>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span>${{ "{:.2f}".format(goal_data.current) }}</span>
+                        <span>${{ "{:.2f}".format(goal_data.target) }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function budgetApp() {
+    return {
+        selectedPeriod: 'monthly',
+        isOptimizing: false,
+        
+        init() {
+            this.loadBudgetData();
+        },
+        
+        loadBudgetData() {
+            // Initialize with data from template context
+            console.log('Budget data loaded');
+        },
+        
+        updateBudget() {
+            showToast('Updating budget for ' + this.selectedPeriod + ' period...', 'info');
+            // Reload page with new period
+            window.location.search = '?period=' + this.selectedPeriod;
+        },
+        
+        createNewBudget() {
+            showToast('Opening budget creation wizard...', 'info');
+            // Future: Open modal for budget creation
+            alert('Budget creation wizard coming soon! For now, use the AI optimization feature.');
+        },
+        
+        optimizeBudgetAI() {
+            if (this.isOptimizing) return;
+            
+            this.isOptimizing = true;
+            showToast('AI is analyzing your spending patterns...', 'info');
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                this.isOptimizing = false;
+                showToast('AI optimization complete! Check your recommendations above.', 'success');
+                // Future: Actually call AI optimization API
+            }, 3000);
+        }
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounts - AI Banking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+        <!-- Header -->
+        <div class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <h1 class="text-xl font-semibold text-gray-900">Account Overview</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Welcome, {{ user.username }}</span>
+                        <a href="/logout" class="text-sm text-blue-600 hover:text-blue-800">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Total Balance -->
+            <div class="mb-6">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Balance</p>
+                            <p class="text-3xl font-bold text-gray-900">${{ "{:.2f}".format(total_balance) }}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">Last updated</p>
+                            <p class="text-sm font-medium text-gray-700">{{ last_updated }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accounts List -->
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-medium text-gray-900">Your Accounts</h2>
+                </div>
+                <div class="divide-y divide-gray-200">
+                    {% for account in accounts %}
+                    <div class="px-6 py-4">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-sm font-medium text-gray-900">{{ account.account_name }}</h3>
+                                <p class="text-sm text-gray-500">{{ account.account_type.title() }} • ****{{ account.account_id[-4:] if account.account_id else '0000' }}</p>
+                                {% if account.status %}
+                                <span class="inline-block px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full mt-1">
+                                    {{ account.status.title() }}
+                                </span>
+                                {% endif %}
+                            </div>
+                            <div class="text-right">
+                                <p class="text-lg font-semibold text-gray-900">${{ "{:.2f}".format(account.balance or 0) }}</p>
+                                <p class="text-sm text-gray-500">{{ account.currency or 'USD' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="mt-8 text-center">
+                <div class="space-x-4">
+                    <a href="/dashboard" 
+                       class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+                        Back to Dashboard
+                    </a>
+                    <a href="/transactions" 
+                       class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                        View Transactions
+                    </a>
+                    <a href="/ai-agents" 
+                       class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                        AI Analysis
+                    </a>
+                </div>
+            </div>
+
+            <!-- Note -->
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-500">
+                    For complete banking features and transaction history, visit the 
+                    <a href="http://34.44.90.53" target="_blank" class="text-blue-600 hover:underline">full Bank of Anthos interface</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

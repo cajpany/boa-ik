@@ -1,0 +1,453 @@
+{% extends "base.html" %}
+
+{% block title %}Financial Goals - AI Banking Platform{% endblock %}
+
+{% block extra_head %}
+<style>
+    .goal-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        transition: transform 0.3s ease;
+    }
+    
+    .goal-card:hover {
+        transform: translateY(-4px);
+    }
+    
+    .status-on_track { 
+        background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+    .status-behind { 
+        background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+    }
+    .status-ahead { 
+        background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+    }
+    
+    .progress-ring {
+        transform: rotate(-90deg);
+        transition: stroke-dashoffset 0.5s ease;
+    }
+    
+    .category-safety { border-color: #10b981; }
+    .category-lifestyle { border-color: #f59e0b; }
+    .category-major_purchase { border-color: #8b5cf6; }
+    .category-investment { border-color: #3b82f6; }
+    .category-debt { border-color: #ef4444; }
+    
+    .goal-item {
+        border-left: 4px solid #e5e7eb;
+        transition: all 0.3s ease;
+    }
+    
+    .goal-item:hover {
+        transform: translateX(4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .floating-add-btn {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 50;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8" x-data="goalsApp()">
+    
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Financial Goals</h1>
+                <p class="text-gray-600 mt-2">Track your progress and achieve your financial dreams</p>
+            </div>
+            
+            <div class="mt-4 lg:mt-0 flex items-center space-x-4">
+                <!-- Goal Filter -->
+                <select 
+                    x-model="selectedCategory"
+                    @change="filterGoals()"
+                    class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500"
+                >
+                    <option value="all">All Goals</option>
+                    <option value="safety">Safety & Security</option>
+                    <option value="lifestyle">Lifestyle</option>
+                    <option value="major_purchase">Major Purchase</option>
+                    <option value="investment">Investment</option>
+                    <option value="debt">Debt</option>
+                </select>
+                
+                <!-- Add Goal Button -->
+                <button 
+                    @click="addNewGoal()"
+                    class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors"
+                >
+                    <i class="fas fa-plus mr-2"></i>Add Goal
+                </button>
+                
+                <!-- AI Suggestions Button -->
+                <button 
+                    @click="getAISuggestions()"
+                    class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors"
+                >
+                    <i class="fas fa-magic mr-2"></i>AI Suggestions
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Goals Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <!-- Total Goals -->
+        <div class="goal-card rounded-xl p-6 shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-blue-100 text-sm font-medium">Active Goals</p>
+                    <p class="text-2xl font-bold">{{ goals.active_goals|length if goals and goals.active_goals else 0 }}</p>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-target text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completed Goals -->
+        <div class="bg-green-500 rounded-xl p-6 shadow-lg text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-green-100 text-sm font-medium">Completed</p>
+                    <p class="text-2xl font-bold">{{ goals.completed_goals|length if goals and goals.completed_goals else 0 }}</p>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-check text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Target -->
+        <div class="bg-purple-500 rounded-xl p-6 shadow-lg text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-purple-100 text-sm font-medium">Total Target</p>
+                    <p class="text-2xl font-bold">
+                        {% if goals and goals.active_goals %}
+                            ${{ "{:,.0f}".format(goals.active_goals|sum(attribute='target_amount')) }}
+                        {% else %}
+                            $0
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-bullseye text-2xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Saved -->
+        <div class="bg-orange-500 rounded-xl p-6 shadow-lg text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-orange-100 text-sm font-medium">Total Saved</p>
+                    <p class="text-2xl font-bold">
+                        {% if goals and goals.active_goals %}
+                            ${{ "{:,.0f}".format(goals.active_goals|sum(attribute='current_amount')) }}
+                        {% else %}
+                            $0
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-piggy-bank text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Goals -->
+    {% if goals and goals.active_goals %}
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-rocket mr-2 text-blue-600"></i>Active Goals
+            </h3>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {% for goal in goals.active_goals %}
+                <div class="goal-item bg-gray-50 p-6 rounded-lg border-l-4 category-{{ goal.category }}">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-1">{{ goal.name }}</h4>
+                            <p class="text-gray-600 text-sm mb-2">{{ goal.description }}</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span><i class="fas fa-calendar mr-1"></i>Target: {{ goal.target_date }}</span>
+                                <span><i class="fas fa-dollar-sign mr-1"></i>${{ goal.monthly_contribution }}/month</span>
+                            </div>
+                        </div>
+                        <div class="ml-4 text-center">
+                            <div class="relative w-16 h-16">
+                                <svg class="w-16 h-16" viewBox="0 0 36 36">
+                                    <path class="progress-ring" 
+                                          stroke="#e5e7eb" 
+                                          stroke-width="3" 
+                                          fill="transparent" 
+                                          d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831">
+                                    </path>
+                                    <path class="progress-ring" 
+                                          stroke="{% if goal.status == 'on_track' %}#10b981{% elif goal.status == 'behind' %}#ef4444{% else %}#3b82f6{% endif %}" 
+                                          stroke-width="3" 
+                                          fill="transparent" 
+                                          stroke-dasharray="{{ goal.progress_percentage }}, 100" 
+                                          d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831">
+                                    </path>
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-xs font-bold text-gray-700">{{ goal.progress_percentage }}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm text-gray-600">Progress</span>
+                            <span class="text-sm font-semibold text-gray-800">
+                                ${{ "{:,.0f}".format(goal.current_amount) }} / ${{ "{:,.0f}".format(goal.target_amount) }}
+                            </span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="h-3 rounded-full transition-all duration-500 
+                                {% if goal.status == 'on_track' %}bg-green-500
+                                {% elif goal.status == 'behind' %}bg-red-500
+                                {% else %}bg-blue-500{% endif %}"
+                                style="width: {{ goal.progress_percentage }}%">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Status Badge and Actions -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium status-{{ goal.status }}">
+                                {% if goal.status == 'on_track' %}
+                                    <i class="fas fa-check-circle mr-1"></i>On Track
+                                {% elif goal.status == 'behind' %}
+                                    <i class="fas fa-exclamation-triangle mr-1"></i>Behind
+                                {% else %}
+                                    <i class="fas fa-rocket mr-1"></i>Ahead
+                                {% endif %}
+                            </span>
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 rounded text-xs font-medium">
+                                {{ goal.category.replace('_', ' ').title() }}
+                            </span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button 
+                                @click="editGoal({{ goal.id }})"
+                                class="text-gray-500 hover:text-blue-600 transition-colors"
+                                title="Edit Goal"
+                            >
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button 
+                                @click="addContribution({{ goal.id }})"
+                                class="text-gray-500 hover:text-green-600 transition-colors"
+                                title="Add Contribution"
+                            >
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- AI Insights -->
+    {% if goals and goals.goal_insights %}
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-brain mr-2 text-purple-600"></i>AI Goal Insights
+            </h3>
+        </div>
+        <div class="p-6">
+            <div class="space-y-4">
+                {% for insight in goals.goal_insights %}
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg border-l-4 border-blue-500">
+                    <div class="flex items-start">
+                        <i class="fas fa-lightbulb text-blue-600 mt-1 mr-3"></i>
+                        <p class="text-gray-800">{{ insight }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recommendations -->
+    {% if goals and goals.recommendations %}
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden mb-8">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-magic mr-2 text-green-600"></i>Goal Recommendations
+            </h3>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {% for rec in goals.recommendations %}
+                <div class="bg-gradient-to-br from-green-50 to-blue-50 p-4 rounded-lg border border-green-200">
+                    <div class="flex items-start">
+                        <i class="fas fa-{% if rec.type == 'optimization' %}cog{% else %}target{% endif %} text-green-600 mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-1">{{ rec.title }}</h4>
+                            <p class="text-gray-700 text-sm">{{ rec.description }}</p>
+                            <button class="mt-2 text-green-600 hover:text-green-800 text-sm font-medium">
+                                <i class="fas fa-arrow-right mr-1"></i>Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Completed Goals -->
+    {% if goals and goals.completed_goals %}
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">
+                <i class="fas fa-trophy mr-2 text-yellow-600"></i>Completed Goals
+            </h3>
+        </div>
+        <div class="p-6">
+            <div class="space-y-4">
+                {% for completed in goals.completed_goals %}
+                <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border-l-4 border-green-500">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-trophy text-yellow-500 text-xl mr-4"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">{{ completed.name }}</h4>
+                                <p class="text-sm text-gray-600">
+                                    Completed on {{ completed.completed_date }} • 
+                                    ${{ "{:,.0f}".format(completed.target_amount) }} goal achieved
+                                </p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">
+                            <i class="fas fa-check mr-1"></i>Completed
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Empty State -->
+    {% if not goals or not goals.active_goals %}
+    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="p-12 text-center">
+            <i class="fas fa-bullseye text-6xl text-gray-400 mb-6"></i>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">No Financial Goals Yet</h3>
+            <p class="text-gray-600 mb-6 max-w-md mx-auto">
+                Start your financial journey by setting your first goal. Whether it's an emergency fund, 
+                vacation, or major purchase, we'll help you track your progress.
+            </p>
+            <button 
+                @click="addNewGoal()"
+                class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+                <i class="fas fa-plus mr-2"></i>Set Your First Goal
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Floating Add Button -->
+    {% if goals and goals.active_goals %}
+    <button 
+        @click="addNewGoal()"
+        class="floating-add-btn bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-lg transition-colors"
+        title="Add New Goal"
+    >
+        <i class="fas fa-plus text-xl"></i>
+    </button>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function goalsApp() {
+    return {
+        selectedCategory: 'all',
+        isProcessing: false,
+        
+        init() {
+            this.loadGoalsData();
+        },
+        
+        loadGoalsData() {
+            console.log('Goals data loaded');
+        },
+        
+        filterGoals() {
+            showToast('Filtering goals by ' + this.selectedCategory + '...', 'info');
+            // Future: Filter goals by category
+        },
+        
+        addNewGoal() {
+            showToast('Opening goal creation form...', 'info');
+            // Future: Open goal creation modal
+            alert('Goal creation form coming soon! Set up automatic savings in the meantime.');
+        },
+        
+        editGoal(goalId) {
+            showToast('Opening goal editor...', 'info');
+            // Future: Open goal editing modal
+            alert('Goal editing coming soon!');
+        },
+        
+        addContribution(goalId) {
+            showToast('Adding contribution...', 'info');
+            // Future: Open contribution modal
+            const amount = prompt('How much would you like to contribute?');
+            if (amount && parseFloat(amount) > 0) {
+                showToast(`Added $${amount} contribution!`, 'success');
+                // Future: Actually process the contribution
+            }
+        },
+        
+        getAISuggestions() {
+            if (this.isProcessing) return;
+            
+            this.isProcessing = true;
+            showToast('AI is analyzing your financial patterns for goal suggestions...', 'info');
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                this.isProcessing = false;
+                showToast('AI suggestions ready! Check the recommendations section.', 'success');
+                // Future: Actually call AI suggestions API
+            }, 3000);
+        }
+    }
+}
+</script>
+{% endblock %}

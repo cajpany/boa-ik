@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - AI Banking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+        <!-- Header -->
+        <div class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <h1 class="text-xl font-semibold text-gray-900">Transaction History</h1>
+                        {% if ai_powered %}
+                        <span class="ml-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                            🤖 AI Enhanced
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Welcome, {{ user.username }}</span>
+                        <a href="/logout" class="text-sm text-blue-600 hover:text-blue-800">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            {% if ai_powered and categorized_transactions %}
+            <!-- AI-Categorized Transactions -->
+            <div class="bg-white rounded-lg shadow mb-6">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-medium text-gray-900 flex items-center">
+                        🤖 AI-Categorized Transactions 
+                        <span class="ml-2 text-sm text-green-600">({{ categorized_transactions|length }} analyzed)</span>
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">Smart categorization powered by Gemini AI</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">AI Category</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            {% for transaction in categorized_transactions %}
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    {{ transaction.date if transaction.date else 'Recent' }}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-900">
+                                    {{ transaction.description or transaction.merchant or 'Transaction' }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                                        {% if transaction.category == 'Food & Dining' %}bg-red-100 text-red-800
+                                        {% elif transaction.category == 'Groceries' %}bg-green-100 text-green-800
+                                        {% elif transaction.category == 'Transportation' %}bg-blue-100 text-blue-800
+                                        {% elif transaction.category == 'Shopping' %}bg-purple-100 text-purple-800
+                                        {% elif transaction.category == 'Utilities' %}bg-orange-100 text-orange-800
+                                        {% else %}bg-gray-100 text-gray-800
+                                        {% endif %}">
+                                        {{ transaction.category or 'Other' }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium 
+                                    {% if (transaction.amount or 0) < 0 %}text-red-600{% else %}text-green-600{% endif %}">
+                                    ${{ "{:.2f}".format(abs(transaction.amount or 0)) }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if transactions %}
+            <!-- Raw Transaction Data -->
+            <div class="bg-white rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-medium text-gray-900">Raw Transaction Data</h2>
+                    <p class="text-sm text-gray-500 mt-1">Direct from Bank of Anthos API</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Timestamp</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            {% for transaction in transactions %}
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    {{ transaction.timestamp if transaction.timestamp else 'N/A' }}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-900">
+                                    {{ transaction.description or transaction.accountid or 'Bank Transaction' }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                                    {{ transaction.type or 'Unknown' }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium text-gray-900">
+                                    ${{ "{:.2f}".format(transaction.amount or 0) }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% else %}
+            <!-- No Transactions Message -->
+            <div class="bg-white rounded-lg shadow p-8 text-center">
+                <div class="mx-auto h-12 w-12 text-gray-400">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                </div>
+                <h3 class="mt-4 text-lg font-medium text-gray-900">No Transaction Data Available</h3>
+                <p class="mt-2 text-sm text-gray-500">
+                    Transaction history is not currently available through the MCP API. 
+                    For complete transaction history, please use the full Bank of Anthos interface.
+                </p>
+                <div class="mt-6">
+                    <a href="http://34.44.90.53" target="_blank" 
+                       class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+                        View Full Banking Interface
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Navigation -->
+            <div class="mt-8 text-center">
+                <div class="space-x-4">
+                    <a href="/dashboard" 
+                       class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+                        Back to Dashboard
+                    </a>
+                    <a href="/accounts" 
+                       class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                        View Accounts
+                    </a>
+                    <a href="/ai-agents" 
+                       class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                        AI Analysis
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-500">
+                    Last updated: {{ last_updated }}
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

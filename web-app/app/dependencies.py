@@ -8,7 +8,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 from app.clients.mcp_client import MCPClient, get_mcp_client
 from app.clients.ai_client import AIClient, get_ai_client
-from app.auth.session import get_current_user
+from app.routes.auth import get_current_user
 from app.schemas.auth import User
 
 # Security schemes

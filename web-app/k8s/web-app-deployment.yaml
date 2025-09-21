@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
       - name: web-app
-        image: us-central1-docker.pkg.dev/PROJECT_ID/gke-hackathon-repo/ai-banking-web-app:latest
+        image: us-central1-docker.pkg.dev/gke-hackathon-boa/gke-hackathon-repo/ai-banking-web-app:live-data-v3
         ports:
         - containerPort: 8000
           name: http
