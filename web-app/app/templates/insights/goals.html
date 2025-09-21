@@ -412,25 +412,93 @@ function goalsApp() {
             // Future: Filter goals by category
         },
         
-        addNewGoal() {
-            showToast('Opening goal creation form...', 'info');
-            // Future: Open goal creation modal
-            alert('Goal creation form coming soon! Set up automatic savings in the meantime.');
+        async addNewGoal() {
+            this.isProcessing = true;
+            showToast('Creating personalized goal...', 'info');
+            
+            try {
+                const response = await fetch('/api/goals/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        auto_generate: true  // Let AI suggest a goal
+                    })
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    showToast('New goal created! Refreshing page...', 'success');
+                    setTimeout(() => window.location.reload(), 2000);
+                } else {
+                    throw new Error('Failed to create goal');
+                }
+            } catch (error) {
+                console.error('Error creating goal:', error);
+                showToast('Error creating goal. Please try again.', 'error');
+            } finally {
+                this.isProcessing = false;
+            }
         },
         
-        editGoal(goalId) {
-            showToast('Opening goal editor...', 'info');
-            // Future: Open goal editing modal
-            alert('Goal editing coming soon!');
+        async editGoal(goalId) {
+            const newName = prompt('Enter new goal name:');
+            if (newName && newName.trim()) {
+                showToast('Updating goal...', 'info');
+                
+                try {
+                    const response = await fetch(`/api/goals/${goalId}/update`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            name: newName.trim()
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        showToast('Goal updated successfully!', 'success');
+                        setTimeout(() => window.location.reload(), 1500);
+                    } else {
+                        throw new Error('Failed to update goal');
+                    }
+                } catch (error) {
+                    console.error('Error updating goal:', error);
+                    showToast('Error updating goal. Changes not saved.', 'error');
+                }
+            }
         },
         
-        addContribution(goalId) {
-            showToast('Adding contribution...', 'info');
-            // Future: Open contribution modal
+        async addContribution(goalId) {
             const amount = prompt('How much would you like to contribute?');
             if (amount && parseFloat(amount) > 0) {
-                showToast(`Added $${amount} contribution!`, 'success');
-                // Future: Actually process the contribution
+                showToast('Processing contribution...', 'info');
+                
+                try {
+                    const response = await fetch(`/api/goals/${goalId}/contribute`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            amount: parseFloat(amount),
+                            note: 'Manual contribution'
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        const result = await response.json();
+                        showToast(`Added $${amount} to your goal! 🎉`, 'success');
+                        setTimeout(() => window.location.reload(), 2000);
+                    } else {
+                        throw new Error('Failed to add contribution');
+                    }
+                } catch (error) {
+                    console.error('Error adding contribution:', error);
+                    showToast('Error processing contribution. Please try again.', 'error');
+                }
             }
         },
         

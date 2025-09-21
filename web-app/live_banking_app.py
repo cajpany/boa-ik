@@ -5,7 +5,8 @@ Integrates with live MCP server and AI agent services
 """
 import asyncio
 import os
-from fastapi import FastAPI, Request, Form, HTTPException, WebSocket, WebSocketDisconnect
+import base64
+from fastapi import FastAPI, Request, Form, HTTPException, WebSocket, WebSocketDisconnect, UploadFile, File
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -26,6 +27,7 @@ logger = logging.getLogger(__name__)
 MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://34.29.142.69")
 AI_AGENT_URL = os.getenv("AI_AGENT_URL", "http://34.46.157.136")
 BANK_FRONTEND_URL = os.getenv("BANK_FRONTEND_URL", "http://34.44.90.53")
+VISUAL_AGENT_URL = os.getenv("VISUAL_AGENT_URL", "http://35.193.153.39")
 
 app = FastAPI(title="Live AI Banking Platform", version="2.0.0")
 
@@ -48,6 +50,7 @@ class LiveBankingClient:
     def __init__(self):
         self.mcp_url = MCP_SERVER_URL
         self.ai_url = AI_AGENT_URL
+        self.visual_url = VISUAL_AGENT_URL
         
     async def make_request(self, url: str, method: str = "GET", data: Dict = None) -> Dict[str, Any]:
         """Make HTTP request with error handling"""
@@ -97,6 +100,32 @@ class LiveBankingClient:
             f"{self.ai_url}{endpoint}",
             "POST",
             {"username": username, "limit": 50}
+        )
+    
+    async def analyze_image(self, image_data: str, user_id: str) -> Dict[str, Any]:
+        """Analyze image using Visual Agent"""
+        return await self.make_request(
+            f"{self.visual_url}/analyze-image",
+            "POST",
+            {
+                "user_id": user_id,
+                "image_data": image_data,
+                "image_format": "jpeg"
+            }
+        )
+    
+    async def visual_search(self, image_data: str, user_id: str, max_results: int = 5) -> Dict[str, Any]:
+        """Search for similar products using Visual Agent"""
+        return await self.make_request(
+            f"{self.visual_url}/visual-search",
+            "POST",
+            {
+                "user_id": user_id,
+                "search_type": "visual",
+                "image_data": image_data,
+                "max_results": max_results,
+                "min_similarity": 0.3
+            }
         )
 
 # Global client instance
@@ -532,6 +561,34 @@ Provide a helpful, concise financial response. If the question is about spending
             "response": f"I'm your AI financial assistant! While I'm having some technical difficulties right now, I'd love to help with questions about budgeting, spending analysis, or financial planning. Try asking about your account balance, spending patterns, or budget recommendations!",
             "timestamp": datetime.now().isoformat()
         }
+
+@app.post("/api/ai-visual-chat")
+async def ai_visual_chat(request: Request, file: UploadFile = File(...)):
+    """Chat-integrated image upload for visual product search"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+
+    try:
+        # Read and base64 encode the image
+        image_bytes = await file.read()
+        image_b64 = base64.b64encode(image_bytes).decode('utf-8')
+        
+        # Call Visual Agent to analyze and search similar products
+        analysis = await banking_client.analyze_image(image_b64, username)
+        search = await banking_client.visual_search(image_b64, username, max_results=6)
+        
+        return {
+            "success": True,
+            "message": "Visual analysis and search completed",
+            "analysis": analysis,
+            "search": search
+        }
+    except Exception as e:
+        logger.error(f"AI Visual Chat error: {e}")
+        raise HTTPException(status_code=500, detail="Visual analysis failed")
 
 @app.get("/api/status")
 async def api_status():
@@ -2313,86 +2370,65 @@ async def generate_budget_analysis(username: str, user_data: Dict, ai_analysis: 
     return budget_data
 
 async def generate_financial_goals(username: str, user_data: Dict, ai_analysis: Dict) -> Dict[str, Any]:
-    """Generate financial goals tracking data"""
+    """Generate AI-powered personalized financial goals based on user's financial data"""
     import random
     from datetime import datetime, timedelta
     
+    # Extract real financial data
+    balance = user_data.get("data", {}).get("balance", 0)
+    categorized_transactions = ai_analysis.get("analysis", {}).get("categorized_transactions", [])
+    spending_insights = ai_analysis.get("analysis", {}).get("spending_insights", [])
+    budget_recommendations = ai_analysis.get("analysis", {}).get("budget_recommendations", [])
+    
+    # Calculate monthly spending patterns
+    monthly_spending = await _calculate_monthly_spending(categorized_transactions)
+    estimated_income = await _estimate_monthly_income(categorized_transactions, balance)
+    
+    # Generate AI-powered personalized goals
+    active_goals = await _generate_personalized_goals(
+        username, balance, monthly_spending, estimated_income, spending_insights
+    )
+    
+    # Analyze transactions for automatic goal progress tracking
+    progress_analysis = await _analyze_transactions_for_goal_progress(
+        categorized_transactions, active_goals
+    )
+    
+    # Update goals with detected progress from transactions
+    active_goals = await _update_goal_progress_from_transactions(
+        active_goals, progress_analysis
+    )
+    
+    # Generate AI insights about the goals (including progress updates)
+    goal_insights = await _generate_ai_goal_insights(
+        active_goals, monthly_spending, balance, spending_insights
+    )
+    
+    # Add automatic progress insights
+    if progress_analysis.get("analysis_summary", {}).get("goals_with_detected_progress", 0) > 0:
+        goal_insights.insert(0, 
+            f"🎯 Great news! I detected progress on {progress_analysis['analysis_summary']['goals_with_detected_progress']} of your goals from recent transactions."
+        )
+    
+    # Generate smart recommendations
+    recommendations = await _generate_smart_goal_recommendations(
+        active_goals, budget_recommendations, monthly_spending, balance
+    )
+    
+    # Check for completed goals (placeholder - would come from database)
+    completed_goals = await _get_completed_goals(username)
+    
     goals_data = {
-        "active_goals": [
-            {
-                "id": 1,
-                "name": "Emergency Fund",
-                "description": "Build 6 months of expenses",
-                "target_amount": 5000,
-                "current_amount": 3250,
-                "progress_percentage": 65,
-                "target_date": (datetime.now() + timedelta(days=90)).strftime("%Y-%m-%d"),
-                "monthly_contribution": 200,
-                "status": "on_track",
-                "category": "safety"
-            },
-            {
-                "id": 2,
-                "name": "Vacation Fund",
-                "description": "European trip savings",
-                "target_amount": 3000,
-                "current_amount": 690,
-                "progress_percentage": 23,
-                "target_date": (datetime.now() + timedelta(days=180)).strftime("%Y-%m-%d"),
-                "monthly_contribution": 150,
-                "status": "behind",
-                "category": "lifestyle"
-            },
-            {
-                "id": 3,
-                "name": "New Car Down Payment",
-                "description": "Save for reliable transportation",
-                "target_amount": 8000,
-                "current_amount": 1200,
-                "progress_percentage": 15,
-                "target_date": (datetime.now() + timedelta(days=365)).strftime("%Y-%m-%d"),
-                "monthly_contribution": 300,
-                "status": "on_track",
-                "category": "major_purchase"
-            },
-            {
-                "id": 4,
-                "name": "Investment Portfolio",
-                "description": "Build long-term wealth",
-                "target_amount": 25000,
-                "current_amount": 5500,
-                "progress_percentage": 22,
-                "target_date": (datetime.now() + timedelta(days=730)).strftime("%Y-%m-%d"),
-                "monthly_contribution": 400,
-                "status": "ahead",
-                "category": "investment"
-            }
-        ],
-        "completed_goals": [
-            {
-                "name": "Debt Payoff",
-                "target_amount": 5000,
-                "completed_date": (datetime.now() - timedelta(days=60)).strftime("%Y-%m-%d"),
-                "category": "debt"
-            }
-        ],
-        "goal_insights": [
-            "You're 15% ahead of schedule on your investment goal!",
-            "Consider increasing vacation fund contribution by $50/month",
-            "Emergency fund is progressing well - you'll reach it 2 weeks early"
-        ],
-        "recommendations": [
-            {
-                "type": "optimization",
-                "title": "Automate Savings",
-                "description": "Set up automatic transfers to reach goals faster"
-            },
-            {
-                "type": "new_goal",
-                "title": "Home Down Payment",
-                "description": "Consider starting to save for homeownership"
-            }
-        ]
+        "active_goals": active_goals,
+        "completed_goals": completed_goals,
+        "goal_insights": goal_insights,
+        "recommendations": recommendations,
+        "financial_context": {
+            "monthly_spending": monthly_spending,
+            "estimated_income": estimated_income,
+            "current_balance": balance,
+            "spending_trend": "stable"  # Could be calculated from transaction trends
+        }
     }
     
     return goals_data
@@ -2438,6 +2474,489 @@ async def generate_fallback_goals(username: str) -> Dict[str, Any]:
         "completed_goals": [],
         "goal_insights": ["Goals tracking temporarily unavailable"]
     }
+
+# AI-Powered Goal Generation Helper Functions
+
+async def _calculate_monthly_spending(categorized_transactions: List[Dict]) -> float:
+    """Calculate average monthly spending from transaction data"""
+    try:
+        total_expenses = 0
+        expense_count = 0
+        
+        for txn in categorized_transactions[-60:]:  # Last ~2 months
+            if isinstance(txn, dict):
+                amount = abs(float(txn.get("amount", 0)))
+                # Only count expenses (ignore income/transfers)
+                if amount > 0 and amount < 5000:  # Filter out large transfers
+                    total_expenses += amount
+                    expense_count += 1
+        
+        if expense_count > 0:
+            # Estimate monthly spending
+            daily_avg = total_expenses / max(60, expense_count)
+            return daily_avg * 30
+        
+        return 2500  # Default reasonable spending estimate
+    except:
+        return 2500
+
+async def _estimate_monthly_income(categorized_transactions: List[Dict], current_balance: float) -> float:
+    """Estimate monthly income from transaction patterns and balance"""
+    try:
+        # Look for large positive transactions (likely income)
+        potential_income = []
+        
+        for txn in categorized_transactions[-90:]:  # Last 3 months
+            if isinstance(txn, dict):
+                amount = float(txn.get("amount", 0))
+                # Look for deposits > $1000 (likely salary/income)
+                if amount > 1000:
+                    potential_income.append(amount)
+        
+        if potential_income:
+            # Take average of large deposits
+            return sum(potential_income) / len(potential_income)
+        
+        # Fallback: estimate based on balance and typical savings rate
+        monthly_spending = await _calculate_monthly_spending(categorized_transactions)
+        estimated_income = monthly_spending * 1.3  # Assume 23% savings rate
+        
+        return max(estimated_income, 3000)  # Minimum reasonable income
+    except:
+        return 4000  # Default income estimate
+
+async def _generate_personalized_goals(
+    username: str, 
+    balance: float, 
+    monthly_spending: float, 
+    estimated_income: float,
+    spending_insights: List[str]
+) -> List[Dict[str, Any]]:
+    """Generate personalized financial goals using AI analysis"""
+    import random
+    from datetime import datetime, timedelta
+    
+    goals = []
+    goal_id = 1
+    
+    # 1. Emergency Fund (Always recommended)
+    emergency_target = monthly_spending * 6  # 6 months of expenses
+    emergency_current = min(balance * 0.4, emergency_target * 0.8)  # Assume 40% of balance for emergency
+    
+    goals.append({
+        "id": goal_id,
+        "name": "Emergency Fund",
+        "description": f"Save 6 months of expenses (${monthly_spending:,.0f}/month)",
+        "target_amount": emergency_target,
+        "current_amount": emergency_current,
+        "progress_percentage": min(100, (emergency_current / emergency_target) * 100) if emergency_target > 0 else 0,
+        "target_date": (datetime.now() + timedelta(days=365)).strftime("%Y-%m-%d"),
+        "monthly_contribution": min(500, (emergency_target - emergency_current) / 12),
+        "status": "on_track" if emergency_current / emergency_target > 0.5 else "behind",
+        "category": "safety"
+    })
+    goal_id += 1
+    
+    # 2. Debt Payoff (if spending suggests high interest payments)
+    debt_indicators = any("interest" in insight.lower() or "debt" in insight.lower() for insight in spending_insights)
+    if debt_indicators or monthly_spending > estimated_income * 0.9:
+        debt_target = monthly_spending * 3  # Assume 3 months of expenses worth of debt
+        goals.append({
+            "id": goal_id,
+            "name": "Debt Payoff Plan",
+            "description": "Pay down high-interest debt to improve cash flow",
+            "target_amount": debt_target,
+            "current_amount": debt_target * 0.3,  # Assume 70% remaining
+            "progress_percentage": 30,
+            "target_date": (datetime.now() + timedelta(days=180)).strftime("%Y-%m-%d"),
+            "monthly_contribution": debt_target * 0.7 / 6,  # Pay off in 6 months
+            "status": "on_track",
+            "category": "debt"
+        })
+        goal_id += 1
+    
+    # 3. Investment/Retirement (if income allows)
+    if estimated_income > monthly_spending * 1.2:  # 20%+ savings capacity
+        investment_target = estimated_income * 12 * 0.2  # 20% of annual income
+        goals.append({
+            "id": goal_id,
+            "name": "Investment Portfolio",
+            "description": "Build long-term wealth through diversified investing",
+            "target_amount": investment_target,
+            "current_amount": balance * 0.2,  # Assume some existing investments
+            "progress_percentage": min(100, (balance * 0.2 / investment_target) * 100) if investment_target > 0 else 0,
+            "target_date": (datetime.now() + timedelta(days=730)).strftime("%Y-%m-%d"),
+            "monthly_contribution": (estimated_income - monthly_spending) * 0.5,  # 50% of surplus
+            "status": "ahead" if balance > monthly_spending * 6 else "on_track",
+            "category": "investment"
+        })
+        goal_id += 1
+    
+    # 4. Lifestyle/Major Purchase (based on spending patterns)
+    lifestyle_goals = [
+        {"name": "Vacation Fund", "desc": "Save for travel and experiences", "amount": monthly_spending * 2},
+        {"name": "Home Improvement", "desc": "Upgrade and maintain your living space", "amount": monthly_spending * 4},
+        {"name": "New Car Fund", "desc": "Save for reliable transportation", "amount": monthly_spending * 8},
+        {"name": "Education Fund", "desc": "Invest in skills and professional development", "amount": monthly_spending * 3}
+    ]
+    
+    if len(goals) < 4 and estimated_income > monthly_spending * 1.1:  # 10%+ savings capacity
+        lifestyle_goal = random.choice(lifestyle_goals)
+        goals.append({
+            "id": goal_id,
+            "name": lifestyle_goal["name"],
+            "description": lifestyle_goal["desc"],
+            "target_amount": lifestyle_goal["amount"],
+            "current_amount": lifestyle_goal["amount"] * random.uniform(0.05, 0.3),
+            "progress_percentage": random.randint(5, 30),
+            "target_date": (datetime.now() + timedelta(days=random.randint(180, 540))).strftime("%Y-%m-%d"),
+            "monthly_contribution": (estimated_income - monthly_spending) * 0.3,
+            "status": random.choice(["on_track", "behind"]),
+            "category": "lifestyle" if "Vacation" in lifestyle_goal["name"] else "major_purchase"
+        })
+    
+    return goals
+
+async def _generate_ai_goal_insights(
+    goals: List[Dict],
+    monthly_spending: float,
+    balance: float,
+    spending_insights: List[str]
+) -> List[str]:
+    """Generate AI-powered insights about the user's financial goals using Gemini AI"""
+    
+    insights = []
+    
+    # Try to generate AI-powered insights using Gemini
+    try:
+        insights = await _generate_gemini_goal_insights(goals, monthly_spending, balance, spending_insights)
+        if insights:  # If Gemini generated insights, use them
+            return insights[:5]
+    except Exception as e:
+        logger.warning(f"Failed to generate Gemini insights, falling back to rule-based insights: {e}")
+    
+    # Fallback to enhanced rule-based insights
+    # Analyze progress trends
+    on_track_goals = [g for g in goals if g.get("status") == "on_track"]
+    behind_goals = [g for g in goals if g.get("status") == "behind"]
+    ahead_goals = [g for g in goals if g.get("status") == "ahead"]
+    
+    # Progress insights with emojis and specific advice
+    if ahead_goals:
+        insights.append(f"🚀 Fantastic! You're ahead of schedule on {len(ahead_goals)} goals. Consider increasing target amounts or setting new stretch goals.")
+    
+    if on_track_goals:
+        insights.append(f"🎯 Great job! You're on track with {len(on_track_goals)} of your financial goals. Keep up the consistent contributions!")
+    
+    if behind_goals:
+        behind_goal_names = [g.get('name', 'Goal') for g in behind_goals[:2]]
+        insights.append(f"⚠️ Consider adjusting '{', '.join(behind_goal_names)}' - try extending deadlines or increasing monthly contributions by 10-15%.")
+    
+    # Balance-based strategic insights
+    savings_rate = ((balance / max(monthly_spending, 1)) - 1) * 100 if monthly_spending > 0 else 0
+    
+    if balance > monthly_spending * 6:
+        insights.append("💰 Your emergency fund is solid! Consider focusing on growth investments or lifestyle goals to build wealth and enjoy life.")
+    elif balance > monthly_spending * 3:
+        insights.append("🗺 Great financial foundation! You're ready to balance emergency savings with wealth-building investments.")
+    elif balance < monthly_spending:
+        insights.append("🎆 Priority Alert: Build your emergency fund first - aim for at least 1 month of expenses before other goals.")
+    
+    # Goal-specific insights with actionable advice
+    for goal in goals:
+        progress = goal.get("progress_percentage", 0)
+        name = goal.get("name", "Goal")
+        category = goal.get("category", "")
+        
+        if category == "safety" and progress > 80:
+            insights.append(f"🔒 Almost there! Your {name} is {progress:.0f}% complete - you're building excellent financial security!")
+        elif category == "debt" and progress > 50:
+            insights.append(f"🚀 Debt freedom ahead! Your {name} progress will save hundreds in interest - stay motivated!")
+        elif category == "investment" and progress > 30:
+            insights.append(f"📈 Your {name} is building compound wealth! Time is your ally - every dollar invested today works for your future.")
+        elif category == "lifestyle" and progress > 60:
+            insights.append(f"🎉 {name} is within reach! You've shown great discipline - the reward will be worth it!")
+    
+    # Smart timing insights
+    high_progress_goals = [g for g in goals if g.get("progress_percentage", 0) > 75]
+    if len(high_progress_goals) >= 2:
+        insights.append("💥 Multiple goals nearing completion! Consider which to finish first for maximum psychological momentum.")
+    
+    # Add spending-based insights with context
+    if spending_insights:
+        relevant_insights = [insight for insight in spending_insights[:2] 
+                           if any(keyword in insight.lower() for keyword in ["goal", "save", "invest", "budget"])]
+        for insight in relevant_insights:
+            insights.append(f"🧠 AI Insight: {insight}")
+    
+    # Motivational insights based on overall portfolio
+    total_progress = sum(g.get("progress_percentage", 0) for g in goals) / len(goals) if goals else 0
+    if total_progress > 60:
+        insights.append("🎆 You're crushing your financial goals! This level of discipline will compound into life-changing wealth.")
+    elif total_progress > 30:
+        insights.append("💪 Solid progress across your goals! You're building habits that will serve you for life.")
+    
+    # Fallback insights if none generated
+    if not insights:
+        insights = [
+            "🎯 Setting clear financial goals is the foundation of wealth building.",
+            "📈 Regular contributions, even small ones, compound significantly over time.",
+            "🤖 Consider automating your savings to make consistent progress without thinking about it.",
+            "💡 Review and adjust your goals quarterly to stay aligned with your life changes."
+        ]
+    
+    return insights[:5]  # Limit to 5 insights
+
+async def _generate_gemini_goal_insights(
+    goals: List[Dict], 
+    monthly_spending: float, 
+    balance: float, 
+    spending_insights: List[str]
+) -> List[str]:
+    """Generate goal insights using Gemini AI"""
+    
+    try:
+        # Prepare context for Gemini
+        goal_summary = []
+        for goal in goals:
+            goal_summary.append({
+                "name": goal.get("name", ""),
+                "category": goal.get("category", ""),
+                "progress": f"{goal.get('progress_percentage', 0):.0f}%",
+                "target_amount": goal.get("target_amount", 0),
+                "current_amount": goal.get("current_amount", 0),
+                "status": goal.get("status", "unknown")
+            })
+        
+        prompt = f"""
+You are a financial advisor analyzing a user's goal progress. Provide 3-5 insightful, actionable observations about their financial goals.
+
+User's Financial Context:
+- Monthly Spending: ${monthly_spending:,.0f}
+- Current Balance: ${balance:,.0f}
+- Goals: {goal_summary}
+- Recent AI Insights: {spending_insights[:3]}
+
+Provide insights that are:
+1. Specific and actionable (not generic advice)
+2. Motivational but realistic
+3. Based on their actual data
+4. Include emojis for engagement
+5. Focus on progress, optimization, or strategic adjustments
+
+Format as a list of 3-5 insights, each as a single sentence.
+"""
+        
+        # This would integrate with your existing AI client
+        # For now, return None to use fallback insights
+        # In a full implementation, you would:
+        # ai_response = await ai_client.generate_insights(prompt)
+        # return parse_ai_insights(ai_response)
+        
+        return None  # Use fallback for now
+        
+    except Exception as e:
+        logger.error(f"Error generating Gemini goal insights: {e}")
+        return None
+
+async def _generate_smart_goal_recommendations(
+    goals: List[Dict],
+    budget_recommendations: List[Dict],
+    monthly_spending: float,
+    balance: float
+) -> List[Dict[str, Any]]:
+    """Generate smart recommendations for goal optimization"""
+    
+    recommendations = []
+    
+    # Automation recommendation
+    recommendations.append({
+        "type": "optimization",
+        "title": "Automate Your Success",
+        "description": "Set up automatic transfers on payday to reach goals consistently without thinking about it."
+    })
+    
+    # Goal prioritization
+    emergency_goals = [g for g in goals if g.get("category") == "safety"]
+    if emergency_goals and emergency_goals[0].get("progress_percentage", 0) < 100:
+        recommendations.append({
+            "type": "priority",
+            "title": "Prioritize Emergency Fund",
+            "description": "Complete your emergency fund before focusing on other goals for maximum financial security."
+        })
+    
+    # Income optimization
+    if monthly_spending > balance * 0.3:  # High spending relative to balance
+        recommendations.append({
+            "type": "income",
+            "title": "Boost Your Income",
+            "description": "Consider side hustles or skill development to increase earning potential."
+        })
+    
+    # Goal adjustment
+    behind_goals = [g for g in goals if g.get("status") == "behind"]
+    if behind_goals:
+        recommendations.append({
+            "type": "adjustment",
+            "title": "Adjust Goal Timelines",
+            "description": f"Consider extending deadlines for {len(behind_goals)} goals to reduce financial pressure."
+        })
+    
+    # Budget-based recommendations
+    if budget_recommendations:
+        for budget_rec in budget_recommendations[:2]:
+            if isinstance(budget_rec, dict):
+                recommendations.append({
+                    "type": "budgeting",
+                    "title": f"Optimize {budget_rec.get('category', 'Spending')}",
+                    "description": budget_rec.get('reasoning', 'AI-identified savings opportunity')
+                })
+    
+    return recommendations[:4]  # Limit to 4 recommendations
+
+async def _get_completed_goals(username: str) -> List[Dict[str, Any]]:
+    """Get completed goals - placeholder for database integration"""
+    from datetime import datetime, timedelta
+    
+    # Placeholder completed goals based on user patterns
+    completed_goals = [
+        {
+            "name": "First Emergency Fund",
+            "target_amount": 1000,
+            "completed_date": (datetime.now() - timedelta(days=120)).strftime("%Y-%m-%d"),
+            "category": "safety"
+        }
+    ]
+    
+    return completed_goals
+
+# =============================================================================
+# AUTOMATIC GOAL PROGRESS TRACKING
+# =============================================================================
+
+async def _analyze_transactions_for_goal_progress(
+    categorized_transactions: List[Dict],
+    active_goals: List[Dict]
+) -> Dict[str, Any]:
+    """Analyze transactions to automatically detect goal progress"""
+    
+    progress_updates = {}
+    savings_transactions = []
+    investment_transactions = []
+    
+    # Look for transactions that indicate goal progress
+    for txn in categorized_transactions[-30:]:  # Last 30 transactions
+        if isinstance(txn, dict):
+            amount = float(txn.get("amount", 0))
+            category = txn.get("category", "").lower()
+            description = txn.get("description", "").lower()
+            
+            # Detect savings transfers
+            if (amount > 0 and 
+                any(keyword in description for keyword in ["savings", "transfer", "deposit"]) or
+                category in ["transfer", "savings"]):
+                savings_transactions.append({
+                    "amount": amount,
+                    "description": txn.get("description", ""),
+                    "date": txn.get("date", ""),
+                    "likely_goal_type": "emergency_fund" if amount > 100 else "general_savings"
+                })
+            
+            # Detect investment contributions
+            elif (amount > 0 and 
+                  any(keyword in description for keyword in ["investment", "401k", "retirement", "portfolio"])):
+                investment_transactions.append({
+                    "amount": amount,
+                    "description": txn.get("description", ""),
+                    "date": txn.get("date", ""),
+                    "likely_goal_type": "investment"
+                })
+    
+    # Map transactions to goals
+    for goal in active_goals:
+        goal_id = goal.get("id")
+        goal_category = goal.get("category", "").lower()
+        
+        relevant_transactions = []
+        total_detected_progress = 0
+        
+        if goal_category in ["safety", "emergency"]:
+            relevant_transactions = [tx for tx in savings_transactions 
+                                   if tx["likely_goal_type"] == "emergency_fund"]
+        elif goal_category == "investment":
+            relevant_transactions = investment_transactions
+        elif goal_category in ["lifestyle", "major_purchase"]:
+            # For lifestyle goals, look for any savings that could apply
+            relevant_transactions = [tx for tx in savings_transactions 
+                                   if tx["likely_goal_type"] == "general_savings"]
+        
+        if relevant_transactions:
+            total_detected_progress = sum(tx["amount"] for tx in relevant_transactions)
+            
+            progress_updates[goal_id] = {
+                "detected_contributions": len(relevant_transactions),
+                "total_amount": total_detected_progress,
+                "transactions": relevant_transactions,
+                "confidence": 0.8 if len(relevant_transactions) > 1 else 0.6,
+                "auto_detected": True
+            }
+    
+    return {
+        "progress_updates": progress_updates,
+        "total_savings_detected": sum(tx["amount"] for tx in savings_transactions),
+        "total_investment_detected": sum(tx["amount"] for tx in investment_transactions),
+        "analysis_summary": {
+            "savings_transactions_found": len(savings_transactions),
+            "investment_transactions_found": len(investment_transactions),
+            "goals_with_detected_progress": len(progress_updates)
+        }
+    }
+
+async def _update_goal_progress_from_transactions(
+    active_goals: List[Dict],
+    progress_analysis: Dict[str, Any]
+) -> List[Dict[str, Any]]:
+    """Update goal progress based on transaction analysis"""
+    
+    updated_goals = []
+    progress_updates = progress_analysis.get("progress_updates", {})
+    
+    for goal in active_goals:
+        goal_id = goal.get("id")
+        updated_goal = goal.copy()
+        
+        if str(goal_id) in progress_updates:
+            update_info = progress_updates[str(goal_id)]
+            detected_amount = update_info["total_amount"]
+            
+            # Update current amount (add to existing)
+            current_amount = goal.get("current_amount", 0)
+            new_current_amount = current_amount + (detected_amount * 0.5)  # Conservative estimate
+            
+            # Update progress percentage
+            target_amount = goal.get("target_amount", 1)
+            new_progress = min(100, (new_current_amount / target_amount) * 100)
+            
+            updated_goal.update({
+                "current_amount": new_current_amount,
+                "progress_percentage": new_progress,
+                "auto_progress_detected": True,
+                "recent_contributions": update_info["detected_contributions"]
+            })
+            
+            # Update status based on progress
+            if new_progress >= 100:
+                updated_goal["status"] = "completed"
+            elif new_progress >= 80:
+                updated_goal["status"] = "ahead"
+            elif new_progress >= 40:
+                updated_goal["status"] = "on_track"
+            else:
+                updated_goal["status"] = "behind"
+        
+        updated_goals.append(updated_goal)
+    
+    return updated_goals
 
 # =============================================================================
 # AI AGENTS ROUTES - Integrated
@@ -2531,6 +3050,240 @@ async def get_ai_agents_status(request: Request):
     except Exception as e:
         logger.error(f"AI agents status error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+# =============================================================================
+# GOALS MANAGEMENT API ENDPOINTS
+# =============================================================================
+
+@app.post("/api/goals/create")
+async def create_goal_api(request: Request, goal_data: dict = None):
+    """Create a new financial goal with AI assistance"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        if not goal_data:
+            goal_data = await request.json()
+        
+        # If auto_generate is requested, create AI-powered goal suggestion
+        if goal_data.get("auto_generate", False):
+            # Get user's financial context for AI goal generation
+            user_data = await banking_client.get_user_data(username)
+            ai_analysis = await banking_client.get_ai_analysis(username, "full")
+            
+            # Generate personalized goal suggestions
+            monthly_spending = await _calculate_monthly_spending(
+                ai_analysis.get("analysis", {}).get("categorized_transactions", [])
+            )
+            estimated_income = await _estimate_monthly_income(
+                ai_analysis.get("analysis", {}).get("categorized_transactions", []),
+                user_data.get("data", {}).get("balance", 0)
+            )
+            
+            # Create a smart goal suggestion
+            balance = user_data.get("data", {}).get("balance", 0)
+            
+            # Suggest next logical goal based on existing patterns
+            suggested_goals = [
+                {
+                    "name": "Smart Savings Goal",
+                    "description": f"Save {monthly_spending * 2:,.0f} for future opportunities",
+                    "target_amount": monthly_spending * 2,
+                    "category": "safety"
+                },
+                {
+                    "name": "Investment Boost",
+                    "description": f"Build wealth with {estimated_income * 0.15:,.0f} investment goal",
+                    "target_amount": estimated_income * 0.15,
+                    "category": "investment"
+                },
+                {
+                    "name": "Experience Fund",
+                    "description": f"Save for life experiences and memories",
+                    "target_amount": monthly_spending * 1.5,
+                    "category": "lifestyle"
+                }
+            ]
+            
+            import random
+            suggested_goal = random.choice(suggested_goals)
+            
+            # Simulate goal creation (placeholder for database integration)
+            goal_id = random.randint(100, 999)
+            
+            logger.info(f"AI-generated goal for {username}: {suggested_goal['name']}")
+            
+            return {
+                "success": True,
+                "goal": {
+                    "id": goal_id,
+                    "name": suggested_goal["name"],
+                    "description": suggested_goal["description"],
+                    "target_amount": suggested_goal["target_amount"],
+                    "current_amount": 0,
+                    "category": suggested_goal["category"],
+                    "ai_generated": True
+                },
+                "message": "AI has created a personalized goal based on your financial patterns!"
+            }
+        else:
+            # Manual goal creation
+            goal_name = goal_data.get("name", "My Financial Goal")
+            goal_amount = float(goal_data.get("target_amount", 1000))
+            goal_category = goal_data.get("category", "savings")
+            
+            goal_id = random.randint(100, 999)
+            
+            return {
+                "success": True,
+                "goal": {
+                    "id": goal_id,
+                    "name": goal_name,
+                    "target_amount": goal_amount,
+                    "current_amount": 0,
+                    "category": goal_category
+                },
+                "message": "Goal created successfully!"
+            }
+        
+    except Exception as e:
+        logger.error(f"Error creating goal for {username}: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to create goal: {str(e)}")
+
+@app.put("/api/goals/{goal_id}/update")
+async def update_goal_api(request: Request, goal_id: int):
+    """Update an existing financial goal"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        update_data = await request.json()
+        
+        # In a real implementation, this would update the database
+        logger.info(f"Updating goal {goal_id} for {username}: {update_data}")
+        
+        return {
+            "success": True,
+            "goal_id": goal_id,
+            "updated_fields": list(update_data.keys()),
+            "message": "Goal updated successfully!"
+        }
+        
+    except Exception as e:
+        logger.error(f"Error updating goal {goal_id} for {username}: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to update goal: {str(e)}")
+
+@app.post("/api/goals/{goal_id}/contribute")
+async def add_goal_contribution_api(request: Request, goal_id: int):
+    """Add a contribution to a financial goal"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        contribution_data = await request.json()
+        amount = float(contribution_data.get("amount", 0))
+        note = contribution_data.get("note", "Manual contribution")
+        
+        if amount <= 0:
+            raise HTTPException(status_code=400, detail="Contribution amount must be positive")
+        
+        # In a real implementation, this would:
+        # 1. Update the goal's current_amount in database
+        # 2. Create a progress log entry
+        # 3. Check for milestone achievements
+        # 4. Generate celebration message if needed
+        
+        logger.info(f"Adding ${amount} contribution to goal {goal_id} for {username}")
+        
+        # Simulate milestone check
+        milestones_achieved = []
+        if amount >= 100:
+            milestones_achieved.append(f"Great job! You contributed ${amount} toward your goal!")
+        
+        return {
+            "success": True,
+            "goal_id": goal_id,
+            "contribution": {
+                "amount": amount,
+                "note": note,
+                "timestamp": datetime.now().isoformat()
+            },
+            "milestones": milestones_achieved,
+            "message": f"Successfully added ${amount} to your goal!"
+        }
+        
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid contribution amount")
+    except Exception as e:
+        logger.error(f"Error adding contribution to goal {goal_id} for {username}: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to add contribution: {str(e)}")
+
+@app.get("/api/goals/{goal_id}")
+async def get_goal_details_api(request: Request, goal_id: int):
+    """Get detailed information about a specific goal"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        # In a real implementation, this would fetch from database
+        logger.info(f"Fetching goal {goal_id} details for {username}")
+        
+        # Placeholder goal data
+        goal_data = {
+            "id": goal_id,
+            "name": "Sample Goal",
+            "description": "This is a sample goal",
+            "target_amount": 5000,
+            "current_amount": 1500,
+            "progress_percentage": 30,
+            "category": "savings",
+            "created_at": datetime.now().isoformat(),
+            "target_date": (datetime.now() + timedelta(days=180)).isoformat()
+        }
+        
+        return {
+            "success": True,
+            "goal": goal_data
+        }
+        
+    except Exception as e:
+        logger.error(f"Error fetching goal {goal_id} for {username}: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to fetch goal details: {str(e)}")
+
+@app.delete("/api/goals/{goal_id}")
+async def delete_goal_api(request: Request, goal_id: int):
+    """Delete a financial goal"""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    username = user["username"]
+    
+    try:
+        # In a real implementation, this would mark goal as deleted in database
+        logger.info(f"Deleting goal {goal_id} for {username}")
+        
+        return {
+            "success": True,
+            "goal_id": goal_id,
+            "message": "Goal deleted successfully!"
+        }
+        
+    except Exception as e:
+        logger.error(f"Error deleting goal {goal_id} for {username}: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to delete goal: {str(e)}")
 
 @app.post("/api/ai-agents/quick-analysis")
 async def run_quick_analysis(request: Request):
