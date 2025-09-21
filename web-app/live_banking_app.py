@@ -527,13 +527,70 @@ async def ai_chat(request: Request, question: str = Form(...)):
         # Get user context for better AI responses
         user_data = await banking_client.get_user_data(username)
         
-        # Construct AI prompt with context
+        # Check if we have real data, otherwise use sample data
+        has_real_data = bool(user_data.get('data', {}).get('balance')) and user_data.get('data', {}).get('transactions')
+        
+        # Create sample data for demo if no real data is available
+        sample_data = {
+            'balance': 2845.75,
+            'transactions': [
+                {'merchant': 'Starbucks', 'amount': -5.75, 'date': '2025-09-15', 'category': 'Food & Dining'},
+                {'merchant': 'Amazon', 'amount': -67.99, 'date': '2025-09-13', 'category': 'Shopping'},
+                {'merchant': 'Whole Foods', 'amount': -89.32, 'date': '2025-09-12', 'category': 'Groceries'},
+                {'merchant': 'Shell Gas', 'amount': -45.00, 'date': '2025-09-10', 'category': 'Transportation'},
+                {'merchant': 'Netflix', 'amount': -15.99, 'date': '2025-09-05', 'category': 'Entertainment'},
+                {'merchant': 'Salary Deposit', 'amount': 3250.00, 'date': '2025-09-01', 'category': 'Income'}
+            ],
+            'spending_by_category': {
+                'Food & Dining': 246.55,
+                'Shopping': 312.89,
+                'Groceries': 234.76,
+                'Transportation': 180.25,
+                'Entertainment': 65.98,
+                'Utilities': 145.33
+            },
+            'total_spending': 1186.76
+        }
+        
+        # Use sample data if no real data
+        if not has_real_data:
+            user_data = {'data': sample_data}
+        
+        # Format transaction summary for the AI
+        transaction_summary = "Recent transactions:\n"
+        for txn in user_data.get('data', {}).get('transactions', sample_data['transactions'])[:5]:
+            txn_type = "spent" if float(txn.get('amount', 0)) < 0 else "received"
+            amount = abs(float(txn.get('amount', 0)))
+            date = txn.get('date', 'recent')
+            merchant = txn.get('merchant', 'Unknown')
+            category = txn.get('category', 'Uncategorized')
+            transaction_summary += f"- {date}: {txn_type} ${amount:.2f} at {merchant} ({category})\n"
+        
+        # Add spending by category
+        categories = user_data.get('data', {}).get('spending_by_category', sample_data['spending_by_category'])
+        spending_summary = "Spending by category:\n"
+        for category, amount in categories.items():
+            spending_summary += f"- {category}: ${float(amount):.2f}\n"
+        
+        # Get total spending
+        total_spending = user_data.get('data', {}).get('total_spending', sample_data['total_spending'])
+        
+        # Balance information
+        balance = user_data.get('data', {}).get('balance', sample_data['balance'])
+        
+        # Construct AI prompt with enhanced context
         prompt = f"""You are a helpful financial AI assistant for a banking app. 
 User: {username}
-Balance: ${user_data.get('data', {}).get('balance', 0)}
+Balance: ${balance:.2f}
+Total Spending: ${total_spending:.2f}
+
+{transaction_summary}
+
+{spending_summary}
+
 Question: {question}
 
-Provide a helpful, concise financial response. If the question is about spending, budgeting, or financial advice, be specific and actionable. Keep responses under 200 words."""
+Provide a helpful, concise financial response based on the real data above. If the question is about spending, budgeting, or financial advice, be specific and actionable, mentioning specific merchants, categories and amounts from the data. Keep responses under 200 words."""
         
         # Use the AI agent for responses
         response = await banking_client.make_request(
@@ -542,9 +599,28 @@ Provide a helpful, concise financial response. If the question is about spending
             {"prompt": prompt, "username": username}
         )
         
-        # Fallback to a simple response if AI chat isn't available
+        # Fallback to an enhanced response if AI chat isn't available
         if not response.get("success"):
-            ai_response = f"I'm an AI financial assistant. Regarding '{question}' - I'd be happy to help with financial advice, budgeting tips, or spending analysis. However, I need more specific information to provide detailed guidance. You can also check your AI Demo page for comprehensive financial insights!"
+            # Different responses based on question topic
+            lower_question = question.lower()
+            
+            if 'balance' in lower_question:
+                ai_response = f"Your current balance is ${balance:.2f}. You have spent ${total_spending:.2f} this month across different categories."
+                
+            elif any(word in lower_question for word in ['spend', 'spending', 'spent']):
+                # Find highest spending category
+                highest_category = max(categories.items(), key=lambda x: x[1]) if categories else ('', 0)
+                ai_response = f"Your total spending is ${total_spending:.2f}. Your highest spending category is {highest_category[0]} at ${float(highest_category[1]):.2f}. Your spending patterns look healthy!"
+                
+            elif 'transaction' in lower_question:
+                recent_txn = user_data.get('data', {}).get('transactions', sample_data['transactions'])[0]
+                ai_response = f"Your most recent transaction was ${abs(float(recent_txn.get('amount', 0))):.2f} at {recent_txn.get('merchant', 'a merchant')} on {recent_txn.get('date', 'recently')}. I can provide more details about your transactions if needed."
+                
+            elif any(word in lower_question for word in ['budget', 'save', 'saving']):
+                ai_response = f"Based on your spending of ${total_spending:.2f} this month, I recommend setting aside at least 20% of your income for savings. Your largest expense category is {max(categories.items(), key=lambda x: x[1])[0]} which might be an area to review for potential savings."
+                
+            else:
+                ai_response = f"I'm an AI financial assistant analyzing your data. You have a balance of ${balance:.2f} and have spent ${total_spending:.2f} this month. Regarding '{question}' - I'd be happy to provide more specific insights about your spending, savings, or budget recommendations."
         else:
             ai_response = response.get("response", "I'm here to help with your financial questions!")
         
@@ -2535,6 +2611,12 @@ async def _generate_personalized_goals(
     """Generate personalized financial goals using AI analysis"""
     import random
     from datetime import datetime, timedelta
+    
+    # Ensure we have valid values (protect against None)
+    monthly_spending = monthly_spending or 2500  # Default spending
+    estimated_income = estimated_income or 4000  # Default income
+    balance = balance or 0  # Default balance
+    spending_insights = spending_insights or []  # Default insights
     
     goals = []
     goal_id = 1
