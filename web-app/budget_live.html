@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Budget Planner - AI Banking Platform</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .budget-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: transform 0.3s ease;
+        }
+        
+        .budget-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .category-card:hover {
+            border-color: #3B82F6;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+        
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .recommendation-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .recommendation-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .priority-high { border-left-color: #ef4444; }
+        .priority-medium { border-left-color: #f59e0b; }
+        .priority-low { border-left-color: #10b981; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8" x-data="budgetApp()" x-init="init()">
+        
+        <!-- Header -->
+        <div class="mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">
+                        <i class="fas fa-chart-pie mr-3 text-blue-600"></i>Live Budget Planner
+                    </h1>
+                    <p class="text-gray-600 mt-2">AI-powered budget optimization using your actual transaction data</p>
+                </div>
+                
+                <div class="mt-4 lg:mt-0 flex items-center space-x-4">
+                    <!-- Potential Savings Badge -->
+                    <div x-show="!isLoading && budgetSummary" class="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg px-4 py-2">
+                        <div class="text-center">
+                            <div class="text-lg font-bold" x-text="'$' + totalPotentialSavings.toFixed(0)">$0</div>
+                            <div class="text-sm opacity-90">Potential Savings</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Period Selector -->
+                    <select 
+                        x-model="selectedPeriod"
+                        @change="updateBudget()"
+                        class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500"
+                    >
+                        <option value="monthly">This Month</option>
+                        <option value="quarterly">This Quarter</option>
+                        <option value="yearly">This Year</option>
+                    </select>
+                    
+                    <!-- Create Budget Button -->
+                    <button 
+                        @click="createNewBudget()"
+                        :disabled="isLoading"
+                        class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+                    >
+                        <i class="fas fa-plus mr-2"></i>Create Budget
+                    </button>
+                    
+                    <!-- AI Optimize Button -->
+                    <button 
+                        @click="optimizeBudgetAI()"
+                        :disabled="isOptimizing || isLoading"
+                        class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors disabled:opacity-50"
+                    >
+                        <i class="fas fa-magic mr-2" :class="{ 'loading-spinner': isOptimizing }"></i>AI Optimize
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div x-show="isLoading" class="text-center py-12">
+            <div class="loading-spinner inline-block w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full"></div>
+            <p class="mt-4 text-gray-600">Loading your budget data...</p>
+        </div>
+
+        <!-- Error State -->
+        <div x-show="error" class="bg-red-50 border border-red-200 rounded-lg p-4 mb-8">
+            <div class="flex items-center">
+                <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                <p class="text-red-700" x-text="error"></p>
+                <button @click="loadAllData()" class="ml-auto text-red-600 hover:text-red-800">
+                    <i class="fas fa-sync"></i> Retry
+                </button>
+            </div>
+        </div>
+
+        <!-- Budget Overview Cards -->
+        <div x-show="!isLoading && budgetSummary" class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <!-- Total Income -->
+            <div class="budget-card rounded-xl p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-blue-100 text-sm font-medium">Monthly Income</p>
+                        <p class="text-2xl font-bold" x-text="formatCurrency(budgetSummary?.total_income || 0)">$0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Allocated -->
+            <div class="bg-green-500 rounded-xl p-6 shadow-lg text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-green-100 text-sm font-medium">Allocated</p>
+                        <p class="text-2xl font-bold" x-text="formatCurrency(budgetSummary?.total_allocated || 0)">$0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-chart-pie text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Spent -->
+            <div class="bg-red-500 rounded-xl p-6 shadow-lg text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-red-100 text-sm font-medium">Spent</p>
+                        <p class="text-2xl font-bold" x-text="formatCurrency(budgetSummary?.total_spent || 0)">$0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-credit-card text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Remaining -->
+            <div class="bg-orange-500 rounded-xl p-6 shadow-lg text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-orange-100 text-sm font-medium">Remaining</p>
+                        <p class="text-2xl font-bold" x-text="formatCurrency(budgetSummary?.total_remaining || 0)">$0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-wallet text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Health Score -->
+        <div x-show="!isLoading && budgetSummary" class="bg-white rounded-xl shadow-lg border border-gray-100 p-6 mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Budget Health Score</h3>
+                    <div class="flex items-center">
+                        <div class="text-3xl font-bold mr-3" :style="{ color: budgetHealthColor }" x-text="Math.round(budgetSummary?.budget_health_score || 0)">0</div>
+                        <div>
+                            <div class="text-sm text-gray-600">out of 100</div>
+                            <div class="text-sm font-medium" :style="{ color: budgetHealthColor }" x-text="budgetHealthStatus.charAt(0).toUpperCase() + budgetHealthStatus.slice(1)">Unknown</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative w-16 h-16">
+                    <svg class="transform -rotate-90 w-16 h-16">
+                        <circle cx="32" cy="32" r="28" stroke="#e5e7eb" stroke-width="4" fill="transparent"></circle>
+                        <circle cx="32" cy="32" r="28" :stroke="budgetHealthColor" stroke-width="4" fill="transparent" 
+                                :stroke-dasharray="175.84" 
+                                :stroke-dashoffset="175.84 - (175.84 * (budgetSummary?.budget_health_score || 0) / 100)"
+                                class="transition-all duration-500"></circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Categories -->
+        <div x-show="!isLoading && categories.length > 0" class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden mb-8">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">
+                    <i class="fas fa-list mr-2 text-blue-600"></i>Budget Categories
+                </h3>
+                <p class="text-sm text-gray-600 mt-1">Based on your actual spending patterns</p>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <template x-for="category in categories" :key="category.id">
+                        <div class="category-card bg-white border rounded-lg p-4" :class="getCategoryStatusClass(category.status)">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 rounded-full flex items-center justify-center mr-3"
+                                         :style="{ backgroundColor: category.color + '20' }">
+                                        <i class="fas" :class="category.icon" :style="{ color: category.color }"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900" x-text="category.name"></h4>
+                                        <p class="text-xs text-gray-500" x-text="getCategoryStatusText(category.status)"></p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-gray-900" x-text="formatCurrency(category.spent_amount)"></div>
+                                    <div class="text-xs text-gray-500">of <span x-text="formatCurrency(category.allocated_amount)"></span></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Progress Bar -->
+                            <div class="mb-3">
+                                <div class="flex justify-between text-xs text-gray-600 mb-1">
+                                    <span>Progress</span>
+                                    <span x-text="formatPercentage(category.percentage_used)"></span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="h-2 rounded-full transition-all duration-500" 
+                                         :style="{ 
+                                             width: Math.min(100, category.percentage_used) + '%',
+                                             backgroundColor: getCategoryStatusColor(category.status)
+                                         }">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Category Stats -->
+                            <div class="flex justify-between text-xs text-gray-500">
+                                <span><i class="fas fa-receipt mr-1"></i><span x-text="category.transactions_count"></span> transactions</span>
+                                <span><i class="fas fa-coins mr-1"></i><span x-text="formatCurrency(category.remaining_amount)"></span> left</span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div x-show="!isLoading && categories.length === 0" class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden mb-8">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">
+                    <i class="fas fa-list mr-2 text-blue-600"></i>Budget Categories
+                </h3>
+            </div>
+            <div class="p-6">
+                <div class="text-center py-8">
+                    <i class="fas fa-chart-pie text-4xl text-gray-400 mb-4"></i>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">No Transaction Data Available</h3>
+                    <p class="text-gray-600 mb-4">Start the Budget API server to load your transaction data</p>
+                    <button 
+                        @click="loadAllData()"
+                        class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                        <i class="fas fa-refresh mr-2"></i>Retry Loading Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Recommendations -->
+        <div x-show="!isLoading && recommendations.length > 0" class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden mb-8" id="ai-recommendations">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">
+                    <i class="fas fa-magic mr-2 text-purple-600"></i>AI Budget Recommendations
+                </h3>
+                <p class="text-sm text-gray-600 mt-1">Personalized suggestions based on your spending patterns</p>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <template x-for="recommendation in recommendations" :key="recommendation.id">
+                        <div class="recommendation-card bg-gray-50 rounded-lg p-4" :class="'priority-' + recommendation.priority">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900 mb-1" x-text="recommendation.title"></h4>
+                                    <p class="text-sm text-gray-600" x-text="recommendation.description"></p>
+                                </div>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ml-2" 
+                                      :class="getPriorityBadgeClass(recommendation.priority)"
+                                      x-text="recommendation.priority">
+                                </span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="text-sm text-gray-500">
+                                    <div x-show="recommendation.estimated_savings > 0" class="text-green-600 font-medium">
+                                        <i class="fas fa-dollar-sign mr-1"></i>
+                                        Save $<span x-text="recommendation.estimated_savings.toFixed(0)"></span>/month
+                                    </div>
+                                    <div class="text-xs text-gray-400">
+                                        AI Confidence: <span x-text="Math.round(recommendation.confidence * 100)">0</span>%
+                                    </div>
+                                </div>
+                                
+                                <div class="flex space-x-2">
+                                    <button 
+                                        @click="takeRecommendationAction(recommendation)"
+                                        class="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                                    >
+                                        <i class="fas fa-play mr-1"></i>Take Action
+                                    </button>
+                                    <button 
+                                        @click="dismissRecommendation(recommendation)"
+                                        class="text-gray-400 hover:text-gray-600"
+                                    >
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <!-- Load our custom JavaScript -->
+    <script src="budget_frontend.js"></script>
+    
+</body>
+</html>

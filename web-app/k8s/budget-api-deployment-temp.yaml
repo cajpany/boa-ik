@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: budget-api
+  labels:
+    app: budget-api
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: budget-api
+  template:
+    metadata:
+      labels:
+        app: budget-api
+        version: v1
+    spec:
+      containers:
+      - name: budget-api
+        image: gcr.io/gke-hackathon-boa/budget-api:latest
+        ports:
+        - containerPort: 8001
+        env:
+        - name: DATA_PATH
+          value: "/app/data"
+        - name: API_HOST
+          value: "0.0.0.0"
+        - name: API_PORT
+          value: "8001"
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        livenessProbe:
+          httpGet:
+            path: /api/budget/health
+            port: 8001
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /api/budget/health
+            port: 8001
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        volumeMounts:
+        - name: synthetic-data
+          mountPath: /app/data
+      volumes:
+      - name: synthetic-data
+        configMap:
+          name: synthetic-transaction-data
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: budget-api-service
+  labels:
+    app: budget-api
+spec:
+  selector:
+    app: budget-api
+  ports:
+  - port: 8001
+    targetPort: 8001
+    name: http
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: synthetic-transaction-data
+data:
+  enhanced_transaction_data.json: |
+    {
+      "user": "demo",
+      "account_id": "1234567890",
+      "data_version": "2.0",
+      "generated_at": "2025-09-21T12:10:14.701059",
+      "transactions": []
+    }

@@ -22,53 +22,63 @@ logger = logging.getLogger(__name__)
 
 @router.get("/dashboard", response_class=HTMLResponse)
 async def dashboard_page(
-    request: Request,
-    user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-    mcp_client: MCPClient = Depends(get_mcp_client_dependency)
+    request: Request
 ):
-    """Main dashboard page with account overview"""
+    """Main dashboard page with account overview - Demo Mode"""
+    # Check session authentication
+    if not request.session.get("authenticated"):
+        return RedirectResponse(url="/auth/login", status_code=303)
+    
+    username = request.session.get("username", "demo")
+    
     try:
-        # Get user data from MCP
-        user_data = await mcp_client.get_user_dashboard_data(user.username)
+        # Create demo user object
+        class DemoUser:
+            def __init__(self, username):
+                self.username = username
+                self.id = username
+                self.email = f"{username}@demo.com"
         
-        # Get recent AI insights
-        from sqlalchemy.future import select
-        from ..models.ai_result import AIInsight
-        from sqlalchemy import desc
+        user = DemoUser(username)
         
-        result = await db.execute(
-            select(AIInsight)
-            .where(AIInsight.user_id == user.id)
-            .order_by(desc(AIInsight.created_at))
-            .limit(3)
-        )
-        recent_insights = result.scalars().all()
-        
-        # Prepare dashboard data
+        # Prepare demo dashboard data
         dashboard_data = {
             "user": user,
             "accounts": [
                 {
-                    "account_id": acc.account_id,
-                    "account_type": acc.account_type,
-                    "balance": float(acc.balance),
-                    "currency": acc.currency
-                } for acc in user_data.accounts
+                    "account_id": "checking-001",
+                    "account_type": "Checking",
+                    "balance": 2456.78,
+                    "currency": "USD"
+                },
+                {
+                    "account_id": "savings-001", 
+                    "account_type": "Savings",
+                    "balance": 8234.56,
+                    "currency": "USD"
+                }
             ],
-            "total_balance": float(user_data.total_balance),
+            "total_balance": 10691.34,
             "recent_transactions": [
                 {
-                    "transaction_id": txn.transaction_id,
-                    "description": txn.description,
-                    "amount": float(txn.amount),
-                    "date": txn.date.isoformat(),
-                    "merchant": txn.merchant,
-                    "category": txn.category or txn.ai_category
-                } for txn in user_data.recent_transactions[:5]
+                    "transaction_id": "txn-001",
+                    "description": "Grocery Store Purchase",
+                    "amount": -67.45,
+                    "date": "2025-09-21",
+                    "merchant": "SuperMart",
+                    "category": "Groceries"
+                },
+                {
+                    "transaction_id": "txn-002",
+                    "description": "Coffee Shop", 
+                    "amount": -4.95,
+                    "date": "2025-09-21",
+                    "merchant": "Daily Grind",
+                    "category": "Dining"
+                }
             ],
-            "recent_insights": recent_insights,
-            "mcp_status": "connected",
+            "recent_insights": [],
+            "mcp_status": "demo",
             "ai_status": "active"
         }
         
@@ -101,51 +111,7 @@ async def dashboard_page(
             }
         )
 
-@router.get("/accounts", response_class=HTMLResponse)
-async def accounts_page(
-    request: Request,
-    user: User = Depends(get_current_user),
-    mcp_client: MCPClient = Depends(get_mcp_client_dependency)
-):
-    """Accounts overview page"""
-    try:
-        # Get comprehensive user data
-        accounts = await mcp_client.get_user_accounts(user.username)
-        
-        # Convert to dict format for template
-        account_details = [
-            {
-                "account_id": acc.account_id,
-                "account_type": acc.account_type,
-                "balance": float(acc.balance),
-                "currency": acc.currency,
-                "available_balance": float(acc.available_balance) if acc.available_balance else None,
-                "pending_balance": float(acc.pending_balance) if acc.pending_balance else None
-            } for acc in accounts
-        ]
-        
-        return templates.TemplateResponse(
-            "accounts.html",
-            {
-                "request": request,
-                "user": user,
-                "accounts": account_details,
-                "total_balance": sum(acc["balance"] for acc in account_details)
-            }
-        )
-        
-    except Exception as e:
-        logger.error(f"Accounts page error: {str(e)}")
-        return templates.TemplateResponse(
-            "accounts.html",
-            {
-                "request": request,
-                "user": user,
-                "accounts": [],
-                "total_balance": 0,
-                "error": "Unable to load account information"
-            }
-        )
+# Accounts route removed from dashboard - handled by accounts.py router
 
 @router.get("/quick-actions", response_class=HTMLResponse)
 async def quick_actions(

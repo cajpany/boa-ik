@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: budget-api-lb
+  labels:
+    app: budget-api
+spec:
+  type: LoadBalancer
+  selector:
+    app: budget-api
+  ports:
+  - port: 80
+    targetPort: 8001
+    name: http

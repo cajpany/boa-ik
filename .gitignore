@@ -77,3 +77,7 @@ docker-compose.override.yml
 *.temp
 temp/
 tmp/bank-of-anthos/
+VIDEO_SCRIPT.md
+HACKATHON_SUBMISSION.md
+BLOG_POST_hashnode.md
+BLOG_POST.md

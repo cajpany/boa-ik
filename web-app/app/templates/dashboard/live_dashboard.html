@@ -568,6 +568,7 @@
                             • Account balance questions<br>
                             • Financial planning guidance<br>
                             • Transaction insights<br>
+                            • 📸 **NEW:** Visual product search! Upload any image to find similar products<br>
                             <br>
                             What would you like to know?
                         </div>
@@ -575,14 +576,32 @@
                 </div>
                 
                 <div class="chat-input-area">
-                    <form onsubmit="sendMessage(event)" class="flex">
-                        <input 
-                            type="text" 
-                            class="chat-input" 
-                            id="chat-input"
-                            placeholder="Ask me about your finances..."
-                            required
-                        >
+                    <form onsubmit="sendMessage(event)" class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <input 
+                                type="text" 
+                                class="chat-input flex-1" 
+                                id="chat-input"
+                                placeholder="Ask me about your finances or upload an image..."
+                            >
+                            <label for="image-upload" class="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-lg transition-colors" title="Upload image for visual search">
+                                <span class="material-icons text-sm">image</span>
+                            </label>
+                            <input 
+                                type="file" 
+                                id="image-upload" 
+                                accept="image/*" 
+                                class="hidden" 
+                                onchange="handleImageUpload(event)"
+                            >
+                        </div>
+                        <div id="image-preview" class="hidden p-2 border border-gray-200 rounded-lg bg-gray-50">
+                            <img id="preview-img" class="max-w-full h-20 object-cover rounded" />
+                            <div class="flex justify-between items-center mt-1">
+                                <span id="image-name" class="text-xs text-gray-600"></span>
+                                <button type="button" onclick="clearImageUpload()" class="text-xs text-red-600 hover:text-red-800">Remove</button>
+                            </div>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -688,11 +707,126 @@
             }
         }
         
+        let currentImageFile = null;
+        
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (!file.type.startsWith('image/')) {
+                addMessage('Please select an image file (JPG, PNG, etc.)', false);
+                return;
+            }
+            
+            currentImageFile = file;
+            
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('image-preview');
+                const img = document.getElementById('preview-img');
+                const name = document.getElementById('image-name');
+                
+                img.src = e.target.result;
+                name.textContent = file.name;
+                preview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+            
+            // Automatically trigger visual search
+            setTimeout(() => {
+                performVisualSearch();
+            }, 100);
+        }
+        
+        function clearImageUpload() {
+            currentImageFile = null;
+            document.getElementById('image-upload').value = '';
+            document.getElementById('image-preview').classList.add('hidden');
+        }
+        
+        async function performVisualSearch() {
+            if (!currentImageFile) return;
+            
+            // Add user message showing image upload
+            addMessage(`📸 Uploaded image: ${currentImageFile.name}`, true);
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            try {
+                // Send image to visual search endpoint
+                const formData = new FormData();
+                formData.append('file', currentImageFile);
+                
+                const response = await fetch('/api/ai-visual-chat', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Remove typing indicator and add visual analysis
+                    removeTypingIndicator();
+                    
+                    // Format visual analysis results
+                    let analysisText = '🔍 **Visual Analysis Results:**\n\n';
+                    
+                    if (data.analysis && data.analysis.visual_features) {
+                        const features = data.analysis.visual_features;
+                        
+                        if (features.colors && features.colors.length > 0) {
+                            analysisText += `**Colors detected:** ${features.colors.join(', ')}\n`;
+                        }
+                        
+                        if (features.labels && features.labels.length > 0) {
+                            analysisText += `**Labels:** ${features.labels.map(l => l.name).join(', ')}\n`;
+                        }
+                        
+                        if (features.objects && features.objects.length > 0) {
+                            analysisText += `**Objects:** ${features.objects.map(o => o.name).join(', ')}\n`;
+                        }
+                    }
+                    
+                    if (data.search && data.search.results && data.search.results.length > 0) {
+                        analysisText += `\n🛍️ **Similar Products Found:** ${data.search.total_found}\n\n`;
+                        
+                        data.search.results.slice(0, 3).forEach((product, idx) => {
+                            const score = product.similarity ? (product.similarity.similarity_score * 100).toFixed(0) : 'N/A';
+                            analysisText += `${idx + 1}. **${product.name}** - $${product.price_usd} (${score}% match)\n`;
+                            analysisText += `   ${product.description.substring(0, 80)}...\n\n`;
+                        });
+                    }
+                    
+                    addMessage(analysisText);
+                } else {
+                    removeTypingIndicator();
+                    addMessage('Sorry, I had trouble analyzing your image. Please try again with a different image.');
+                }
+                
+                // Clear the uploaded image
+                clearImageUpload();
+                
+            } catch (error) {
+                console.error('Visual search error:', error);
+                removeTypingIndicator();
+                addMessage('Sorry, visual search is temporarily unavailable. Please try again later.');
+                clearImageUpload();
+            }
+        }
+        
         async function sendMessage(event) {
             event.preventDefault();
             
             const input = document.getElementById('chat-input');
             const question = input.value.trim();
+            
+            // If there's an image uploaded, do visual search instead
+            if (currentImageFile) {
+                await performVisualSearch();
+                return;
+            }
             
             if (!question) return;
             

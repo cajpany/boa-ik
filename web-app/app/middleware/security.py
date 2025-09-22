@@ -31,22 +31,23 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             "X-Content-Type-Options": "nosniff", 
             "X-XSS-Protection": "1; mode=block",
             "Referrer-Policy": "strict-origin-when-cross-origin",
-            "X-Permitted-Cross-Domain-Policies": "none",
-            "Cross-Origin-Embedder-Policy": "require-corp",
-            "Cross-Origin-Opener-Policy": "same-origin",
-            "Cross-Origin-Resource-Policy": "same-site"
+            "X-Permitted-Cross-Domain-Policies": "none"
+            # Cross-Origin policies disabled for HTTP demo
+            # "Cross-Origin-Embedder-Policy": "require-corp",
+            # "Cross-Origin-Opener-Policy": "same-origin",
+            # "Cross-Origin-Resource-Policy": "same-site"
         }
         
         # Content Security Policy for our banking app
-        # Note: Using 'unsafe-inline' for demo with CDN resources
+        # Note: Using 'unsafe-inline' and 'unsafe-eval' for demo with CDN resources and Alpine.js
         # In production, use nonces or hashes
         self.csp_policy = (
             "default-src 'self'; "
-            "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; "
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; "
             "style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; "
             "img-src 'self' data: https:; "
             "font-src 'self' https://cdnjs.cloudflare.com; "
-            "connect-src 'self' http://34.29.142.69 http://34.46.157.136 http://34.44.90.53; "
+            "connect-src 'self' https://cdn.jsdelivr.net http://34.29.142.69 http://34.46.157.136 http://34.44.90.53; "
             "frame-ancestors 'none'; "
             "base-uri 'self'; "
             "object-src 'none'"

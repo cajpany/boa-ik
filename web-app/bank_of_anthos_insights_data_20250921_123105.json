@@ -1,0 +1,5945 @@
+{
+  "user_id": "demo",
+  "account_id": "1234567890",
+  "data_timestamp": "2025-09-21T12:31:05.880620",
+  "transaction_count": 187,
+  "date_range": {
+    "start": "2025-07-20T22:13:00",
+    "end": "2025-09-18T09:26:00"
+  },
+  "transactions": [
+    {
+      "transaction_id": "inc_001_20250831",
+      "amount": 741.73,
+      "description": "Income from Freelance Payment",
+      "merchant": "Freelance Payment",
+      "category": "Income",
+      "subcategory": "Other Income",
+      "date": "2025-08-31T18:34:00",
+      "transaction_type": "credit",
+      "payment_method": "Direct Deposit",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Regular transaction observed",
+        "tip": "Track spending patterns for better financial planning",
+        "confidence_score": 0.92,
+        "spending_category": "Income",
+        "risk_level": "high"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high"
+      }
+    },
+    {
+      "transaction_id": "inc_002_20250806",
+      "amount": 50.1,
+      "description": "Income from Cash Back Reward",
+      "merchant": "Cash Back Reward",
+      "category": "Income",
+      "subcategory": "Other Income",
+      "date": "2025-08-06T11:51:00",
+      "transaction_type": "credit",
+      "payment_method": "Direct Deposit",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Regular transaction observed",
+        "tip": "Track spending patterns for better financial planning",
+        "confidence_score": 0.87,
+        "spending_category": "Income",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high"
+      }
+    },
+    {
+      "transaction_id": "inc_003_20250901",
+      "amount": 48.73,
+      "description": "Income from Cash Back Reward",
+      "merchant": "Cash Back Reward",
+      "category": "Income",
+      "subcategory": "Other Income",
+      "date": "2025-09-01T18:12:00",
+      "transaction_type": "credit",
+      "payment_method": "Direct Deposit",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Regular transaction observed",
+        "tip": "Track spending patterns for better financial planning",
+        "confidence_score": 0.93,
+        "spending_category": "Income",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high"
+      }
+    },
+    {
+      "transaction_id": "inc_004_20250826",
+      "amount": 120.88,
+      "description": "Income from Investment Dividend",
+      "merchant": "Investment Dividend",
+      "category": "Income",
+      "subcategory": "Other Income",
+      "date": "2025-08-26T20:43:00",
+      "transaction_type": "credit",
+      "payment_method": "Direct Deposit",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Regular transaction observed",
+        "tip": "Track spending patterns for better financial planning",
+        "confidence_score": 0.93,
+        "spending_category": "Income",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high"
+      }
+    },
+    {
+      "transaction_id": "inc_005_20250827",
+      "amount": 46.23,
+      "description": "Income from Cash Back Reward",
+      "merchant": "Cash Back Reward",
+      "category": "Income",
+      "subcategory": "Other Income",
+      "date": "2025-08-27T13:29:00",
+      "transaction_type": "credit",
+      "payment_method": "Direct Deposit",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Regular transaction observed",
+        "tip": "Track spending patterns for better financial planning",
+        "confidence_score": 0.97,
+        "spending_category": "Income",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high"
+      }
+    },
+    {
+      "transaction_id": "inc_006_20250904",
+      "amount": 129.55,
+      "description": "Income from Investment Dividend",
+      "merchant": "Investment Dividend",
+      "category": "Income",
+      "subcategory": "Other Income",
+      "date": "2025-09-04T20:35:00",
+      "transaction_type": "credit",
+      "payment_method": "Direct Deposit",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Regular transaction observed",
+        "tip": "Track spending patterns for better financial planning",
+        "confidence_score": 0.9,
+        "spending_category": "Income",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high"
+      }
+    },
+    {
+      "transaction_id": "inc_007_20250902",
+      "amount": 795.9,
+      "description": "Income from Freelance Payment",
+      "merchant": "Freelance Payment",
+      "category": "Income",
+      "subcategory": "Other Income",
+      "date": "2025-09-02T14:23:00",
+      "transaction_type": "credit",
+      "payment_method": "Direct Deposit",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Regular transaction observed",
+        "tip": "Track spending patterns for better financial planning",
+        "confidence_score": 0.95,
+        "spending_category": "Income",
+        "risk_level": "high"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high"
+      }
+    },
+    {
+      "transaction_id": "inc_008_20250826",
+      "amount": 803.03,
+      "description": "Income from Freelance Payment",
+      "merchant": "Freelance Payment",
+      "category": "Income",
+      "subcategory": "Other Income",
+      "date": "2025-08-26T20:43:00",
+      "transaction_type": "credit",
+      "payment_method": "Direct Deposit",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Regular transaction observed",
+        "tip": "Track spending patterns for better financial planning",
+        "confidence_score": 0.93,
+        "spending_category": "Income",
+        "risk_level": "high"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high"
+      }
+    },
+    {
+      "transaction_id": "inc_009_20250821",
+      "amount": 49.12,
+      "description": "Income from Cash Back Reward",
+      "merchant": "Cash Back Reward",
+      "category": "Income",
+      "subcategory": "Other Income",
+      "date": "2025-08-21T16:53:00",
+      "transaction_type": "credit",
+      "payment_method": "Direct Deposit",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Regular transaction observed",
+        "tip": "Track spending patterns for better financial planning",
+        "confidence_score": 0.92,
+        "spending_category": "Income",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high"
+      }
+    },
+    {
+      "transaction_id": "exp_001_20250720",
+      "amount": -81.71,
+      "description": "Purchase at Target Grocery",
+      "merchant": "Target Grocery",
+      "category": "Groceries",
+      "subcategory": "General Retail",
+      "date": "2025-07-20T22:13:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Target Grocery indicates quality-conscious purchasing",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.97,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_002_20250723",
+      "amount": -3.14,
+      "description": "Purchase at Metro Transit",
+      "merchant": "Metro Transit",
+      "category": "Transportation",
+      "subcategory": "Public Transit",
+      "date": "2025-07-23T12:38:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "mobility"
+        ],
+        "insight": "Mobility expense of $3 reflects urban lifestyle needs",
+        "tip": "Consider public transport for routine trips to reduce costs",
+        "confidence_score": 0.86,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.9
+      }
+    },
+    {
+      "transaction_id": "exp_003_20250725",
+      "amount": -94.54,
+      "description": "Purchase at Thai Garden",
+      "merchant": "Thai Garden",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-07-25T17:16:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.87,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_004_20250726",
+      "amount": -56.27,
+      "description": "Purchase at Gaming Store",
+      "merchant": "Gaming Store",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-07-26T17:46:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "leisure"
+        ],
+        "insight": "Entertainment spending of $56 reflects leisure priorities",
+        "tip": "Balance entertainment costs with savings goals",
+        "confidence_score": 0.86,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_005_20250728",
+      "amount": -28.86,
+      "description": "Purchase at CVS Pharmacy",
+      "merchant": "CVS Pharmacy",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-07-28T12:19:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Discretionary purchase of $29 at CVS Pharmacy",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.89,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_006_20250728",
+      "amount": -220.3,
+      "description": "Purchase at Best Buy Electronics",
+      "merchant": "Best Buy Electronics",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-07-28T16:25:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.96,
+        "spending_category": "Shopping",
+        "risk_level": "medium"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_007_20250728",
+      "amount": -60.53,
+      "description": "Purchase at Target Grocery",
+      "merchant": "Target Grocery",
+      "category": "Groceries",
+      "subcategory": "General Retail",
+      "date": "2025-07-28T21:14:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.94,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_008_20250729",
+      "amount": -32.23,
+      "description": "Purchase at Olive Garden Mall",
+      "merchant": "Olive Garden Mall",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-07-29T21:43:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "$32 spending aligns with typical Olive Garden Mall pricing",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.89,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_009_20250731",
+      "amount": -10.81,
+      "description": "Purchase at Subway Office",
+      "merchant": "Subway Office",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-07-31T17:45:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$11 spending aligns with typical Subway Office pricing",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.87,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_010_20250802",
+      "amount": -23.55,
+      "description": "Purchase at Local Pizza Co",
+      "merchant": "Local Pizza Co",
+      "category": "Food & Dining",
+      "subcategory": "Takeout",
+      "date": "2025-08-02T21:27:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.97,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_011_20250803",
+      "amount": -29.55,
+      "description": "Purchase at Thai Garden",
+      "merchant": "Thai Garden",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-08-03T16:48:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$30 spending aligns with typical Thai Garden pricing",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.95,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_012_20250803",
+      "amount": -99.86,
+      "description": "Purchase at Whole Foods Market",
+      "merchant": "Whole Foods Market",
+      "category": "Groceries",
+      "subcategory": "Organic Groceries",
+      "date": "2025-08-03T19:49:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.9,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_013_20250803",
+      "amount": -43.0,
+      "description": "Purchase at Olive Garden Mall",
+      "merchant": "Olive Garden Mall",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-08-03T22:45:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "Dining frequency at Olive Garden Mall indicates regular dining preferences",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.96,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_014_20250804",
+      "amount": -36.65,
+      "description": "Purchase at Thai Garden",
+      "merchant": "Thai Garden",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-08-04T13:47:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "$37 spending aligns with typical Thai Garden pricing",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.97,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_015_20250804",
+      "amount": -69.28,
+      "description": "Purchase at Target Grocery",
+      "merchant": "Target Grocery",
+      "category": "Groceries",
+      "subcategory": "General Retail",
+      "date": "2025-08-04T15:46:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Target Grocery indicates quality-conscious purchasing",
+        "tip": "Compare prices across stores for better budget management",
+        "confidence_score": 0.88,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_016_20250805",
+      "amount": -12.64,
+      "description": "Purchase at Chipotle Express",
+      "merchant": "Chipotle Express",
+      "category": "Food & Dining",
+      "subcategory": "Fast Casual",
+      "date": "2025-08-05T16:43:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$13 spending aligns with typical Chipotle Express pricing",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.87,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_017_20250805",
+      "amount": -29.2,
+      "description": "Purchase at Thai Garden",
+      "merchant": "Thai Garden",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-08-05T17:23:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Dining frequency at Thai Garden indicates regular dining preferences",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.98,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_018_20250806",
+      "amount": -17.3,
+      "description": "Purchase at Uber",
+      "merchant": "Uber",
+      "category": "Transportation",
+      "subcategory": "Rideshare",
+      "date": "2025-08-06T11:51:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Uber usage shows consistent transport patterns",
+        "tip": "Combine errands to minimize overall transportation expenses",
+        "confidence_score": 0.9,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.7
+      }
+    },
+    {
+      "transaction_id": "exp_019_20250806",
+      "amount": -45.71,
+      "description": "Purchase at Airport Parking",
+      "merchant": "Airport Parking",
+      "category": "Transportation",
+      "subcategory": "Parking",
+      "date": "2025-08-06T20:37:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Airport Parking usage shows consistent transport patterns",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.87,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_020_20250806",
+      "amount": -139.68,
+      "description": "Purchase at Home Depot",
+      "merchant": "Home Depot",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-06T21:55:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.9,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_021_20250807",
+      "amount": -166.48,
+      "description": "Purchase at Best Buy Electronics",
+      "merchant": "Best Buy Electronics",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-07T11:15:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Discretionary purchase of $166 at Best Buy Electronics",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.88,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_022_20250807",
+      "amount": -24.74,
+      "description": "Purchase at Local Pizza Co",
+      "merchant": "Local Pizza Co",
+      "category": "Food & Dining",
+      "subcategory": "Takeout",
+      "date": "2025-08-07T19:17:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$25 spending aligns with typical Local Pizza Co pricing",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.88,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_023_20250808",
+      "amount": -109.68,
+      "description": "Purchase at Nike Store",
+      "merchant": "Nike Store",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-08T09:36:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.87,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_024_20250808",
+      "amount": -28.77,
+      "description": "Purchase at Farmers Market",
+      "merchant": "Farmers Market",
+      "category": "Groceries",
+      "subcategory": "Local Markets",
+      "date": "2025-08-08T13:58:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Farmers Market indicates quality-conscious purchasing",
+        "tip": "Compare prices across stores for better budget management",
+        "confidence_score": 0.91,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_025_20250809",
+      "amount": -120.15,
+      "description": "Purchase at Macy's Department",
+      "merchant": "Macy's Department",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-09T23:51:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.96,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_026_20250810",
+      "amount": -20.03,
+      "description": "Purchase at CVS Pharmacy",
+      "merchant": "CVS Pharmacy",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-10T12:02:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.89,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_027_20250811",
+      "amount": -18.43,
+      "description": "Purchase at Lyft",
+      "merchant": "Lyft",
+      "category": "Transportation",
+      "subcategory": "Rideshare",
+      "date": "2025-08-11T21:43:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Mobility expense of $18 reflects urban lifestyle needs",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.91,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_028_20250812",
+      "amount": -20.0,
+      "description": "Purchase at Car Wash Express",
+      "merchant": "Car Wash Express",
+      "category": "Transportation",
+      "subcategory": "Vehicle Maintenance",
+      "date": "2025-08-12T13:06:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Transportation costs are within normal city spending ranges",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.87,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_029_20250812",
+      "amount": -115.31,
+      "description": "Purchase at Whole Foods Market",
+      "merchant": "Whole Foods Market",
+      "category": "Groceries",
+      "subcategory": "Organic Groceries",
+      "date": "2025-08-12T15:03:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "bulk-shopping"
+        ],
+        "insight": "Essential spending of $115 shows planned grocery budgeting",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.86,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_030_20250813",
+      "amount": -81.23,
+      "description": "Purchase at Whole Foods Market",
+      "merchant": "Whole Foods Market",
+      "category": "Groceries",
+      "subcategory": "Organic Groceries",
+      "date": "2025-08-13T13:09:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Whole Foods Market indicates quality-conscious purchasing",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.97,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_031_20250813",
+      "amount": -165.41,
+      "description": "Purchase at Home Depot",
+      "merchant": "Home Depot",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-13T13:32:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.91,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_032_20250813",
+      "amount": -92.42,
+      "description": "Purchase at Nike Store",
+      "merchant": "Nike Store",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-13T14:41:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.94,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_033_20250814",
+      "amount": -62.49,
+      "description": "Purchase at Water District",
+      "merchant": "Water District",
+      "category": "Utilities",
+      "subcategory": "Utilities",
+      "date": "2025-08-14T15:26:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Essential service payment of $62 to Water District",
+        "tip": "Set up autopay to avoid late fees on essential services",
+        "confidence_score": 0.97,
+        "spending_category": "Utilities",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_034_20250815",
+      "amount": -12.71,
+      "description": "Purchase at Spotify Premium",
+      "merchant": "Spotify Premium",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-08-15T13:04:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "leisure"
+        ],
+        "insight": "Entertainment spending of $13 reflects leisure priorities",
+        "tip": "Track entertainment spending monthly to optimize leisure budget",
+        "confidence_score": 0.96,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_035_20250815",
+      "amount": -41.09,
+      "description": "Purchase at Olive Garden Mall",
+      "merchant": "Olive Garden Mall",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-08-15T19:40:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "Dining frequency at Olive Garden Mall indicates regular dining preferences",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.86,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_036_20250815",
+      "amount": -58.76,
+      "description": "Purchase at Trader Joe's",
+      "merchant": "Trader Joe's",
+      "category": "Groceries",
+      "subcategory": "Specialty Groceries",
+      "date": "2025-08-15T21:13:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Trader Joe's indicates quality-conscious purchasing",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.93,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_037_20250816",
+      "amount": -122.36,
+      "description": "Purchase at Macy's Department",
+      "merchant": "Macy's Department",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-16T13:18:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Discretionary purchase of $122 at Macy's Department",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.85,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_038_20250816",
+      "amount": -31.99,
+      "description": "Purchase at Water District",
+      "merchant": "Water District",
+      "category": "Utilities",
+      "subcategory": "Utilities",
+      "date": "2025-08-16T19:28:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Essential service payment of $32 to Water District",
+        "tip": "Monitor usage patterns to optimize utility costs",
+        "confidence_score": 0.87,
+        "spending_category": "Utilities",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_039_20250816",
+      "amount": -49.75,
+      "description": "Purchase at Airport Parking",
+      "merchant": "Airport Parking",
+      "category": "Transportation",
+      "subcategory": "Parking",
+      "date": "2025-08-16T21:39:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Transportation costs are within normal city spending ranges",
+        "tip": "Consider public transport for routine trips to reduce costs",
+        "confidence_score": 0.96,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_040_20250816",
+      "amount": -59.17,
+      "description": "Purchase at Target Grocery",
+      "merchant": "Target Grocery",
+      "category": "Groceries",
+      "subcategory": "General Retail",
+      "date": "2025-08-16T22:09:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Essential spending of $59 shows planned grocery budgeting",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.96,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_041_20250818",
+      "amount": -11.5,
+      "description": "Purchase at Starbucks Downtown",
+      "merchant": "Starbucks Downtown",
+      "category": "Food & Dining",
+      "subcategory": "Coffee Shops",
+      "date": "2025-08-18T10:39:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$12 spending aligns with typical Starbucks Downtown pricing",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.91,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_042_20250818",
+      "amount": -111.88,
+      "description": "Purchase at Whole Foods Market",
+      "merchant": "Whole Foods Market",
+      "category": "Groceries",
+      "subcategory": "Organic Groceries",
+      "date": "2025-08-18T11:30:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "bulk-shopping"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.95,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_043_20250818",
+      "amount": -19.19,
+      "description": "Purchase at CVS Pharmacy",
+      "merchant": "CVS Pharmacy",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-18T21:35:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Discretionary purchase of $19 at CVS Pharmacy",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.87,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_044_20250819",
+      "amount": -84.26,
+      "description": "Purchase at CVS Pharmacy",
+      "merchant": "CVS Pharmacy",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-19T09:44:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Discretionary purchase of $84 at CVS Pharmacy",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.94,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_045_20250819",
+      "amount": -73.06,
+      "description": "Purchase at Target Grocery",
+      "merchant": "Target Grocery",
+      "category": "Groceries",
+      "subcategory": "General Retail",
+      "date": "2025-08-19T15:48:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Target Grocery indicates quality-conscious purchasing",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.87,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_046_20250819",
+      "amount": -6.98,
+      "description": "Purchase at Starbucks Downtown",
+      "merchant": "Starbucks Downtown",
+      "category": "Food & Dining",
+      "subcategory": "Coffee Shops",
+      "date": "2025-08-19T18:52:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "quick-meal"
+        ],
+        "insight": "Dining frequency at Starbucks Downtown indicates regular dining preferences",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.92,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_047_20250820",
+      "amount": -425.98,
+      "description": "Purchase at Fine Dining Bistro",
+      "merchant": "Fine Dining Bistro",
+      "category": "Food & Dining",
+      "subcategory": "Fine Dining",
+      "date": "2025-08-20T11:47:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "dining-out"
+        ],
+        "insight": "$426 spending aligns with typical Fine Dining Bistro pricing",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.97,
+        "spending_category": "Food & Dining",
+        "risk_level": "medium"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_048_20250820",
+      "amount": -283.67,
+      "description": "Purchase at Best Buy Electronics",
+      "merchant": "Best Buy Electronics",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-20T13:27:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.95,
+        "spending_category": "Shopping",
+        "risk_level": "medium"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_049_20250820",
+      "amount": -170.2,
+      "description": "Purchase at Home Depot",
+      "merchant": "Home Depot",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-20T18:00:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Discretionary purchase of $170 at Home Depot",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.95,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_050_20250820",
+      "amount": -190.9,
+      "description": "Purchase at Costco Wholesale",
+      "merchant": "Costco Wholesale",
+      "category": "Groceries",
+      "subcategory": "Warehouse Stores",
+      "date": "2025-08-20T18:27:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "bulk-shopping"
+        ],
+        "insight": "Shopping at Costco Wholesale indicates quality-conscious purchasing",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.86,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_051_20250820",
+      "amount": -28.38,
+      "description": "Purchase at CVS Pharmacy",
+      "merchant": "CVS Pharmacy",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-20T23:49:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Discretionary purchase of $28 at CVS Pharmacy",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.87,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_052_20250821",
+      "amount": -31.4,
+      "description": "Purchase at Local Pizza Co",
+      "merchant": "Local Pizza Co",
+      "category": "Food & Dining",
+      "subcategory": "Takeout",
+      "date": "2025-08-21T16:53:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "Dining frequency at Local Pizza Co indicates regular dining preferences",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.95,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_053_20250821",
+      "amount": -96.19,
+      "description": "Purchase at Macy's Department",
+      "merchant": "Macy's Department",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-21T16:53:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Discretionary purchase of $96 at Macy's Department",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.96,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_054_20250821",
+      "amount": -80.85,
+      "description": "Purchase at Amazon",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-21T19:04:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "digital"
+        ],
+        "insight": "Discretionary purchase of $81 at Amazon",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.86,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_055_20250821",
+      "amount": -74.61,
+      "description": "Purchase at Target",
+      "merchant": "Target",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-21T20:53:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.98,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_056_20250822",
+      "amount": -8.68,
+      "description": "Purchase at Metro Transit",
+      "merchant": "Metro Transit",
+      "category": "Transportation",
+      "subcategory": "Public Transit",
+      "date": "2025-08-22T10:02:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "mobility"
+        ],
+        "insight": "Regular Metro Transit usage shows consistent transport patterns",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.88,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.9
+      }
+    },
+    {
+      "transaction_id": "exp_057_20250822",
+      "amount": -79.46,
+      "description": "Purchase at Nike Store",
+      "merchant": "Nike Store",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-22T10:54:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.94,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_058_20250822",
+      "amount": -51.3,
+      "description": "Purchase at Safeway Neighborhood",
+      "merchant": "Safeway Neighborhood",
+      "category": "Groceries",
+      "subcategory": "Supermarkets",
+      "date": "2025-08-22T13:45:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Safeway Neighborhood indicates quality-conscious purchasing",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.89,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_059_20250822",
+      "amount": -31.3,
+      "description": "Purchase at CVS Pharmacy",
+      "merchant": "CVS Pharmacy",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-22T23:49:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.89,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_060_20250823",
+      "amount": -47.72,
+      "description": "Purchase at Shell Gas Station",
+      "merchant": "Shell Gas Station",
+      "category": "Transportation",
+      "subcategory": "Gasoline",
+      "date": "2025-08-23T13:28:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Transportation costs are within normal city spending ranges",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.87,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_061_20250823",
+      "amount": -191.7,
+      "description": "Purchase at Costco Wholesale",
+      "merchant": "Costco Wholesale",
+      "category": "Groceries",
+      "subcategory": "Warehouse Stores",
+      "date": "2025-08-23T17:58:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "bulk-shopping"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.9,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_062_20250823",
+      "amount": -55.97,
+      "description": "Purchase at Trader Joe's",
+      "merchant": "Trader Joe's",
+      "category": "Groceries",
+      "subcategory": "Specialty Groceries",
+      "date": "2025-08-23T21:21:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.87,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_063_20250824",
+      "amount": -3.12,
+      "description": "Purchase at Metro Transit",
+      "merchant": "Metro Transit",
+      "category": "Transportation",
+      "subcategory": "Public Transit",
+      "date": "2025-08-24T12:51:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "mobility"
+        ],
+        "insight": "Mobility expense of $3 reflects urban lifestyle needs",
+        "tip": "Consider public transport for routine trips to reduce costs",
+        "confidence_score": 0.9,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.9
+      }
+    },
+    {
+      "transaction_id": "exp_064_20250824",
+      "amount": -53.61,
+      "description": "Purchase at Shell Gas Station",
+      "merchant": "Shell Gas Station",
+      "category": "Transportation",
+      "subcategory": "Gasoline",
+      "date": "2025-08-24T13:08:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Shell Gas Station usage shows consistent transport patterns",
+        "tip": "Consider public transport for routine trips to reduce costs",
+        "confidence_score": 0.86,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_065_20250824",
+      "amount": -10.73,
+      "description": "Purchase at Chipotle Express",
+      "merchant": "Chipotle Express",
+      "category": "Food & Dining",
+      "subcategory": "Fast Casual",
+      "date": "2025-08-24T15:04:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$11 spending aligns with typical Chipotle Express pricing",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.91,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_066_20250824",
+      "amount": -9.45,
+      "description": "Purchase at Subway Office",
+      "merchant": "Subway Office",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-08-24T20:28:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.93,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_067_20250824",
+      "amount": -40.67,
+      "description": "Purchase at Farmers Market",
+      "merchant": "Farmers Market",
+      "category": "Groceries",
+      "subcategory": "Local Markets",
+      "date": "2025-08-24T23:21:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.87,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_068_20250825",
+      "amount": -15.76,
+      "description": "Purchase at McDonald's Main St",
+      "merchant": "McDonald's Main St",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-08-25T11:29:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$16 spending aligns with typical McDonald's Main St pricing",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.9,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.7
+      }
+    },
+    {
+      "transaction_id": "exp_069_20250825",
+      "amount": -42.29,
+      "description": "Purchase at Water District",
+      "merchant": "Water District",
+      "category": "Utilities",
+      "subcategory": "Utilities",
+      "date": "2025-08-25T11:56:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Utility expenses reflect consistent household management",
+        "tip": "Consider energy-efficient options to reduce monthly bills",
+        "confidence_score": 0.9,
+        "spending_category": "Utilities",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_070_20250825",
+      "amount": -9.33,
+      "description": "Purchase at Starbucks Downtown",
+      "merchant": "Starbucks Downtown",
+      "category": "Food & Dining",
+      "subcategory": "Coffee Shops",
+      "date": "2025-08-25T14:36:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "quick-meal"
+        ],
+        "insight": "Dining frequency at Starbucks Downtown indicates regular dining preferences",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.93,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_071_20250825",
+      "amount": -73.05,
+      "description": "Purchase at Comcast Internet",
+      "merchant": "Comcast Internet",
+      "category": "Utilities",
+      "subcategory": "Utilities",
+      "date": "2025-08-25T15:12:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Utility expenses reflect consistent household management",
+        "tip": "Consider energy-efficient options to reduce monthly bills",
+        "confidence_score": 0.96,
+        "spending_category": "Utilities",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_072_20250825",
+      "amount": -15.17,
+      "description": "Purchase at Car Wash Express",
+      "merchant": "Car Wash Express",
+      "category": "Transportation",
+      "subcategory": "Vehicle Maintenance",
+      "date": "2025-08-25T17:12:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Car Wash Express usage shows consistent transport patterns",
+        "tip": "Combine errands to minimize overall transportation expenses",
+        "confidence_score": 0.96,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_073_20250826",
+      "amount": -3.92,
+      "description": "Purchase at Metro Transit",
+      "merchant": "Metro Transit",
+      "category": "Transportation",
+      "subcategory": "Public Transit",
+      "date": "2025-08-26T13:07:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "mobility"
+        ],
+        "insight": "Transportation costs are within normal city spending ranges",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.91,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.9
+      }
+    },
+    {
+      "transaction_id": "exp_074_20250826",
+      "amount": -12.36,
+      "description": "Purchase at Chipotle Express",
+      "merchant": "Chipotle Express",
+      "category": "Food & Dining",
+      "subcategory": "Fast Casual",
+      "date": "2025-08-26T20:43:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.91,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_075_20250826",
+      "amount": -7.81,
+      "description": "Purchase at Subway Office",
+      "merchant": "Subway Office",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-08-26T21:37:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.87,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_076_20250826",
+      "amount": -11.42,
+      "description": "Purchase at McDonald's Main St",
+      "merchant": "McDonald's Main St",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-08-26T22:35:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.88,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.7
+      }
+    },
+    {
+      "transaction_id": "exp_077_20250826",
+      "amount": -24.5,
+      "description": "Purchase at Local Pizza Co",
+      "merchant": "Local Pizza Co",
+      "category": "Food & Dining",
+      "subcategory": "Takeout",
+      "date": "2025-08-26T23:18:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.96,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_078_20250827",
+      "amount": -82.9,
+      "description": "Purchase at Nike Store",
+      "merchant": "Nike Store",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-27T10:31:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.98,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_079_20250827",
+      "amount": -66.16,
+      "description": "Purchase at Amazon",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-27T13:29:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "digital"
+        ],
+        "insight": "Discretionary purchase of $66 at Amazon",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.89,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_080_20250827",
+      "amount": -110.33,
+      "description": "Purchase at Home Depot",
+      "merchant": "Home Depot",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-27T16:44:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.98,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_081_20250827",
+      "amount": -231.95,
+      "description": "Purchase at Best Buy Electronics",
+      "merchant": "Best Buy Electronics",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-27T17:03:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.98,
+        "spending_category": "Shopping",
+        "risk_level": "medium"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_082_20250827",
+      "amount": -12.89,
+      "description": "Purchase at Subway Office",
+      "merchant": "Subway Office",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-08-27T18:15:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$13 spending aligns with typical Subway Office pricing",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.91,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_083_20250828",
+      "amount": -24.24,
+      "description": "Purchase at Lyft",
+      "merchant": "Lyft",
+      "category": "Transportation",
+      "subcategory": "Rideshare",
+      "date": "2025-08-28T09:07:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Mobility expense of $24 reflects urban lifestyle needs",
+        "tip": "Consider public transport for routine trips to reduce costs",
+        "confidence_score": 0.91,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_084_20250828",
+      "amount": -104.21,
+      "description": "Purchase at Olive Garden Mall",
+      "merchant": "Olive Garden Mall",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-08-28T13:33:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "dining-out"
+        ],
+        "insight": "$104 spending aligns with typical Olive Garden Mall pricing",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.88,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_085_20250828",
+      "amount": -84.07,
+      "description": "Purchase at Whole Foods Market",
+      "merchant": "Whole Foods Market",
+      "category": "Groceries",
+      "subcategory": "Organic Groceries",
+      "date": "2025-08-28T20:34:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.9,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_086_20250828",
+      "amount": -9.78,
+      "description": "Purchase at Subway Office",
+      "merchant": "Subway Office",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-08-28T21:08:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "quick-meal"
+        ],
+        "insight": "Dining frequency at Subway Office indicates regular dining preferences",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.86,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_087_20250829",
+      "amount": -8.55,
+      "description": "Purchase at Subway Office",
+      "merchant": "Subway Office",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-08-29T13:43:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "quick-meal"
+        ],
+        "insight": "Dining frequency at Subway Office indicates regular dining preferences",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.88,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_088_20250829",
+      "amount": -62.57,
+      "description": "Purchase at Target Grocery",
+      "merchant": "Target Grocery",
+      "category": "Groceries",
+      "subcategory": "General Retail",
+      "date": "2025-08-29T17:37:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Target Grocery indicates quality-conscious purchasing",
+        "tip": "Compare prices across stores for better budget management",
+        "confidence_score": 0.88,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_089_20250829",
+      "amount": -65.53,
+      "description": "Purchase at Target",
+      "merchant": "Target",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-29T19:56:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Discretionary purchase of $66 at Target",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.93,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_090_20250829",
+      "amount": -44.71,
+      "description": "Purchase at Olive Garden Mall",
+      "merchant": "Olive Garden Mall",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-08-29T21:50:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "Dining frequency at Olive Garden Mall indicates regular dining preferences",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.91,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_091_20250829",
+      "amount": -34.43,
+      "description": "Purchase at Farmers Market",
+      "merchant": "Farmers Market",
+      "category": "Groceries",
+      "subcategory": "Local Markets",
+      "date": "2025-08-29T22:42:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Essential spending of $34 shows planned grocery budgeting",
+        "tip": "Compare prices across stores for better budget management",
+        "confidence_score": 0.94,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_092_20250829",
+      "amount": -118.37,
+      "description": "Purchase at PG&E Electric",
+      "merchant": "PG&E Electric",
+      "category": "Utilities",
+      "subcategory": "Utilities",
+      "date": "2025-08-29T22:43:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Essential service payment of $118 to PG&E Electric",
+        "tip": "Monitor usage patterns to optimize utility costs",
+        "confidence_score": 0.9,
+        "spending_category": "Utilities",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_093_20250830",
+      "amount": -48.34,
+      "description": "Purchase at Farmers Market",
+      "merchant": "Farmers Market",
+      "category": "Groceries",
+      "subcategory": "Local Markets",
+      "date": "2025-08-30T11:09:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Farmers Market indicates quality-conscious purchasing",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.87,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_094_20250830",
+      "amount": -150.42,
+      "description": "Purchase at Fine Dining Bistro",
+      "merchant": "Fine Dining Bistro",
+      "category": "Food & Dining",
+      "subcategory": "Fine Dining",
+      "date": "2025-08-30T18:27:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "dining-out"
+        ],
+        "insight": "$150 spending aligns with typical Fine Dining Bistro pricing",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.97,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_095_20250830",
+      "amount": -197.39,
+      "description": "Purchase at Costco Wholesale",
+      "merchant": "Costco Wholesale",
+      "category": "Groceries",
+      "subcategory": "Warehouse Stores",
+      "date": "2025-08-30T19:09:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "bulk-shopping"
+        ],
+        "insight": "Essential spending of $197 shows planned grocery budgeting",
+        "tip": "Compare prices across stores for better budget management",
+        "confidence_score": 0.87,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_096_20250830",
+      "amount": -70.42,
+      "description": "Purchase at Comcast Internet",
+      "merchant": "Comcast Internet",
+      "category": "Utilities",
+      "subcategory": "Utilities",
+      "date": "2025-08-30T20:56:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Essential service payment of $70 to Comcast Internet",
+        "tip": "Set up autopay to avoid late fees on essential services",
+        "confidence_score": 0.93,
+        "spending_category": "Utilities",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_097_20250831",
+      "amount": -60.6,
+      "description": "Purchase at Safeway Neighborhood",
+      "merchant": "Safeway Neighborhood",
+      "category": "Groceries",
+      "subcategory": "Supermarkets",
+      "date": "2025-08-31T10:15:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Essential spending of $61 shows planned grocery budgeting",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.89,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_098_20250831",
+      "amount": -11.46,
+      "description": "Purchase at Chipotle Express",
+      "merchant": "Chipotle Express",
+      "category": "Food & Dining",
+      "subcategory": "Fast Casual",
+      "date": "2025-08-31T16:37:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$11 spending aligns with typical Chipotle Express pricing",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.96,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_099_20250831",
+      "amount": -17.41,
+      "description": "Purchase at Chipotle Express",
+      "merchant": "Chipotle Express",
+      "category": "Food & Dining",
+      "subcategory": "Fast Casual",
+      "date": "2025-08-31T18:09:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$17 spending aligns with typical Chipotle Express pricing",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.96,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_100_20250831",
+      "amount": -64.07,
+      "description": "Purchase at Nike Store",
+      "merchant": "Nike Store",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-08-31T18:34:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.91,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_101_20250831",
+      "amount": -172.64,
+      "description": "Purchase at Concert Hall",
+      "merchant": "Concert Hall",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-08-31T23:12:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "leisure"
+        ],
+        "insight": "Entertainment spending of $173 reflects leisure priorities",
+        "tip": "Track entertainment spending monthly to optimize leisure budget",
+        "confidence_score": 0.97,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_102_20250831",
+      "amount": -20.05,
+      "description": "Purchase at Netflix Subscription",
+      "merchant": "Netflix Subscription",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-08-31T23:55:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "leisure"
+        ],
+        "insight": "Investment in entertainment shows work-life balance awareness",
+        "tip": "Balance entertainment costs with savings goals",
+        "confidence_score": 0.92,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_103_20250901",
+      "amount": -10.41,
+      "description": "Purchase at Subway Office",
+      "merchant": "Subway Office",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-09-01T15:05:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.91,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_104_20250901",
+      "amount": -114.11,
+      "description": "Purchase at Costco Wholesale",
+      "merchant": "Costco Wholesale",
+      "category": "Groceries",
+      "subcategory": "Warehouse Stores",
+      "date": "2025-09-01T17:16:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "bulk-shopping"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Compare prices across stores for better budget management",
+        "confidence_score": 0.98,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_105_20250901",
+      "amount": -6.4,
+      "description": "Purchase at Starbucks Downtown",
+      "merchant": "Starbucks Downtown",
+      "category": "Food & Dining",
+      "subcategory": "Coffee Shops",
+      "date": "2025-09-01T18:12:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "quick-meal"
+        ],
+        "insight": "$6 spending aligns with typical Starbucks Downtown pricing",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.86,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_106_20250901",
+      "amount": -17.55,
+      "description": "Purchase at McDonald's Main St",
+      "merchant": "McDonald's Main St",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-09-01T19:40:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Dining frequency at McDonald's Main St indicates regular dining preferences",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.92,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.7
+      }
+    },
+    {
+      "transaction_id": "exp_107_20250901",
+      "amount": -41.33,
+      "description": "Purchase at Chevron Downtown",
+      "merchant": "Chevron Downtown",
+      "category": "Transportation",
+      "subcategory": "Gasoline",
+      "date": "2025-09-01T21:52:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Chevron Downtown usage shows consistent transport patterns",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.85,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_108_20250901",
+      "amount": -10.73,
+      "description": "Purchase at Subway Office",
+      "merchant": "Subway Office",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-09-01T23:32:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "$11 spending aligns with typical Subway Office pricing",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.87,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_109_20250902",
+      "amount": -138.99,
+      "description": "Purchase at Home Depot",
+      "merchant": "Home Depot",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-02T14:23:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.92,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_110_20250902",
+      "amount": -71.72,
+      "description": "Purchase at Safeway Neighborhood",
+      "merchant": "Safeway Neighborhood",
+      "category": "Groceries",
+      "subcategory": "Supermarkets",
+      "date": "2025-09-02T21:30:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Safeway Neighborhood indicates quality-conscious purchasing",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.93,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_111_20250902",
+      "amount": -131.53,
+      "description": "Purchase at Fine Dining Bistro",
+      "merchant": "Fine Dining Bistro",
+      "category": "Food & Dining",
+      "subcategory": "Fine Dining",
+      "date": "2025-09-02T23:39:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "dining-out"
+        ],
+        "insight": "Dining frequency at Fine Dining Bistro indicates regular dining preferences",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.94,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_112_20250903",
+      "amount": -79.16,
+      "description": "Purchase at Target",
+      "merchant": "Target",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-03T10:34:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Discretionary purchase of $79 at Target",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.94,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_113_20250903",
+      "amount": -15.86,
+      "description": "Purchase at Car Wash Express",
+      "merchant": "Car Wash Express",
+      "category": "Transportation",
+      "subcategory": "Vehicle Maintenance",
+      "date": "2025-09-03T12:16:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Car Wash Express usage shows consistent transport patterns",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.93,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_114_20250903",
+      "amount": -30.7,
+      "description": "Purchase at Trader Joe's",
+      "merchant": "Trader Joe's",
+      "category": "Groceries",
+      "subcategory": "Specialty Groceries",
+      "date": "2025-09-03T18:52:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Trader Joe's indicates quality-conscious purchasing",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.88,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_115_20250903",
+      "amount": -135.54,
+      "description": "Purchase at Fine Dining Bistro",
+      "merchant": "Fine Dining Bistro",
+      "category": "Food & Dining",
+      "subcategory": "Fine Dining",
+      "date": "2025-09-03T19:27:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "dining-out"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.88,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_116_20250903",
+      "amount": -53.8,
+      "description": "Purchase at Shell Gas Station",
+      "merchant": "Shell Gas Station",
+      "category": "Transportation",
+      "subcategory": "Gasoline",
+      "date": "2025-09-03T19:59:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Transportation costs are within normal city spending ranges",
+        "tip": "Combine errands to minimize overall transportation expenses",
+        "confidence_score": 0.92,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_117_20250903",
+      "amount": -68.05,
+      "description": "Purchase at Safeway Neighborhood",
+      "merchant": "Safeway Neighborhood",
+      "category": "Groceries",
+      "subcategory": "Supermarkets",
+      "date": "2025-09-03T20:48:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Essential spending of $68 shows planned grocery budgeting",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.89,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_118_20250903",
+      "amount": -30.92,
+      "description": "Purchase at AMC Theaters",
+      "merchant": "AMC Theaters",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-09-03T22:03:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "leisure"
+        ],
+        "insight": "Entertainment spending of $31 reflects leisure priorities",
+        "tip": "Look for group discounts or membership benefits",
+        "confidence_score": 0.93,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_119_20250903",
+      "amount": -48.65,
+      "description": "Purchase at Trader Joe's",
+      "merchant": "Trader Joe's",
+      "category": "Groceries",
+      "subcategory": "Specialty Groceries",
+      "date": "2025-09-03T23:47:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.86,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    },
+    {
+      "transaction_id": "exp_120_20250904",
+      "amount": -69.77,
+      "description": "Purchase at Safeway Neighborhood",
+      "merchant": "Safeway Neighborhood",
+      "category": "Groceries",
+      "subcategory": "Supermarkets",
+      "date": "2025-09-04T15:26:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.95,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_121_20250904",
+      "amount": -55.08,
+      "description": "Purchase at Amazon",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-04T19:56:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "digital"
+        ],
+        "insight": "Discretionary purchase of $55 at Amazon",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.92,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_122_20250904",
+      "amount": -61.38,
+      "description": "Purchase at Bowling Alley",
+      "merchant": "Bowling Alley",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-09-04T20:03:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "leisure"
+        ],
+        "insight": "Leisure expenses within reasonable recreational budget",
+        "tip": "Balance entertainment costs with savings goals",
+        "confidence_score": 0.89,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_123_20250904",
+      "amount": -137.04,
+      "description": "Purchase at Concert Hall",
+      "merchant": "Concert Hall",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-09-04T20:29:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "leisure"
+        ],
+        "insight": "Investment in entertainment shows work-life balance awareness",
+        "tip": "Balance entertainment costs with savings goals",
+        "confidence_score": 0.93,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_124_20250904",
+      "amount": -43.11,
+      "description": "Purchase at Water District",
+      "merchant": "Water District",
+      "category": "Utilities",
+      "subcategory": "Utilities",
+      "date": "2025-09-04T20:35:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Essential service payment of $43 to Water District",
+        "tip": "Consider energy-efficient options to reduce monthly bills",
+        "confidence_score": 0.9,
+        "spending_category": "Utilities",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_125_20250905",
+      "amount": -51.95,
+      "description": "Purchase at Chevron Downtown",
+      "merchant": "Chevron Downtown",
+      "category": "Transportation",
+      "subcategory": "Gasoline",
+      "date": "2025-09-05T09:25:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Chevron Downtown usage shows consistent transport patterns",
+        "tip": "Combine errands to minimize overall transportation expenses",
+        "confidence_score": 0.98,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_126_20250905",
+      "amount": -86.78,
+      "description": "Purchase at Amazon",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-05T11:05:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "digital"
+        ],
+        "insight": "Discretionary purchase of $87 at Amazon",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.96,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_127_20250905",
+      "amount": -25.66,
+      "description": "Purchase at CVS Pharmacy",
+      "merchant": "CVS Pharmacy",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-05T13:26:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.88,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_128_20250905",
+      "amount": -29.01,
+      "description": "Purchase at CVS Pharmacy",
+      "merchant": "CVS Pharmacy",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-05T13:35:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.88,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_129_20250905",
+      "amount": -611.71,
+      "description": "Purchase at Best Buy Electronics",
+      "merchant": "Best Buy Electronics",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-05T15:13:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.91,
+        "spending_category": "Shopping",
+        "risk_level": "high"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_130_20250905",
+      "amount": -31.6,
+      "description": "Purchase at Farmers Market",
+      "merchant": "Farmers Market",
+      "category": "Groceries",
+      "subcategory": "Local Markets",
+      "date": "2025-09-05T15:41:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Essential spending of $32 shows planned grocery budgeting",
+        "tip": "Compare prices across stores for better budget management",
+        "confidence_score": 0.94,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_131_20250905",
+      "amount": -37.7,
+      "description": "Purchase at Shell Gas Station",
+      "merchant": "Shell Gas Station",
+      "category": "Transportation",
+      "subcategory": "Gasoline",
+      "date": "2025-09-05T16:39:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Shell Gas Station usage shows consistent transport patterns",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.88,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_132_20250905",
+      "amount": -15.44,
+      "description": "Purchase at McDonald's Main St",
+      "merchant": "McDonald's Main St",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-09-05T19:19:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Dining frequency at McDonald's Main St indicates regular dining preferences",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.9,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.7
+      }
+    },
+    {
+      "transaction_id": "exp_133_20250905",
+      "amount": -64.9,
+      "description": "Purchase at Safeway Neighborhood",
+      "merchant": "Safeway Neighborhood",
+      "category": "Groceries",
+      "subcategory": "Supermarkets",
+      "date": "2025-09-05T23:08:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Essential spending of $65 shows planned grocery budgeting",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.9,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_134_20250906",
+      "amount": -83.17,
+      "description": "Purchase at Gaming Store",
+      "merchant": "Gaming Store",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-09-06T10:53:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "leisure"
+        ],
+        "insight": "Entertainment spending of $83 reflects leisure priorities",
+        "tip": "Track entertainment spending monthly to optimize leisure budget",
+        "confidence_score": 0.96,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_135_20250906",
+      "amount": -16.33,
+      "description": "Purchase at McDonald's Main St",
+      "merchant": "McDonald's Main St",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-09-06T11:51:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Dining frequency at McDonald's Main St indicates regular dining preferences",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.86,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.7
+      }
+    },
+    {
+      "transaction_id": "exp_136_20250906",
+      "amount": -152.83,
+      "description": "Purchase at Fine Dining Bistro",
+      "merchant": "Fine Dining Bistro",
+      "category": "Food & Dining",
+      "subcategory": "Fine Dining",
+      "date": "2025-09-06T13:58:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "dining-out"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.89,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_137_20250906",
+      "amount": -41.89,
+      "description": "Purchase at Chevron Downtown",
+      "merchant": "Chevron Downtown",
+      "category": "Transportation",
+      "subcategory": "Gasoline",
+      "date": "2025-09-06T20:53:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Transportation costs are within normal city spending ranges",
+        "tip": "Combine errands to minimize overall transportation expenses",
+        "confidence_score": 0.86,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_138_20250906",
+      "amount": -81.89,
+      "description": "Purchase at Nike Store",
+      "merchant": "Nike Store",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-06T23:47:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.96,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_139_20250907",
+      "amount": -151.89,
+      "description": "Purchase at Dental Care Plus",
+      "merchant": "Dental Care Plus",
+      "category": "Healthcare",
+      "subcategory": "Healthcare",
+      "date": "2025-09-07T11:39:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Medical expenses demonstrate health-conscious financial planning",
+        "tip": "Maintain health savings for unexpected medical expenses",
+        "confidence_score": 0.94,
+        "spending_category": "Healthcare",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_140_20250907",
+      "amount": -115.5,
+      "description": "Purchase at Fine Dining Bistro",
+      "merchant": "Fine Dining Bistro",
+      "category": "Food & Dining",
+      "subcategory": "Fine Dining",
+      "date": "2025-09-07T14:35:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "dining-out"
+        ],
+        "insight": "Dining frequency at Fine Dining Bistro indicates regular dining preferences",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.89,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_141_20250907",
+      "amount": -105.61,
+      "description": "Purchase at Home Depot",
+      "merchant": "Home Depot",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-07T17:15:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.97,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_142_20250908",
+      "amount": -51.14,
+      "description": "Purchase at Olive Garden Mall",
+      "merchant": "Olive Garden Mall",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-09-08T11:45:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "Dining frequency at Olive Garden Mall indicates regular dining preferences",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.96,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_143_20250908",
+      "amount": -31.02,
+      "description": "Purchase at Farmers Market",
+      "merchant": "Farmers Market",
+      "category": "Groceries",
+      "subcategory": "Local Markets",
+      "date": "2025-09-08T12:36:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.97,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_144_20250908",
+      "amount": -178.93,
+      "description": "Purchase at Dental Care Plus",
+      "merchant": "Dental Care Plus",
+      "category": "Healthcare",
+      "subcategory": "Healthcare",
+      "date": "2025-09-08T14:06:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Healthcare spending indicates proactive wellness management",
+        "tip": "Use preventive care to avoid larger healthcare costs",
+        "confidence_score": 0.98,
+        "spending_category": "Healthcare",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_145_20250908",
+      "amount": -10.84,
+      "description": "Purchase at McDonald's Main St",
+      "merchant": "McDonald's Main St",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-09-08T18:28:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.92,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.7
+      }
+    },
+    {
+      "transaction_id": "exp_146_20250909",
+      "amount": -67.05,
+      "description": "Purchase at Chevron Downtown",
+      "merchant": "Chevron Downtown",
+      "category": "Transportation",
+      "subcategory": "Gasoline",
+      "date": "2025-09-09T13:09:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Chevron Downtown usage shows consistent transport patterns",
+        "tip": "Consider public transport for routine trips to reduce costs",
+        "confidence_score": 0.93,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_147_20250909",
+      "amount": -10.61,
+      "description": "Purchase at McDonald's Main St",
+      "merchant": "McDonald's Main St",
+      "category": "Food & Dining",
+      "subcategory": "Fast Food",
+      "date": "2025-09-09T15:46:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.91,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.7
+      }
+    },
+    {
+      "transaction_id": "exp_148_20250909",
+      "amount": -79.78,
+      "description": "Purchase at Gaming Store",
+      "merchant": "Gaming Store",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-09-09T21:25:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "leisure"
+        ],
+        "insight": "Investment in entertainment shows work-life balance awareness",
+        "tip": "Track entertainment spending monthly to optimize leisure budget",
+        "confidence_score": 0.9,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_149_20250910",
+      "amount": -32.67,
+      "description": "Purchase at Local Pizza Co",
+      "merchant": "Local Pizza Co",
+      "category": "Food & Dining",
+      "subcategory": "Takeout",
+      "date": "2025-09-10T09:01:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "$33 spending aligns with typical Local Pizza Co pricing",
+        "tip": "Look for loyalty programs at frequently visited restaurants",
+        "confidence_score": 0.95,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_150_20250910",
+      "amount": -51.28,
+      "description": "Purchase at Gaming Store",
+      "merchant": "Gaming Store",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-09-10T13:48:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "leisure"
+        ],
+        "insight": "Investment in entertainment shows work-life balance awareness",
+        "tip": "Look for group discounts or membership benefits",
+        "confidence_score": 0.88,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_151_20250910",
+      "amount": -78.84,
+      "description": "Purchase at Amazon",
+      "merchant": "Amazon",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-10T15:42:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "digital"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.98,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_152_20250911",
+      "amount": -68.86,
+      "description": "Purchase at Target Grocery",
+      "merchant": "Target Grocery",
+      "category": "Groceries",
+      "subcategory": "General Retail",
+      "date": "2025-09-11T15:27:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Compare prices across stores for better budget management",
+        "confidence_score": 0.91,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_153_20250911",
+      "amount": -15.94,
+      "description": "Purchase at CVS Health",
+      "merchant": "CVS Health",
+      "category": "Healthcare",
+      "subcategory": "Healthcare",
+      "date": "2025-09-11T20:19:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Medical expenses demonstrate health-conscious financial planning",
+        "tip": "Use preventive care to avoid larger healthcare costs",
+        "confidence_score": 0.97,
+        "spending_category": "Healthcare",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_154_20250911",
+      "amount": -116.74,
+      "description": "Purchase at Macy's Department",
+      "merchant": "Macy's Department",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-11T22:31:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.85,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_155_20250912",
+      "amount": -102.14,
+      "description": "Purchase at Whole Foods Market",
+      "merchant": "Whole Foods Market",
+      "category": "Groceries",
+      "subcategory": "Organic Groceries",
+      "date": "2025-09-12T10:52:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "bulk-shopping"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Compare prices across stores for better budget management",
+        "confidence_score": 0.9,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_156_20250912",
+      "amount": -11.69,
+      "description": "Purchase at Starbucks Downtown",
+      "merchant": "Starbucks Downtown",
+      "category": "Food & Dining",
+      "subcategory": "Coffee Shops",
+      "date": "2025-09-12T18:48:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.89,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.8
+      }
+    },
+    {
+      "transaction_id": "exp_157_20250912",
+      "amount": -40.54,
+      "description": "Purchase at Thai Garden",
+      "merchant": "Thai Garden",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-09-12T23:44:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "$41 spending aligns with typical Thai Garden pricing",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.91,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_158_20250912",
+      "amount": -95.08,
+      "description": "Purchase at Whole Foods Market",
+      "merchant": "Whole Foods Market",
+      "category": "Groceries",
+      "subcategory": "Organic Groceries",
+      "date": "2025-09-12T23:58:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Essential spending of $95 shows planned grocery budgeting",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.87,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_159_20250913",
+      "amount": -50.96,
+      "description": "Purchase at Water District",
+      "merchant": "Water District",
+      "category": "Utilities",
+      "subcategory": "Utilities",
+      "date": "2025-09-13T12:53:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [],
+        "insight": "Utility expenses reflect consistent household management",
+        "tip": "Monitor usage patterns to optimize utility costs",
+        "confidence_score": 0.91,
+        "spending_category": "Utilities",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_160_20250913",
+      "amount": -26.2,
+      "description": "Purchase at Farmers Market",
+      "merchant": "Farmers Market",
+      "category": "Groceries",
+      "subcategory": "Local Markets",
+      "date": "2025-09-13T15:53:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.92,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_161_20250913",
+      "amount": -157.31,
+      "description": "Purchase at Costco Wholesale",
+      "merchant": "Costco Wholesale",
+      "category": "Groceries",
+      "subcategory": "Warehouse Stores",
+      "date": "2025-09-13T16:59:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "bulk-shopping"
+        ],
+        "insight": "Essential spending of $157 shows planned grocery budgeting",
+        "tip": "Plan weekly meals to reduce food waste and optimize spending",
+        "confidence_score": 0.89,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_162_20250913",
+      "amount": -153.68,
+      "description": "Purchase at Fine Dining Bistro",
+      "merchant": "Fine Dining Bistro",
+      "category": "Food & Dining",
+      "subcategory": "Fine Dining",
+      "date": "2025-09-13T20:47:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "dining-out"
+        ],
+        "insight": "$154 spending aligns with typical Fine Dining Bistro pricing",
+        "tip": "Try meal planning to optimize dining and home cooking balance",
+        "confidence_score": 0.89,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_163_20250913",
+      "amount": -149.45,
+      "description": "Purchase at PG&E Electric",
+      "merchant": "PG&E Electric",
+      "category": "Utilities",
+      "subcategory": "Utilities",
+      "date": "2025-09-13T21:42:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Utility expenses reflect consistent household management",
+        "tip": "Consider energy-efficient options to reduce monthly bills",
+        "confidence_score": 0.89,
+        "spending_category": "Utilities",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_164_20250914",
+      "amount": -131.38,
+      "description": "Purchase at Macy's Department",
+      "merchant": "Macy's Department",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-14T18:49:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Set monthly discretionary spending limits for financial control",
+        "confidence_score": 0.89,
+        "spending_category": "Shopping",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_165_20250914",
+      "amount": -26.63,
+      "description": "Purchase at Farmers Market",
+      "merchant": "Farmers Market",
+      "category": "Groceries",
+      "subcategory": "Local Markets",
+      "date": "2025-09-14T19:50:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Grocery amount suggests household size optimization",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.85,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_166_20250914",
+      "amount": -4.37,
+      "description": "Purchase at Metro Transit",
+      "merchant": "Metro Transit",
+      "category": "Transportation",
+      "subcategory": "Public Transit",
+      "date": "2025-09-14T19:55:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "micro-purchase",
+          "mobility"
+        ],
+        "insight": "Mobility expense of $4 reflects urban lifestyle needs",
+        "tip": "Consider public transport for routine trips to reduce costs",
+        "confidence_score": 0.87,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.9
+      }
+    },
+    {
+      "transaction_id": "exp_167_20250914",
+      "amount": -169.8,
+      "description": "Purchase at Fine Dining Bistro",
+      "merchant": "Fine Dining Bistro",
+      "category": "Food & Dining",
+      "subcategory": "Fine Dining",
+      "date": "2025-09-14T21:13:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value",
+          "dining-out"
+        ],
+        "insight": "$170 spending aligns with typical Fine Dining Bistro pricing",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.94,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_168_20250915",
+      "amount": -257.33,
+      "description": "Purchase at Best Buy Electronics",
+      "merchant": "Best Buy Electronics",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-15T10:07:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Retail spending pattern shows considered purchasing decisions",
+        "tip": "Compare prices online before buying for best deals",
+        "confidence_score": 0.9,
+        "spending_category": "Shopping",
+        "risk_level": "medium"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_169_20250915",
+      "amount": -272.47,
+      "description": "Purchase at Best Buy Electronics",
+      "merchant": "Best Buy Electronics",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-15T10:22:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Shopping behavior indicates selective product choices",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.91,
+        "spending_category": "Shopping",
+        "risk_level": "medium"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_170_20250915",
+      "amount": -39.69,
+      "description": "Purchase at Bowling Alley",
+      "merchant": "Bowling Alley",
+      "category": "Entertainment",
+      "subcategory": "Entertainment",
+      "date": "2025-09-15T11:21:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "leisure"
+        ],
+        "insight": "Leisure expenses within reasonable recreational budget",
+        "tip": "Balance entertainment costs with savings goals",
+        "confidence_score": 0.9,
+        "spending_category": "Entertainment",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_171_20250915",
+      "amount": -79.88,
+      "description": "Purchase at Safeway Neighborhood",
+      "merchant": "Safeway Neighborhood",
+      "category": "Groceries",
+      "subcategory": "Supermarkets",
+      "date": "2025-09-15T14:42:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Essential spending of $80 shows planned grocery budgeting",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.88,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.6
+      }
+    },
+    {
+      "transaction_id": "exp_172_20250915",
+      "amount": -27.57,
+      "description": "Purchase at Thai Garden",
+      "merchant": "Thai Garden",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-09-15T16:29:00",
+      "transaction_type": "debit",
+      "payment_method": "Mobile Payment",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.92,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.3
+      }
+    },
+    {
+      "transaction_id": "exp_173_20250915",
+      "amount": -22.91,
+      "description": "Purchase at Local Pizza Co",
+      "merchant": "Local Pizza Co",
+      "category": "Food & Dining",
+      "subcategory": "Takeout",
+      "date": "2025-09-15T17:49:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "quick-meal"
+        ],
+        "insight": "Meal expense suggests structured eating habits",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.89,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.4
+      }
+    },
+    {
+      "transaction_id": "exp_174_20250916",
+      "amount": -19.95,
+      "description": "Purchase at Car Wash Express",
+      "merchant": "Car Wash Express",
+      "category": "Transportation",
+      "subcategory": "Vehicle Maintenance",
+      "date": "2025-09-16T10:11:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Regular Car Wash Express usage shows consistent transport patterns",
+        "tip": "Track fuel efficiency and compare transportation options",
+        "confidence_score": 0.88,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_175_20250916",
+      "amount": -45.41,
+      "description": "Purchase at Olive Garden Mall",
+      "merchant": "Olive Garden Mall",
+      "category": "Food & Dining",
+      "subcategory": "Restaurants",
+      "date": "2025-09-16T11:12:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "dining-out"
+        ],
+        "insight": "$45 spending aligns with typical Olive Garden Mall pricing",
+        "tip": "Consider setting a weekly dining budget for better expense tracking",
+        "confidence_score": 0.94,
+        "spending_category": "Food & Dining",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_176_20250916",
+      "amount": -51.93,
+      "description": "Purchase at Airport Parking",
+      "merchant": "Airport Parking",
+      "category": "Transportation",
+      "subcategory": "Parking",
+      "date": "2025-09-16T22:18:00",
+      "transaction_type": "debit",
+      "payment_method": "Credit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "mobility"
+        ],
+        "insight": "Transportation costs are within normal city spending ranges",
+        "tip": "Consider public transport for routine trips to reduce costs",
+        "confidence_score": 0.92,
+        "spending_category": "Transportation",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.1
+      }
+    },
+    {
+      "transaction_id": "exp_177_20250917",
+      "amount": -303.75,
+      "description": "Purchase at Best Buy Electronics",
+      "merchant": "Best Buy Electronics",
+      "category": "Shopping",
+      "subcategory": "Shopping",
+      "date": "2025-09-17T11:40:00",
+      "transaction_type": "debit",
+      "payment_method": "Cash",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "high-value"
+        ],
+        "insight": "Discretionary purchase of $304 at Best Buy Electronics",
+        "tip": "Wait 24 hours before non-essential purchases for better decisions",
+        "confidence_score": 0.97,
+        "spending_category": "Shopping",
+        "risk_level": "medium"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.2
+      }
+    },
+    {
+      "transaction_id": "exp_178_20250918",
+      "amount": -46.12,
+      "description": "Purchase at Trader Joe's",
+      "merchant": "Trader Joe's",
+      "category": "Groceries",
+      "subcategory": "Specialty Groceries",
+      "date": "2025-09-18T09:26:00",
+      "transaction_type": "debit",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA",
+      "status": "completed",
+      "ai_enhanced": true,
+      "ai_insights": {
+        "tags": [
+          "essential"
+        ],
+        "insight": "Shopping at Trader Joe's indicates quality-conscious purchasing",
+        "tip": "Use store loyalty cards for additional grocery savings",
+        "confidence_score": 0.97,
+        "spending_category": "Groceries",
+        "risk_level": "low"
+      },
+      "metadata": {
+        "generated": true,
+        "synthetic": true,
+        "quality": "high",
+        "merchant_frequency": 0.5
+      }
+    }
+  ],
+  "insights": {
+    "spending_overview": {
+      "total_spending": 13053.27,
+      "total_income": 2785.27,
+      "net_flow": -10268.0,
+      "transaction_count": 187,
+      "average_transaction": 73.33297752808988
+    },
+    "category_breakdown": [
+      {
+        "name": "Shopping",
+        "total_spent": 5128.820000000001,
+        "transaction_count": 41,
+        "avg_transaction": 125.09317073170733,
+        "ai_insights": [
+          "Discretionary purchase of $29 at CVS Pharmacy",
+          "Shopping behavior indicates selective product choices",
+          "Discretionary purchase of $166 at Best Buy Electronics",
+          "Retail spending pattern shows considered purchasing decisions",
+          "Discretionary purchase of $122 at Macy's Department",
+          "Discretionary purchase of $19 at CVS Pharmacy",
+          "Discretionary purchase of $84 at CVS Pharmacy",
+          "Discretionary purchase of $170 at Home Depot",
+          "Discretionary purchase of $28 at CVS Pharmacy",
+          "Discretionary purchase of $96 at Macy's Department",
+          "Discretionary purchase of $81 at Amazon",
+          "Discretionary purchase of $66 at Amazon",
+          "Discretionary purchase of $66 at Target",
+          "Discretionary purchase of $79 at Target",
+          "Discretionary purchase of $55 at Amazon",
+          "Discretionary purchase of $87 at Amazon",
+          "Discretionary purchase of $304 at Best Buy Electronics"
+        ],
+        "percentage": 39.29145723638598
+      },
+      {
+        "name": "Groceries",
+        "total_spent": 2990.24,
+        "transaction_count": 39,
+        "avg_transaction": 76.67282051282051,
+        "ai_insights": [
+          "Shopping at Target Grocery indicates quality-conscious purchasing",
+          "Grocery amount suggests household size optimization",
+          "Shopping at Farmers Market indicates quality-conscious purchasing",
+          "Essential spending of $115 shows planned grocery budgeting",
+          "Shopping at Whole Foods Market indicates quality-conscious purchasing",
+          "Shopping at Trader Joe's indicates quality-conscious purchasing",
+          "Essential spending of $59 shows planned grocery budgeting",
+          "Shopping at Costco Wholesale indicates quality-conscious purchasing",
+          "Shopping at Safeway Neighborhood indicates quality-conscious purchasing",
+          "Essential spending of $34 shows planned grocery budgeting",
+          "Essential spending of $197 shows planned grocery budgeting",
+          "Essential spending of $61 shows planned grocery budgeting",
+          "Essential spending of $68 shows planned grocery budgeting",
+          "Essential spending of $32 shows planned grocery budgeting",
+          "Essential spending of $65 shows planned grocery budgeting",
+          "Essential spending of $95 shows planned grocery budgeting",
+          "Essential spending of $157 shows planned grocery budgeting",
+          "Essential spending of $80 shows planned grocery budgeting"
+        ],
+        "percentage": 22.907976315513277
+      },
+      {
+        "name": "Food & Dining",
+        "total_spent": 2503.77,
+        "transaction_count": 52,
+        "avg_transaction": 48.14942307692308,
+        "ai_insights": [
+          "Meal expense suggests structured eating habits",
+          "$32 spending aligns with typical Olive Garden Mall pricing",
+          "$11 spending aligns with typical Subway Office pricing",
+          "$30 spending aligns with typical Thai Garden pricing",
+          "Dining frequency at Olive Garden Mall indicates regular dining preferences",
+          "$37 spending aligns with typical Thai Garden pricing",
+          "$13 spending aligns with typical Chipotle Express pricing",
+          "Dining frequency at Thai Garden indicates regular dining preferences",
+          "$25 spending aligns with typical Local Pizza Co pricing",
+          "$12 spending aligns with typical Starbucks Downtown pricing",
+          "Dining frequency at Starbucks Downtown indicates regular dining preferences",
+          "$426 spending aligns with typical Fine Dining Bistro pricing",
+          "Dining frequency at Local Pizza Co indicates regular dining preferences",
+          "$11 spending aligns with typical Chipotle Express pricing",
+          "$16 spending aligns with typical McDonald's Main St pricing",
+          "$13 spending aligns with typical Subway Office pricing",
+          "$104 spending aligns with typical Olive Garden Mall pricing",
+          "Dining frequency at Subway Office indicates regular dining preferences",
+          "$150 spending aligns with typical Fine Dining Bistro pricing",
+          "$17 spending aligns with typical Chipotle Express pricing",
+          "$6 spending aligns with typical Starbucks Downtown pricing",
+          "Dining frequency at McDonald's Main St indicates regular dining preferences",
+          "Dining frequency at Fine Dining Bistro indicates regular dining preferences",
+          "$33 spending aligns with typical Local Pizza Co pricing",
+          "$41 spending aligns with typical Thai Garden pricing",
+          "$154 spending aligns with typical Fine Dining Bistro pricing",
+          "$170 spending aligns with typical Fine Dining Bistro pricing",
+          "$45 spending aligns with typical Olive Garden Mall pricing"
+        ],
+        "percentage": 19.181170695159146
+      },
+      {
+        "name": "Entertainment",
+        "total_spent": 744.9299999999998,
+        "transaction_count": 11,
+        "avg_transaction": 67.72090909090907,
+        "ai_insights": [
+          "Entertainment spending of $56 reflects leisure priorities",
+          "Entertainment spending of $13 reflects leisure priorities",
+          "Entertainment spending of $173 reflects leisure priorities",
+          "Investment in entertainment shows work-life balance awareness",
+          "Entertainment spending of $31 reflects leisure priorities",
+          "Leisure expenses within reasonable recreational budget",
+          "Entertainment spending of $83 reflects leisure priorities"
+        ],
+        "percentage": 5.706845870804785
+      },
+      {
+        "name": "Transportation",
+        "total_spent": 696.62,
+        "transaction_count": 23,
+        "avg_transaction": 30.28782608695652,
+        "ai_insights": [
+          "Mobility expense of $3 reflects urban lifestyle needs",
+          "Regular Uber usage shows consistent transport patterns",
+          "Regular Airport Parking usage shows consistent transport patterns",
+          "Mobility expense of $18 reflects urban lifestyle needs",
+          "Transportation costs are within normal city spending ranges",
+          "Regular Metro Transit usage shows consistent transport patterns",
+          "Regular Shell Gas Station usage shows consistent transport patterns",
+          "Regular Car Wash Express usage shows consistent transport patterns",
+          "Mobility expense of $24 reflects urban lifestyle needs",
+          "Regular Chevron Downtown usage shows consistent transport patterns",
+          "Mobility expense of $4 reflects urban lifestyle needs"
+        ],
+        "percentage": 5.336747037332408
+      },
+      {
+        "name": "Utilities",
+        "total_spent": 642.13,
+        "transaction_count": 9,
+        "avg_transaction": 71.34777777777778,
+        "ai_insights": [
+          "Essential service payment of $62 to Water District",
+          "Essential service payment of $32 to Water District",
+          "Utility expenses reflect consistent household management",
+          "Essential service payment of $118 to PG&E Electric",
+          "Essential service payment of $70 to Comcast Internet",
+          "Essential service payment of $43 to Water District"
+        ],
+        "percentage": 4.919303745345037
+      },
+      {
+        "name": "Healthcare",
+        "total_spent": 346.76,
+        "transaction_count": 3,
+        "avg_transaction": 115.58666666666666,
+        "ai_insights": [
+          "Medical expenses demonstrate health-conscious financial planning",
+          "Healthcare spending indicates proactive wellness management"
+        ],
+        "percentage": 2.656499099459369
+      }
+    ],
+    "monthly_trends": {
+      "monthly_breakdown": [
+        {
+          "month": "2025-08",
+          "spending": 6309.25,
+          "income": 1811.09,
+          "transactions": 99,
+          "net_flow": -4498.160000000001
+        },
+        {
+          "month": "2025-09",
+          "spending": 6155.63,
+          "income": 974.18,
+          "transactions": 79,
+          "net_flow": -5181.45
+        },
+        {
+          "month": "2025-07",
+          "spending": 588.39,
+          "income": 0,
+          "transactions": 9,
+          "net_flow": -588.39
+        }
+      ],
+      "trends": {
+        "spending_trend": "stable",
+        "trend_percentage": -2.434837738241469
+      }
+    },
+    "merchant_analysis": {
+      "top_merchants": [
+        {
+          "name": "Best Buy Electronics",
+          "total_spent": 2347.66,
+          "visit_count": 8,
+          "avg_spend": 293.4575,
+          "category": "Shopping"
+        },
+        {
+          "name": "Fine Dining Bistro",
+          "total_spent": 1435.28,
+          "visit_count": 8,
+          "avg_spend": 179.41,
+          "category": "Food & Dining"
+        },
+        {
+          "name": "Costco Wholesale",
+          "total_spent": 851.4100000000001,
+          "visit_count": 5,
+          "avg_spend": 170.282,
+          "category": "Groceries"
+        },
+        {
+          "name": "Home Depot",
+          "total_spent": 830.22,
+          "visit_count": 6,
+          "avg_spend": 138.37,
+          "category": "Shopping"
+        },
+        {
+          "name": "Whole Foods Market",
+          "total_spent": 689.57,
+          "visit_count": 7,
+          "avg_spend": 98.51,
+          "category": "Groceries"
+        },
+        {
+          "name": "Macy's Department",
+          "total_spent": 586.8199999999999,
+          "visit_count": 5,
+          "avg_spend": 117.36399999999999,
+          "category": "Shopping"
+        },
+        {
+          "name": "Nike Store",
+          "total_spent": 510.42,
+          "visit_count": 6,
+          "avg_spend": 85.07000000000001,
+          "category": "Shopping"
+        },
+        {
+          "name": "Target Grocery",
+          "total_spent": 475.18,
+          "visit_count": 7,
+          "avg_spend": 67.88285714285715,
+          "category": "Groceries"
+        },
+        {
+          "name": "Safeway Neighborhood",
+          "total_spent": 466.22,
+          "visit_count": 7,
+          "avg_spend": 66.60285714285715,
+          "category": "Groceries"
+        },
+        {
+          "name": "Amazon",
+          "total_spent": 367.71000000000004,
+          "visit_count": 5,
+          "avg_spend": 73.542,
+          "category": "Shopping"
+        }
+      ],
+      "merchant_diversity": 39,
+      "loyalty_analysis": {
+        "frequent_merchants": 28,
+        "loyalty_score": 0.717948717948718,
+        "top_loyalty": "CVS Pharmacy"
+      }
+    },
+    "ai_insights": {
+      "spending_insights": [
+        "Regular transaction observed",
+        "Shopping at Target Grocery indicates quality-conscious purchasing",
+        "Mobility expense of $3 reflects urban lifestyle needs",
+        "Meal expense suggests structured eating habits",
+        "Entertainment spending of $56 reflects leisure priorities",
+        "Discretionary purchase of $29 at CVS Pharmacy",
+        "Shopping behavior indicates selective product choices",
+        "Grocery amount suggests household size optimization",
+        "$32 spending aligns with typical Olive Garden Mall pricing",
+        "$11 spending aligns with typical Subway Office pricing"
+      ],
+      "financial_tips": [
+        "Track spending patterns for better financial planning",
+        "Use store loyalty cards for additional grocery savings",
+        "Consider public transport for routine trips to reduce costs",
+        "Look for loyalty programs at frequently visited restaurants",
+        "Balance entertainment costs with savings goals",
+        "Compare prices online before buying for best deals",
+        "Set monthly discretionary spending limits for financial control",
+        "Consider setting a weekly dining budget for better expense tracking",
+        "Try meal planning to optimize dining and home cooking balance",
+        "Plan weekly meals to reduce food waste and optimize spending"
+      ],
+      "total_ai_enhanced": 187
+    },
+    "spending_patterns": {
+      "payment_methods": {
+        "Mobile Payment": 20,
+        "Debit Card": 81,
+        "Credit Card": 61,
+        "Cash": 16
+      },
+      "time_patterns": {
+        "hourly_distribution": {
+          "22": 9,
+          "12": 7,
+          "17": 11,
+          "16": 10,
+          "21": 17,
+          "19": 14,
+          "13": 20,
+          "15": 14,
+          "11": 14,
+          "20": 13,
+          "9": 6,
+          "23": 14,
+          "14": 6,
+          "10": 11,
+          "18": 12
+        },
+        "daily_distribution": {
+          "Sunday": 23,
+          "Wednesday": 29,
+          "Friday": 29,
+          "Saturday": 24,
+          "Monday": 30,
+          "Tuesday": 22,
+          "Thursday": 21
+        },
+        "peak_spending_hour": 13,
+        "peak_spending_day": "Monday"
+      },
+      "amount_distribution": {
+        "min_amount": 3.12,
+        "max_amount": 611.71,
+        "avg_amount": 73.33297752808988,
+        "median_amount": 51.614999999999995,
+        "small_purchases": 38,
+        "medium_purchases": 98,
+        "large_purchases": 42
+      }
+    }
+  },
+  "ai_analysis": {
+    "success": true,
+    "analysis": {
+      "user_id": "unknown",
+      "username": "demo",
+      "total_transactions": 0,
+      "categorized_transactions": [],
+      "spending_insights": [],
+      "budget_recommendations": [],
+      "analysis_timestamp": "2025-09-21T07:01:05.839213"
+    },
+    "processing_time": 1.363999999997759
+  }
+}

@@ -30,47 +30,20 @@ async def login_page(request: Request):
 async def login(
     request: Request,
     username: str = Form(...),
-    password: str = Form(...),
-    db: AsyncSession = Depends(get_db)
+    password: str = Form(...)
 ):
-    """Handle login form submission"""
+    """Handle login form submission - Demo Mode"""
     try:
-        # For demo purposes, we'll validate against MCP/Bank of Anthos
-        # In production, implement proper password validation
+        # Demo authentication - accept any username/password
+        logger.info(f"Demo login attempt for user: {username}")
         
-        # Try to get user profile from MCP to validate user exists
-        try:
-            user_profile = await mcp_client.get_user_profile(username)
-            logger.info(f"User {username} validated against Bank of Anthos")
-        except Exception as e:
-            logger.warning(f"Failed to validate user {username}: {str(e)}")
-            # For demo, allow any username/password combination
-            user_profile = {"username": username, "email": f"{username}@example.com"}
+        # Create simple session (no database required)
+        request.session["user_id"] = username
+        request.session["username"] = username
+        request.session["authenticated"] = True
+        request.session["login_time"] = int(__import__('time').time())
         
-        # Check if user exists in local database
-        result = await db.execute(select(User).where(User.username == username))
-        user = result.scalar_one_or_none()
-        
-        if not user:
-            # Create new user record
-            user = User(
-                username=username,
-                email=user_profile.get("email", f"{username}@example.com"),
-                full_name=user_profile.get("full_name", username.title()),
-                bank_user_id=user_profile.get("user_id", username)
-            )
-            db.add(user)
-            await db.commit()
-            await db.refresh(user)
-            logger.info(f"Created new user record for {username}")
-        
-        # Create secure session
-        auth_service.create_secure_session(request, user)
-        
-        # Update last login
-        from sqlalchemy import func
-        user.last_login = func.now()
-        await db.commit()
+        logger.info(f"Demo user {username} logged in successfully")
         
         # Redirect to dashboard
         return RedirectResponse(url="/dashboard", status_code=303)
@@ -117,14 +90,19 @@ async def profile_page(request: Request, db: AsyncSession = Depends(get_db)):
     )
 
 # Dependency for protected routes
-async def get_current_user(request: Request, db: AsyncSession = Depends(get_db)) -> User:
-    """Get current authenticated user with session validation"""
-    user = await auth_service.get_user_by_session(request, db)
-    
-    if not user:
+async def get_current_user(request: Request):
+    """Get current authenticated user with session validation - Demo Mode"""
+    if not request.session.get("authenticated"):
         raise HTTPException(status_code=401, detail="Not authenticated")
     
-    return user
+    # Return a simple user object for demo
+    class DemoUser:
+        def __init__(self, username):
+            self.username = username
+            self.id = username
+            self.email = f"{username}@demo.com"
+            
+    return DemoUser(request.session.get("username", "demo"))
 
 @router.get("/session-status")
 async def session_status(request: Request, user: User = Depends(get_current_user)):

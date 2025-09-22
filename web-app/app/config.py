@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     SESSION_MAX_AGE: int = 3600  # 1 hour
     SESSION_WARNING_TIME: int = 300  # 5 minutes before expiry
     HTTPS_ONLY: bool = False  # Set to True in production
-    ALLOWED_HOSTS: List[str] = ["*"]
+    ALLOWED_HOSTS: List[str] = ["*", "34.63.229.205", "localhost", "127.0.0.1"]
     CORS_ORIGINS: List[str] = ["*"]
     
     # Authentication
@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     REQUIRE_STRONG_PASSWORDS: bool = False  # For demo mode
     
     # Database
-    DATABASE_URL: str = "sqlite:///./banking_app.db"  # SQLite for development
+    DATABASE_URL: str = "sqlite:///./data/banking_app.db"  # SQLite with writable data directory
     DATABASE_ECHO: bool = False
     
     # External Services - Your existing endpoints
@@ -67,7 +67,7 @@ settings = Settings()
 # Environment-specific overrides
 if os.getenv("ENVIRONMENT") == "production":
     settings.DEBUG = False
-    settings.HTTPS_ONLY = True
+    settings.HTTPS_ONLY = False  # Force False for HTTP demo
     settings.DATABASE_ECHO = False
     settings.RELOAD = False
     settings.ALLOWED_HOSTS = ["your-domain.com", "localhost"]
